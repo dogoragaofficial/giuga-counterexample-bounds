@@ -342,7 +342,7 @@ The inverses exist because $`\delta\equiv g/p\not\equiv0\pmod p`$ for $`p\in C`$
 
 ## Keeping only the congruences that apply
 
-Let $`\lambda=\operatorname{lcm}_{p\in S}(p-1)`$. Some primes of $`C`$ may be absent from $`S`$. Define
+Let $`\lambda=\mathrm{lcm}_{p\in S}(p-1)`$. Some primes of $`C`$ may be absent from $`S`$. Define
 
 ```math
 E=\left(\prod_{p\in C\cap S}p\right)^2\gcd(\ell,\lambda),\qquad t=M/E.
@@ -358,7 +358,7 @@ Across the twenty [systems](https://github.com/dogoragaofficial/giuga-counterexa
 
 ## Weighted combinations
 
-Each of two data sets contains ten such systems, with weights $`j=1,2,4,\ldots,512`$ summing to $`R=1023`$. Let $`\operatorname{bits}(m)=1+\lfloor\log m\rfloor`$ for $`m>0`$. Put $`B_*=\sum_j j(\operatorname{bits}(M_j)+32)`$. Multiplying (15) by $`j`$ and adding yields
+Each of two data sets contains ten such systems, with weights $`j=1,2,4,\ldots,512`$ summing to $`R=1023`$. Let $`\mathrm{bits}(m)=1+\lfloor\log m\rfloor`$ for $`m>0`$. Put $`B_*=\sum_j j(\mathrm{bits}(M_j)+32)`$. Multiplying (15) by $`j`$ and adding yields
 
 ```math
 2\sum_j j\log E_j\le R\log n+B_*.
@@ -612,7 +612,7 @@ In particular $`n\le10^{66501}`$ would require $`K\ge8274`$. To see why, assume 
 
 ## Using the predecessors as well as the primes
 
-Put $`H=\gcd(g,n)`$, $`V=g/H`$, $`U'=n/H`$. For squarefree $`x`$ write $`\lambda(x)=\operatorname{lcm}_{p\mid x}(p-1)`$, with the lcm of an empty family equal to one. Define $`\Lambda=\lambda(g)`$, $`D'=\Lambda/\lambda(H)`$ and $`N=g\Lambda`$. Normality of $`G`$ gives $`\gcd(g,\Lambda)=1`$. Choose $`0<c<N`$ with
+Put $`H=\gcd(g,n)`$, $`V=g/H`$, $`U'=n/H`$. For squarefree $`x`$ write $`\lambda(x)=\mathrm{lcm}_{p\mid x}(p-1)`$, with the lcm of an empty family equal to one. Define $`\Lambda=\lambda(g)`$, $`D'=\Lambda/\lambda(H)`$ and $`N=g\Lambda`$. Normality of $`G`$ gives $`\gcd(g,\Lambda)=1`$. Choose $`0<c<N`$ with
 
 ```math
 c\Delta\equiv1\pmod g,\qquad cg\equiv1\pmod\Lambda.

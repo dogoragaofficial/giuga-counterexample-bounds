@@ -11,6 +11,9 @@ STEM = "Giuga-Prime-Factor-Bounds"
 
 def github_text(source):
     """Adapt Pandoc anchors and math delimiters to GitHub Flavored Markdown."""
+    # GitHub rejects operatorname. Both uses here are upright function names.
+    source = source.replace(r"\operatorname{lcm}", r"\mathrm{lcm}")
+    source = source.replace(r"\operatorname{bits}", r"\mathrm{bits}")
     source = re.sub(r"^# (.*?) \{#([a-z]+)\}$",
                     lambda m: f'<a name="{m[2]}"></a>\n\n# {m[1]}',
                     source, flags=re.M)
