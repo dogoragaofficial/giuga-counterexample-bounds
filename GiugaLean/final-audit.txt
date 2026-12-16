@@ -1,0 +1,53 @@
+Giuga.Final.all_bounds {n : ℕ} (hn : 2 ≤ n) (hc : ¬Nat.Prime n)
+  (hs : ∑ k ∈ Finset.Ico 1 n, k ^ (n - 1) ≡ n - 1 [MOD n]) :
+  have K := n.primeFactors.card;
+  have P := n.primeFactors.max' ⋯;
+  8146 ≤ K ∧
+    740189 ≤ P ∧
+      (¬(5 ∣ n ∧ 7 ∣ n ∧ 13 ∣ n) →
+          434 ≤ (List.filter (fun p => decide (740000 < p)) n.primeFactors.toList).length ∧ 746231 ≤ P) ∧
+        (K = 8146 → 10 ^ 86566 < n ∧ 10 ^ 4762 < P) ∧
+          (K ≤ 8273 → 10 ^ 66501 < n ∧ 10 ^ 332 < P) ∧
+            (n ≤ 10 ^ 66501 → 8274 ≤ K) ∧
+              (146965 ∣ n →
+                n < 10 ^ 235699 →
+                  1587 ≤ (List.filter (fun p => decide (50000 ≤ p ∧ p < 2500000)) n.primeFactors.toList).length ∧
+                    10 ^ 9 * P ^ 3 < n)
+GIUGA_FINAL_BEGIN
+'Giuga.AppendixA.Enlarged.cert8146' depends on axioms: [propext]
+'Giuga.AppendixA.Enlarged.cert8266' depends on axioms: [propext]
+'Giuga.AppendixA.enlarged8146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.enlarged8266' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.bridge8146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.bridge8273' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Final.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Final.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Final.count_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Final.missing_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixC.Sieve.Packing.certified' depends on axioms: [propext, Quot.sound]
+'Giuga.AppendixC.Sieve.Packing.covered' depends on axioms: [propext]
+'Giuga.AppendixC.Sieve.accept_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixC.Sieve.excludesSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixC.Sieve.solo_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.AppendixC.Sieve.scanned._native.native_decide.ax_1_1]
+'Giuga.AppendixC.power_sum_excludesSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.AppendixC.Sieve.scanned._native.native_decide.ax_1_1]
+'Giuga.AppendixC.power_sum_cube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.AppendixC.Sieve.scanned._native.native_decide.ax_1_1]
+'Giuga.Final.conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.AppendixC.Sieve.scanned._native.native_decide.ax_1_1]
+'Giuga.Final.all_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1,
+ Giuga.AppendixC.Sieve.scanned._native.native_decide.ax_1_1]
+GIUGA_FINAL_END

@@ -8,6 +8,14 @@ The original formal proof is [Bounds.lean](GiugaLean/Bounds.lean). The [Lean gui
 
 The second proof is [SecondBounds.lean](GiugaLean/SecondBounds.lean). It gives the same two unconditional bounds. For the alternative steps, see [the single omission inequality](GiugaLean/COUNT.md) and [the six-versus-ten contradiction](GiugaLean/PRIME.md). The [comparison guide](GiugaLean/SECOND-PROOF.md) identifies which lemmas, data and compiled checks the two arguments share.
 
+## The combined result
+
+Start with [FinalResults.lean](GiugaLean/FinalResults.lean). The declaration `Giuga.Final.all_bounds` defines $K$ and $P$ using the actual finite set of prime divisors. The count comes from the second proof. The largest-prime estimate uses the [strengthened derivation](GiugaLean/StrengthenedBounds.lean). Each additional statement is conditional only on the restrictions printed in the paper.
+
+- [Appendix A](GiugaLean/APPENDIX-A.md) follows the omissions, enlarged allocations and common-factor argument through the size bounds.
+- [Appendix C](GiugaLean/APPENDIX-C.md) treats the interval count and cubic inequality separately. Only the latter needs a compiled quotient search.
+- [The dependency report](GiugaLean/final-audit.txt) records what each theorem relies on. The [full replay](REPRODUCING.md#lean-verification) rebuilds the proofs and compares these dependencies.
+
 ## 1. Reduce the power sum
 
 Let $n>1$ be a composite solution and let $S$ be its set of prime divisors. For each $p\in S$, the sum through $n$ has the same residue modulo $p$ as the sum through $n-1$. Split it into $n/p$ complete blocks modulo $p$. Each block sums to zero unless $p-1$ divides $n-1$, in which case it sums to $-1$. Thus a solution needs

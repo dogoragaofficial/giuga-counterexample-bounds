@@ -31,9 +31,11 @@
 - [Appendix B. Reproducing the computations](#replay)
 - [Appendix B.1. Finding each Lean proof](#proofmap)
 - [Appendix B.2. A graph vertex by hand](#walkthrough)
-- [Appendix B.3. What the computer checks](#certificates)
+- [Appendix B.3. Checks in the archived proofs](#certificates)
+- [Appendix B.4. The strengthened Lean proof](#upgrade)
 - [Appendix C. A conditional interval count](#quadratic)
 - [Appendix C.1. Bounding the largest prime](#bands)
+- [Appendix C.2. The quotient sieve in Lean](#discounts)
 - [References and research record](#references)
 
 </details>
@@ -50,13 +52,13 @@ We prove that a composite $`n>1`$ passing this test must have at least **8,146 d
 
 We bound the number of primes missing from a reference set and use the exact reciprocal sum to rule out 8,138 factors. If all three small primes divide $`n`$ and the largest factor is below 740,189, simultaneous congruences and polynomial estimates force ten factors into an interval that admits at most six.
 
-The two Lean derivations share lemmas and data. The 8,146 bound uses only Lean’s standard axioms. For the 740,189 bound, the first derivation relies on 24 compiled checks and the second on 20. These additionally require trust in Lean’s compiler and runtime.
+Both Lean derivations share lemmas and data. The 8,146 bound uses only standard axioms. The archived proofs of the 740,189 bound use 24 and 20 compiled checks. The [strengthened proof](#upgrade) reduces this to **2**. The separate [quotient sieve](#discounts) uses one. Compiled calculations rely on Lean’s compiler and runtime.
 
-> **Scope.** These bounds hold at every size. Whether a composite number can pass the test remains open.
+> **Scope.** Both main bounds hold at every size. Whether a composite number can pass the test remains open.
 
 ## How to read this paper
 
-[Sections 2–5](#local) treat the count and [§§6–10](#tail) the largest prime. [Section 11](#comparison) compares the proofs and [§11.3](#contribution) identifies what changes from earlier work. [Appendix B](#replay) links the [proof archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969), [successful build](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) and [Lean declarations](#proofmap). [Appendices A](#sizes) and [C](#quadratic) report separate calculations outside Lean.
+[Sections 2–5](#local) treat the count and [§§6–10](#tail) the largest prime. [Section 11](#comparison) compares the proofs and [§11.3](#contribution) identifies what changes from earlier work. [Appendix B](#replay) links the [proof archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969), [successful build](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) and [Lean declarations](#proofmap). [Appendices A](#sizes) and [C](#quadratic) give further results with their verification status.
 
 AI agents developed the proofs, code and text under Mathias Lin’s direction. The paper has not undergone external peer review.
 
@@ -529,13 +531,13 @@ The second proof uses just the one price in (7). Its corresponding limits are $`
 
 For the core case the first proof establishes that the product of the prime factors above $`740000`$ exceeds $`10^{41}`$. The six possible factors in §7 have product below that threshold. The second proof puts their sharper 117-bit bound directly into the weighted inequalities and obtains the contradiction $`10\le|T|\le6`$.
 
-| Conclusion | First proof | Second proof |
+| Conclusion | Archived first proof | Archived second proof |
 |:--|:--|:--|
 | $`K\ge8146`$ | Standard axioms | Standard axioms |
 | $`P\ge740189`$ | 24 compiled checks | 20 compiled checks |
 | Theorem 2 | Not part of this proof | Standard axioms |
 
-The three standard axioms are propositional extensionality, classical choice and soundness of quotients. The additional checks use Lean’s `native_decide` and rely on the compiler and runtime. The second route replaces two comparisons of prime lists and two scans for polynomial roots. The remaining twenty checks concern graphs, credit allocations, mixed systems and polynomial rules.
+The three standard axioms are propositional extensionality, classical choice and soundness of quotients. The additional checks use Lean’s `native_decide` and rely on the compiler and runtime. The second route replaces two comparisons of prime lists and two scans for polynomial roots. The [new replay](#upgrade) verifies ten more checks in the kernel.
 
 The [comparison program](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/CompareProofs.lean) checks the precise hypotheses and conclusions, including how variables are bound. An isolated import test rejects a dependency of the second proof on the first proof’s final theorems. Neither combined result depends on an unfinished proof placeholder. See [one worked row](#walkthrough) and the [full list of compiled checks](#certificates).
 
@@ -628,7 +630,7 @@ This comparison is outside Lean. It does not establish historical priority or ex
 
 # Appendix A. Additional size restrictions
 
-**Computational supplement outside Lean.** The integer comparisons use Python and illustrate why attaining the smallest remaining factor count would require exceptionally large primes.
+**Lean proof.** The kernel checks both enlarged budgets, the common-factor argument and the finite comparisons. The three conclusions follow directly from the stated hypotheses in `FinalAppendixA.lean`.
 
 | Assumption | Consequences |
 |:--|:--|
@@ -792,7 +794,7 @@ This verifies one row. The [full checks](https://github.com/dogoragaofficial/giu
 
 <a name="certificates"></a>
 
-# Appendix B.3. What the computer checks
+# Appendix B.3. Checks in the archived proofs
 
 A reader can follow the argument from each vertex inequality to (22) by hand. To verify the numerical bound one must also check every row. The [dependency report](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/comparison.txt#L285-L289) lists the compiled computations on which each theorem depends. Searching every source file for a tactic also counts uses outside these theorems.
 
@@ -819,6 +821,35 @@ For the largest prime, the [conversion](https://github.com/dogoragaofficial/giug
 
 In the [paper repository](https://github.com/dogoragaofficial/giuga-counterexample-bounds), run `python -B tools/check_tables.py --taylor`. It compares all 22 coefficients and 49,230 retained rules and tests 232,766 divisibilities by binomial expansion. This separate arithmetic check does not verify the logarithmic weights or graph credits. The [reproduction guide](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/main/REPRODUCING.md) also explains how to compare the bundled files with both upstream archives.
 
+<a name="upgrade"></a>
+
+# Appendix B.4. The strengthened Lean proof
+
+In `StrengthenedBounds.lean`, the theorem `Giuga.Strengthened.counterexample_bounds` has the same statement as the archived second proof of Theorem 1. For the largest prime, 18 of the 20 compiled checks in that proof now run in Lean’s kernel.
+
+## What changed
+
+**Polynomial rules.** For each base in a rule table, the kernel checks that its greatest common divisor with the product of earlier bases is one. This proves pairwise coprimality for both tables. The kernel also checks the divisibility and logarithm bounds for every Taylor expansion.
+
+**Predecessor layers.** Within each group of equal bases the exponents must decrease. A new base must be coprime to the product of all previous groups. This single pass replaces the comparison of every pair. The kernel verifies divisibility and total payments for each layer.
+
+**Graph data.** The proof first identifies enumeration by array index with the original edge list. It splits the data into blocks of at most 256 records, checks every edge, sums edge prices and unused vertex weights, and proves both budget inequalities. For each vertex, a balanced index recovers the incident edges. The kernel checks the indices and payments against the original rows. It verifies polynomial credits by identifying enough paying rules in each table.
+
+## What still depends on the compiler
+
+The kernel also checks how much each vertex receives from the predecessor layers and the mixed congruence systems. The two remaining compiled decisions verify the systems themselves, one per design. They rely on Lean’s compiler and runtime. A separate integer calculation in `tools/check_credits.py` checks the same data.
+
+## Replaying this edition
+
+From `GiugaLean` in this edition, run the commands below. The script creates a fresh build directory. [Appendix B](#replay) describes the archived build.
+
+```text
+lake exe cache get
+lake env python3 -B final_replay.py --jobs 2
+```
+
+`Giuga.Final.all_bounds` in `FinalResults.lean` collects the conclusions from the composite power-sum hypothesis. `FinalAudit.lean` and `SupplementAudit.lean` compare statements and print assumptions. The replay checks the reported dependencies, including the separate quotient calculation in [Appendix C.2](#discounts).
+
 <a name="quadratic"></a>
 
 # Appendix C. A conditional interval count
@@ -829,7 +860,7 @@ Assume that $`n`$ is a composite solution of (1) and that
 146965\mid n,\qquad n<10^{235699}.
 ```
 
-Then **at least 1,587 distinct prime factors** lie in $`I=[50000,2500000)`$. We also obtain $`P<n^{1/3}/1000`$ in [Appendix C.1](#bands). **Neither estimate is formalized in Lean.**
+Then **at least 1,587 distinct prime factors** lie in $`I=[50000,2500000)`$. We also obtain $`P<n^{1/3}/1000`$ in [Appendix C.1](#bands). Lean now proves the interval count using only standard axioms. The [upper bound](#discounts) uses one compiled calculation.
 
 ## Bounding the contribution of small primes
 
@@ -849,7 +880,7 @@ Write $`m=|S\cap I|`$. The fixed primes have already been counted at full recipr
 L<L\sum_{r\in S}\frac1r\le968721855995+19714280m.
 ```
 
-At $`m=1586`$ the right side is $`999988704075<L`$. Hence $`m\ge1587`$. The [earlier count of 1,584](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/GiugaSquareClasses.md) used the looser bit ceiling 785,664. To reproduce the [sharper count](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic-audit/review_quadratic.md#5-separate-strengthening-without-a-numerical-preprint-premise), run from the archive root with Python 3.11.
+At $`m=1586`$ the right side is $`999988704075<L`$. Hence $`m\ge1587`$. The Lean proof groups the small primes into 1,620 disjoint stars and verifies the same budget. The [earlier count of 1,584](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/GiugaSquareClasses.md) used the looser bit ceiling 785,664. To reproduce the [sharper count](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic-audit/review_quadratic.md#5-separate-strengthening-without-a-numerical-preprint-premise), run from the archive root with Python 3.11.
 
 ```text
 python -B round-1/GiugaQuadratic-audit/quadratic_check.py
@@ -859,7 +890,7 @@ python -B round-1/GiugaQuadratic-audit/quadratic_check.py
 
 # Appendix C.1. Bounding the largest prime
 
-Retain all assumptions and notation of [Appendix C](#quadratic). For any $`p\in S`$, (2) gives $`n/p\equiv1`$ modulo both $`p`$ and $`p-1`$. Thus $`j=(n/p-1)/(p(p-1))`$ is a positive integer. For $`r\in S`$ other than $`p`$, reducing $`n=p[1+jp(p-1)]`$ modulo $`r`$ gives
+The two proofs under the [Appendix C](#quadratic) hypotheses share the following tests. [Appendix C.2](#discounts) gives the calculation used in Lean. For any $`p\in S`$, (2) gives $`n/p\equiv1`$ modulo both $`p`$ and $`p-1`$. Thus $`j=(n/p-1)/(p(p-1))`$ is a positive integer. For $`r\in S`$ other than $`p`$, reducing $`n=p[1+jp(p-1)]`$ modulo $`r`$ gives
 
 ```math
 j\not\equiv0,\qquad j(j-4)\equiv[j(2p-1)]^2\pmod r.
@@ -887,6 +918,38 @@ To reproduce the [full scan](https://github.com/dogoragaofficial/giuga-counterex
 python -B round-1/GiugaQuadratic/run_checked.py
 ```
 
+<a name="discounts"></a>
+
+# Appendix C.2. The quotient sieve in Lean
+
+We give a second way to exclude $`1\le j\le10^9`$ when $`p>10^9`$. Keep $`L=10^{12}`$ and use the weights $`w=w_{31250}`$ of [Appendix C](#quadratic). For $`r\ge1600000`$ the weight is zero. This includes the exceptional prime $`p`$, so we need no separate allowance for it.
+
+## A budget that works for every quotient
+
+Since $`n<10^{235699}<2^{782976}`$, the sum of the integer parts of $`\log_2 r`$ over $`r\in S`$ is at most $`782975`$. The five core weights sum to $`531234859392`$. By (3), the other primes must supply more than
+
+```math
+L-31250\cdot782975-531234859392=444297171858.
+```
+
+Partition the 61,560 candidate primes into 36,441 disjoint stars. Each star has a center $`a`$ and possibly no leaves. Every leaf $`q`$ satisfies $`a\mid q-1`$, and the sum of the leaf weights is at most $`w(a)`$. Normality forbids choosing both the center and a leaf. Thus each star costs at most $`w(a)`$. If $`a`$ fails a necessary test from [Appendix C.1](#bands), we can subtract
+
+```math
+d(a)=w(a)-\sum_{q\ \mathrm{leaf\ of}\ a}w(q).
+```
+
+The center weights sum to $`486292112175`$. Therefore the sum of the deductions must be strictly less than $`486292112175-444297171858=41994940317`$.
+
+## An exhaustive finite test
+
+Use the 390 largest deductions among centers below 16,000. Write $`j=b+146965t`$, with $`0\le b<146965`$ and $`0\le t<6805`$. First check nonzero residues and square discriminants at the five core primes using $`b`$. For each surviving pair in range, check the lifts modulo the prime squares using $`j`$. For any $`j`$ still possible, add $`d(a)`$ whenever the center fails a test.
+
+The sum always exceeds $`41995410067`$, a contradiction. Early exit occurs only after this threshold is crossed. Lean’s kernel checks coverage, the star inequalities and the implication from the scan. One compiled decision in `AppendixCScanEval.lean` checks the finite search. From the repository root, an independent implementation reproduces it with
+
+```text
+python3 -B tools/check_quotients.py GiugaLean
+```
+
 <a name="references"></a>
 
 # References and research record
@@ -901,7 +964,7 @@ python -B round-1/GiugaQuadratic/run_checked.py
 
 **4.** T. B. Hughes. [How many prime factors could a counterexample to Giuga’s conjecture have?](https://mathdiscoveries.org/results/giuga) Edition 7, 7 December 2026, unrefereed. The reference set, earlier factor count and relaxed examples motivate §§3–5. The [adapted Lean sources](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Giuga) retain the [Apache 2.0 license](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/LICENSE).
 
-**5.** [Size and counting bounds for Giuga–Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski](https://hexagonmath.org/pdf/2612.00263v1). [Hexagon 2612.00263v1](https://hexagonmath.org/2612.00263v1), contributed by Floris Alderliefste. Manuscript dated 2 December 2026. See Theorem 1.1 and Lemmas 3.2 and 4.1.
+**5.** [Size and counting bounds for Giuga–Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski](https://hexagonmath.org/pdf/2612.00263v1). [Hexagon 2612.00263v1](https://hexagonmath.org/2612.00263v1), AI-generated preprint submitted by Floris Alderliefste, dated 2 December 2026. See Theorem 1.1 and Lemmas 3.2 and 4.1.
 
 **6.** J. M. Grau and R. Sánchez Galán. [Size and counting bounds for Giuga’s primality conjecture](https://arxiv.org/pdf/2612.08266v1). Preprint, arXiv:2612.08266v1, 4 December 2026. See Theorems 2–4 and §§S3.3, S6.1–S6.2 for the polynomial and continued-fraction methods.
 
@@ -911,4 +974,4 @@ python -B round-1/GiugaQuadratic/run_checked.py
 
 [github.com/dogoragaofficial/giuga-counterexample-bounds](https://github.com/dogoragaofficial/giuga-counterexample-bounds)
 
-The [proof snapshot](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969) fixes the code and data used here at revision `4701e7c39ff330b94535b0a96b0bc94034a51969`. Mathias Lin directed the project. AI agents developed the arguments, wrote the code and text, and ran the internal checks. Independent mathematical review and priority remain open.
+The [proof snapshot](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969) fixes the baseline for the [strengthened proof](#upgrade) at revision `4701e7c39ff330b94535b0a96b0bc94034a51969`. Mathias Lin directed the project. AI agents developed the arguments, wrote the code and text, and ran the internal checks. Independent mathematical review and priority remain open.

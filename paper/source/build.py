@@ -6,7 +6,7 @@ def read(n): return (P/n).read_text(encoding="utf-8")
 def save(n,s): (P/n).write_text(s,encoding="utf-8",newline="\n")
 src=read("Giuga.md")
 sections=re.findall(r'^# (.*?) \{#([a-z]+)\}$',src,re.M)
-assert len(sections)==27,sections
+assert len(sections)==29,sections
 def conv(fmt):
     opts=['--wrap=none']
     if fmt=='html5': opts+=['--mathml']
@@ -22,12 +22,12 @@ def pdf():
     t=t.replace('Only inclusion matters.', '#windowplot\n\nOnly inclusion matters.')
     pages=re.split(r'(?m)(?=^= )',t)
     pages=[page.strip() for page in pages if page.strip()]
-    assert len(pages)==27,len(pages)
+    assert len(pages)==29,len(pages)
     parts=[]
     for i,chunk in enumerate(pages,1):
         size,lead,space=(13.15,0.75,1.08)
         section=sections[i-1][1]
-        if section in ('title','replay','references','certificates'):
+        if section in ('title','replay','references','certificates','upgrade','quadratic','bands','discounts','sizes','comparison'):
             size,lead,space=(12.35,0.64,0.89)
         if section=='certificates':
             chunk=re.sub(r'columns: \([\d.,% ]+\),', 'columns: (68%,16%,16%),', chunk, count=1)

@@ -1,10 +1,10 @@
 # Giuga’s conjecture · Bounds on a possible counterexample
 
-**[Read the full paper on GitHub](paper/README.md)** · **[Open the 27-page PDF](paper/Giuga-Prime-Factor-Bounds.pdf)** · [Original four-page summary](round-1/Giuga-report.pdf)
+**[Read the full paper on GitHub](paper/README.md)** · **[Open the 29-page PDF](paper/Giuga-Prime-Factor-Bounds.pdf)** · [Original four-page summary](round-1/Giuga-report.pdf)
 
 **Mathias Lin** · *Prime factors of a possible counterexample to Giuga’s conjecture* · 16 December 2026
 
-This 27-page English edition supersedes the earlier 19- and 24-page drafts. The [PDF](paper/Giuga-Prime-Factor-Bounds.pdf), [GitHub text](paper/README.md) and [offline HTML](paper/Giuga-Prime-Factor-Bounds.html) share [one source](paper/source/Giuga.md). For the HTML edition choose **Download raw file**. The four-page summary is an earlier research note.
+This 29-page English edition supersedes the earlier 19-, 24- and 27-page drafts. The [PDF](paper/Giuga-Prime-Factor-Bounds.pdf), [GitHub text](paper/README.md) and [offline HTML](paper/Giuga-Prime-Factor-Bounds.html) share [one source](paper/source/Giuga.md). For the HTML edition choose **Download raw file**. The four-page summary is an earlier research note.
 
 Mathias Lin directed the project. AI agents developed the arguments, wrote the code and manuscript, and performed the internal checks. Independent mathematical review and confirmation of originality are outstanding.
 
@@ -27,7 +27,21 @@ Every prime passes this test. **The conjecture remains open.** This repository g
 
 Both bounds apply to every composite solution, with no upper limit on $n$ and no requirement that $146965$ divide $n$.
 
-## Two Lean proofs of both bounds
+## What Lean proves in this edition
+
+[**Read the combined theorem**](GiugaLean/FinalResults.lean) · [Final assumption list](GiugaLean/final-audit.txt) · [Full verification runs](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/workflows/full-verification.yml)
+
+`Giuga.Final.all_bounds` starts with $n\ge2$, compositeness and the power sum. It includes both main bounds and the additional results below. The divisibility, size and factor-count restrictions appear as explicit implications. No external calculation is assumed as a hypothesis.
+
+| Conclusion | Compiled calculations used by Lean |
+| :--- | :--- |
+| $K\ge8146$, the missing-core results, all [Appendix A results](GiugaLean/APPENDIX-A.md) and the [1,587-factor count](GiugaLean/APPENDIX-C.md) | None. Only standard axioms. |
+| $P\ge740189$ in the [strengthened proof](GiugaLean/StrengthenedBounds.lean) | 2 |
+| $10^9P^3<n$ under the [Appendix C assumptions](paper/README.md#discounts) | One exhaustive test of the quotient range |
+
+Each compiled calculation uses Lean’s compiler and runtime in addition to the proof kernel. The [numerical replay](NUMERICAL-REPLAY.md) provides separate arithmetic checks. The [full build](REPRODUCING.md#lean-verification) checks the source, theorem statements and exact lists of assumptions. The two archived derivations share lemmas and data.
+
+## How the two archived proofs compare
 
 The [first proof](GiugaLean/Bounds.lean) and [second proof](GiugaLean/SecondBounds.lean) start from the power sum above. Lean checks that the two combined theorems have exactly the same hypotheses and conclusions. The [comparison](GiugaLean/CompareProofs.lean) also checks the way the arguments are bound. A separate import check excludes the original result modules from the second proof.
 
@@ -36,9 +50,9 @@ The [first proof](GiugaLean/Bounds.lean) and [second proof](GiugaLean/SecondBoun
 
 The two proofs share mathematical lemmas and numerical certificates. See [what is shared](GiugaLean/SECOND-PROOF.md), the [original log](GiugaLean/verification.txt#L126-L159), the [comparison log](GiugaLean/comparison.txt) and [GitHub verification runs](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/workflows/lean.yml).
 
-## Which version passed?
+## Archived verification record
 
-The [successful GitHub run](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) rebuilt both derivations at [`4701e7c`](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969). The [verification tag](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/lean-verified-4701e7c) points to that same commit. Later paper revisions preserve those proof files. The [proof archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/archive/4701e7c39ff330b94535b0a96b0bc94034a51969.zip) contains the verified inputs. The [current paper edition](paper/) adds exposition and optional audit tools. A shallow clone may omit the historical commit.
+The [successful GitHub run](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) rebuilt both derivations at [`4701e7c`](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969). The [verification tag](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/lean-verified-4701e7c) points to that same commit. Later paper revisions preserve those proof files. The [proof archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/archive/4701e7c39ff330b94535b0a96b0bc94034a51969.zip) contains the verified inputs. The [current edition](paper/) adds the strengthened derivation and formal proofs of the appendices. The historical run covers only the archived files. A shallow clone may omit the historical commit.
 
 In a current checkout or an extracted ZIP of the paper edition, run these checks from the root with Python 3.11. No Lean installation is needed for these commands.
 
@@ -48,7 +62,7 @@ python -B tools/check_vertex.py
 python -B tools/check_tables.py --taylor
 ```
 
-The first compares 144 files, including all 79 Lean modules, with the verified snapshot. The second reproduces the worked example at prime 103. The third compares the published coefficients and rule tables with their Lean encodings and checks the Taylor divisibilities. For a full proof build or the optional external archive comparison, see [Reproducing the proofs](REPRODUCING.md).
+The first checks the [release manifest](RELEASE.sha256) and compares 144 files, including all 79 archived Lean modules, with the verified snapshot. The second reproduces the worked example at prime 103. The third compares the published coefficients and rule tables with their Lean encodings and checks the Taylor divisibilities. For a full proof build or the optional external archive comparison, see [Reproducing the proofs](REPRODUCING.md).
 
 ## The step to scrutinize
 
@@ -60,15 +74,16 @@ The [factor-count argument, §§2–3](round-1/Giuga-8146/Proof.md) combines tho
 
 **Also checked in Lean.** If at least one of 5, 7 and 13 does not divide the composite solution, then at least **434** of its prime factors exceed 740,000 and **$P\ge746231$**. See [the two corollaries](GiugaLean/SecondBounds.lean) and [the interval count](GiugaLean/SecondWindow.lean). This leaves the general bound unchanged.
 
-The three rows below are computational supplements. They have not been formalized in Lean. See [Appendix A](paper/README.md#sizes) and [Appendix C](paper/README.md#quadratic).
+Lean also proves the following conditional results. See [Appendix A](paper/README.md#sizes) and [Appendix C](paper/README.md#quadratic).
 
 | If a composite solution satisfies | The argument gives |
 | :--- | :--- |
 | $n\le 10^{66501}$ | $K\ge 8274$ |
+| $K\le8273$ | $n>10^{66501}$ and $P>10^{332}$ |
 | $K=8146$ | $n>10^{86566}$ and $P>10^{4762}$ |
 | $146965$ divides $n$ and $n<10^{235699}$ | $P<\sqrt[3]{n}/1000$ and at least 1,587 prime factors in $[50000,2500000)$ |
 
-The first two rows use [§4.1 and its integer checks](round-1/Giuga-8146/Proof.md). For the last row, read the [quadratic argument](round-1/GiugaQuadratic/GiugaSquareClasses.md) together with the [refinement from 1,584 to 1,587](round-1/GiugaQuadratic-audit/review_quadratic.md). These conditional statements do not raise the general lower bound on the number of digits.
+The first three rows use [§4.1 and its integer checks](round-1/Giuga-8146/Proof.md). For the last row, read the [quadratic argument](round-1/GiugaQuadratic/GiugaSquareClasses.md) together with the [refinement from 1,584 to 1,587](round-1/GiugaQuadratic-audit/review_quadratic.md). These conditional statements do not raise the general lower bound on the number of digits.
 
 ## Start with the factor count
 
@@ -82,7 +97,7 @@ This one command covers the factor count and both size refinements. Compare with
 
 ## Scope and credits
 
-The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The [original research packets](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
+The [Lean project](GiugaLean/) is an AI-assisted formalization of the main and conditional bounds. The [original research packets](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
 
 The [research packet](round-1/README.md) contains the updated report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods and [licenses and reuse](LICENSES.md) for the scope of each license.
 

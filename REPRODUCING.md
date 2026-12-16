@@ -10,7 +10,7 @@ python -B tools/check_vertex.py
 python -B tools/check_tables.py --taylor
 ```
 
-- **File identity.** [check_release.py](tools/check_release.py) verifies the two pinned manifests, their 141 entries, and the Lean workflow. It includes all 79 Lean source modules. It works offline, even from a ZIP or shallow clone. It checks bytes only. The [passing build](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) belongs to [the proof commit](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969).
+- **File identity.** [check_release.py](tools/check_release.py) verifies the two pinned manifests, their 141 entries, and the Lean workflow. It includes the original 79 Lean sources and checks every file listed in [the release manifest](RELEASE.sha256). In a Git checkout it also compares the tracked paths. The manifest excludes itself. For authenticity, start from a trusted copy or a specific commit. It works offline, even from a ZIP or shallow clone. It checks bytes only. The [passing build](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) belongs to [the proof commit](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969).
 - **One worked vertex.** [check_vertex.py](tools/check_vertex.py) decodes vertex 103 and the edge joining it to 17 from the small graph. It verifies the rounding and the exact payment in [Appendix B.2](paper/README.md#walkthrough).
 - **Two rule tables.** [check_tables.py](tools/check_tables.py) compares 22 signed coefficients and 49,230 retained rows, checks the prime bases and verifies the active predecessor conditions. With `--taylor` it also checks 232,766 divisibilities by binomial expansion. Installing `gmpy2` speeds up this step. The script omits logarithm bounds, graph payments and the Lean replay.
 
@@ -36,6 +36,16 @@ python -B tools/check_sources.py Giuga.zip Hughes.zip
 
 The [source comparison](tools/check_sources.py) checks the archive digest for Zenodo and compares the four embedded data files, 13 unchanged Hughes files and the Apache license with the upstream archives. It also checks the digest of the fifth certificate used in the historical comparison. It does not execute either archive or check the adapted `Prefix.lean`. [License and modification notes](LICENSES.md) identify the original works.
 
+## Separate numerical checks
+
+Run the following from the repository root. See [Numerical replay](NUMERICAL-REPLAY.md) for what each one measures and the distinct roles of the Python and C# programs. The quotient scan is exhaustive and can take several minutes.
+
+```sh
+python3 -B tools/check_allocations.py GiugaLean
+python3 -B tools/check_credits.py
+python3 -B tools/check_quotients.py GiugaLean
+```
+
 ## Lean verification
 
 Start at the repository root with Git, [elan](https://github.com/leanprover/elan) and Python 3.10 or later on a 64-bit machine. The project pins Lean and mathlib to 4.35.0. Keep the supplied lockfile. The first run downloads the toolchain, dependencies and mathlib cache.
@@ -45,12 +55,26 @@ cd GiugaLean
 sha256sum -c SHA256SUMS
 python3 -B check_second.py
 lake exe cache get
-lake env python3 -B compare_proofs.py --jobs 2
+python3 -B test_final_replay.py
+python3 -B test_final_checks.py
+lake env python3 -B final_replay.py --jobs 2 --save ../full-replay.log
+python3 -B final_replay.py --report ../full-replay.log
 ```
 
-The checksum command uses GNU coreutils. On a machine with limited memory, choose `--jobs 1`. The [numerical check](GiugaLean/check_second.py) uses the complete checkout and needs no Lean installation. The [comparison driver](GiugaLean/compare_proofs.py) builds both proofs in a fresh directory, checks the second import graph in isolation, and compares the theorem statements and axiom lists. Expect 79 local modules plus one temporary probe. Module order and timing can vary.
+Use GNU coreutils for the checksum command. Choose `--jobs 1` if memory is limited. The [replay driver](GiugaLean/final_replay.py) takes a fingerprint of all project sources and the verification inputs, copies them to a temporary directory, filters previous project objects from the Lean search path and builds every module, including a separate probe for the second proof. It compares the archived proofs, checks [the strengthened proof](GiugaLean/SupplementAudit.lean) and audits [the complete conclusions](GiugaLean/FinalAudit.lean). A successful run ends with the number of modules and confirmation of the isolation probe.
 
-Look for `Same elaborated statements` and the confirmation that all ten auxiliary reports match. The [original run](GiugaLean/verification.txt#L126-L161) and the [second comparison](GiugaLean/comparison.txt) record different stages of the work. To rebuild just one development, use one of the following commands in `GiugaLean`.
+The log path must be new. The last command checks a saved transcript against the current files without running Lean. This detects a stale transcript but cannot authenticate its origin. To reproduce the proof, run the build itself. The [full workflow](.github/workflows/full-verification.yml) also runs the independent arithmetic checks.
+
+For a short inspection of the supplied assumption reports, without recompilation, run
+
+```sh
+python3 -B audit_supplement.py --report supplement-audit.txt
+python3 -B final_checks.py final-audit.txt
+```
+
+### Archived proofs only
+
+The [original run](GiugaLean/verification.txt#L126-L161) and the [second comparison](GiugaLean/comparison.txt) record earlier stages. Use `lake env python3 -B compare_proofs.py --jobs 2` for those two proofs alone. To rebuild just one development, use one of the following commands in `GiugaLean`.
 
 ```sh
 lake env python3 -B verify.py --target Bounds --jobs 2
@@ -58,6 +82,14 @@ lake env python3 -B verify.py --target SecondBounds --jobs 2
 ```
 
 The [GitHub workflow](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules, runs regression tests and the comparison driver, and checks the first theorem against the previous transcript. The [project guide](GiugaLean/README.md) explains how to check just one bound. Data regeneration is optional. If regenerating in a copy of this checkout, set `V=../round-1/Giuga-740000/verify_740000.py` from inside `GiugaLean`. The generators overwrite files.
+
+## Regenerate supplementary certificates
+
+The full Lean build uses the committed inputs. To reproduce the supplementary files from the earlier data in an isolated temporary directory, run the following command at the repository root with Python 3.11 or later. It compares all generated sources byte for byte without overwriting the checkout.
+
+```sh
+python3 -B tools/check_generators.py
+```
 
 ## Original research calculations
 

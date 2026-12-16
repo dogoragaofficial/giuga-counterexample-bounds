@@ -20,8 +20,8 @@ assert [n for n,k in plot if k=='eligible']==[740023,740053,740059,740087,740099
 assert sum(k=='incompatible' for n,k in plot)==34
 figure='<figure><div class="sieve" aria-hidden="true">'+''.join(f'<i class="{kind}" title="{n:,} · {kind}"></i>' for n,kind in plot)+'</div><figcaption><span><i class="eligible"></i>6 survivors</span><span><i class="incompatible"></i>34 incompatible</span><span><i class="divisible"></i>54 removed by trial division</span></figcaption></figure>'
 body=body.replace('<p>Only inclusion matters.',figure+'\n<p>Only inclusion matters.')
-toc=["Overview","The question","From sums to primes","The small primes","Omissions and additions","Approximation lemma","Completing the sum","Missing core primes","The six possibilities","Local congruences","Congruence credits","Polynomial bounds","The graph inequality","The contradiction","What Lean checks","First proof · Count","First proof · Product","What changes","Size restrictions","Finite comparisons","Reproducing the proof","Lean proof guide","Worked graph example","Certificate checks","1,587 factors in an interval","Conditional upper bound","References"]
-nums=['','1','2','3','4','5','5.1','6','7','8','8.1','9','10','10.1','11','11.1','11.2','11.3','A','A.1','B','B.1','B.2','B.3','C','C.1','']
+toc=["Overview","The question","From sums to primes","The small primes","Omissions and additions","Approximation lemma","Completing the sum","Missing core primes","The six possibilities","Local congruences","Congruence credits","Polynomial bounds","The graph inequality","The contradiction","What Lean checks","First proof · Count","First proof · Product","What changes","Size restrictions","Finite comparisons","Reproducing the proof","Lean proof guide","Worked graph example","Archived checks","Strengthened Lean proof","1,587 factors in an interval","Conditional upper bound","Quotient sieve in Lean","References"]
+nums=['','1','2','3','4','5','5.1','6','7','8','8.1','9','10','10.1','11','11.1','11.2','11.3','A','A.1','B','B.1','B.2','B.3','B.4','C','C.1','C.2','']
 assert len(sections)==len(nums)==len(toc)
 nav=''
 for i,((heading,id_),label) in enumerate(zip(sections,toc)):
@@ -71,7 +71,7 @@ footer{padding-top:18px;border:0}details{display:none}
 """
 page=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Mathias Lin"><meta name="referrer" content="no-referrer"><meta name="description" content="A computer-assisted proof that a composite passing Giuga’s test must have at least 8,146 distinct prime factors and a prime divisor of at least 740,189."><title>{title}</title><style>{css}</style></head>
-<body><div class="shell"><nav aria-label="Paper contents">{nav}</nav><main><div class="meta"><span>Number theory</span><span>Research manuscript</span></div>
+<body><div class="shell"><nav aria-label="Paper contents">{nav}</nav><main><div class="meta"><span>Number theory</span><span>Formal verification edition</span></div>
 <details><summary>Contents</summary><nav aria-label="Paper contents for narrow screens">{nav}</nav></details>
 {body}
 <footer><a href="#title">Back to the beginning ↑</a><span>16 December 2026</span></footer>

@@ -1,0 +1,74 @@
+GIUGA_SUPPLEMENT_BEGIN
+'Giuga.Second.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Second.prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Funding.high_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.high_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.high_order._native.native_decide.ax_1_1,
+ Giuga.Funding.small_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.small_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.small_order._native.native_decide.ax_1_1,
+ Giuga.GraphPoly.highCheck._native.native_decide.ax_1_1,
+ Giuga.GraphPoly.smallCheck._native.native_decide.ax_1_1,
+ Giuga.Heights.coprime0._native.native_decide.ax_1_1,
+ Giuga.Heights.coprime1._native.native_decide.ax_1_1,
+ Giuga.Heights.tests0._native.native_decide.ax_1_1,
+ Giuga.Heights.tests1._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_1,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_2,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_3,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_1,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_2,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_3]
+'Giuga.Strengthened.prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
+'Giuga.Strengthened.counterexample_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
+'Giuga.Strengthened.classical_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
+'Giuga.Strengthened.coprime0' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.coprime1' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.tests0' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.tests1' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.small_order' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.high_order' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.small_alloc' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.high_alloc' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.smallVertices' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.highVertices' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.Poly.small₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.Poly.small₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.Poly.high₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.Poly.high₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.Fund.small_credits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.Fund.high_credits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.small_edges' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.high_edges' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.small_budget' depends on axioms: [propext, Quot.sound]
+'Giuga.Strengthened.high_budget' depends on axioms: [propext, Quot.sound]
+'Giuga.AppendixA.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.tail_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.original_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.crt' does not depend on any axioms
+'Giuga.AppendixA.lam_eq' does not depend on any axioms
+'Giuga.AppendixA.checked8146' does not depend on any axioms
+'Giuga.AppendixA.checked8266' does not depend on any axioms
+'Giuga.AppendixA.products8146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixA.products8266' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixC.power_sum_1587' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixC.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.AppendixC.cube_of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+GIUGA_SUPPLEMENT_END

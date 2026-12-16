@@ -7,7 +7,7 @@
 #let hair=rgb("#bfd1d4")
 #let sans="Calibri"
 #let face="Libertinus Serif"
-#let running=("Research manuscript","The question","Arithmetic preliminaries","Factor count","Factor count","Factor count","Factor count","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Formal verification","First proof · Factor count","First proof · Largest prime","Prior work","Additional estimates","Additional estimates","Reproducibility","Lean proof guide","Worked example","Computational checks","Conditional estimates","Conditional estimates","Bibliography")
+#let running=("Formal verification edition","The question","Arithmetic preliminaries","Factor count","Factor count","Factor count","Factor count","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Formal verification","First proof · Factor count","First proof · Largest prime","Prior work","Additional estimates","Additional estimates","Reproducibility","Lean proof guide","Worked example","Archived checks","Strengthened Lean proof","Conditional estimates","Conditional estimates","Quotient sieve in Lean","Bibliography")
 #set page(paper:"a4",margin:(x:56pt,top:69pt,bottom:57pt),
  header-ascent:19pt,footer-descent:12pt,
  header:context {
