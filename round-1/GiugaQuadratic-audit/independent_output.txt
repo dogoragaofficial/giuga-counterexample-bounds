@@ -1,0 +1,13 @@
+Allowed t residues before lifting: [[2, 4], [1, 3, 4], [1, 2, 3, 4, 6, 11], [2, 4, 7, 8, 10, 11, 13, 14], [1, 3, 4, 5, 9, 11, 12, 14, 18]]
+t survivors, first: 5049305 157
+d survivors: 1899475
+Marginal stop, parameter, prefix length, upper bound: t 334633587 896 999999999993
+Marginal stop, parameter, prefix length, upper bound: d 92011794 896 999999999793
+Bit ceiling, base, per prime, minimum: 785664 968773057019 19714280 1584
+Bit ceiling, base, per prime, minimum: 782976 968721855995 19714280 1587
+Bit ceiling, base, per prime, minimum: 220000 957998289147 19714280 2131
+Separate size estimate: residual, c, lower bound on log2 n: 977271837354 173000 131376
+Subset size and sufficient lower exponent in n > 2*10^e: 964 39524
+Subset size and sufficient lower exponent in n > 2*10^e: 1584 64944
+Subset size and sufficient lower exponent in n > 2*10^e: 1587 65067
+Independent finite checks passed. Run GiugaSplit.cs for exhaustive graph scans.

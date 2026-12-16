@@ -1,0 +1,8 @@
+intervalBase=968773057019 each=19714280 required=1584
+mode=d limit=100000000 primes=61560 base=605787328142 candidates=1899475
+maxBound=999999999793 at parameter=92011794 scale=1000000000000 unresolved=0
+vertices examined=1249297344 max per parameter=11328
+intervalBase=968773057019 each=19714280 required=1584
+mode=t limit=1000000000 primes=61560 base=605787328142 candidates=5049305
+maxBound=999999999993 at parameter=334633587 scale=1000000000000 unresolved=0
+vertices examined=2900551488 max per parameter=11456

@@ -1,0 +1,10 @@
+Other prefixes: 14 maximum (scaled weight, prefix): (304040100572397187, (5, 7))
+Greedy count, last prime, scaled surplus: 8135 321053 294888153685
+Covered nongreedy vertices: 7725
+t, excluded s threshold, sum of smallest slacks, scaled cost floor, z0, zt, final exponent
+0 225 3448839149974 3448839149974 3174 3174 5881
+1 190 2405133123298 3401133123298 2684 8060 10347
+2 150 1444283254780 3436283254780 2124 19148 20955
+3 70 314198293685 3302198293685 1004 27212 28059
+Digits of g, Euclidean divisions, largest quotient: 40733 78844 1088728
+All finite checks passed.

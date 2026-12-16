@@ -1,0 +1,12 @@
+Other prefixes: 14 (997401481131, [5, 7])
+Optional extension: primes after Q below 740189, eligible: 14 [740023, 740053, 740059, 740087, 740099, 740123]
+Polynomial, no-root prime, substitutions, H: polynomial_00.hex 2000081 25356 2312805
+Polynomial, no-root prime, substitutions, H: size_rebalanced_01.hex 2000029 25351 2331733
+Predecessor layers, shared layers: 4608 397
+small 735000 ceiling after original tail / 10^12: 999877519646 stronger tail using rounded main part / 10^12: 999877536080
+small 740000 ceiling after original tail / 10^12: 999887601161 stronger tail using rounded main part / 10^12: 999887601715
+Predecessor layers, shared layers: 5845 933
+full 735000 ceiling after original tail / 10^12: 999999510178 stronger tail using rounded main part / 10^12: 999999979754
+Predecessor layers, shared layers: 5760 947
+high 740000 ceiling after original tail / 10^12: 999999735838 stronger tail using rounded main part / 10^12: 999999736150
+All independent bounds matched. Use with audit740_crt.py.

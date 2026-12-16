@@ -1,0 +1,12 @@
+Prime count, largest prime, digits, tail counts: 13490 740123 72082 [10792, 8970, 7209]
+Reciprocal numerator floor sum at scale 10^22: 10000008836883358224175
+Seven local rules, small progression and seven small-prime checks pass.
+Cofactor modulo 37 is 2. This is NOT a Giuga counterexample.
+prime_cap 10 tables. Minimum whole bits of slack: 1123
+certificate 16 tables. Minimum whole bits of slack: 4685
+size_refinement 26 tables. Minimum whole bits of slack: 4518
+All 11 columns used by Lean PolyCap pass the normalized height tests.
+Homogeneous table 0 passes. Slack in bits before tenth root at least 27875
+Homogeneous table 1 passes. Slack in bits before tenth root at least 134775
+Round 1 high/512 fails. E^2 exceeds 2^32 M n by more than 2^55980.
+Mixed-system Euclidean steps and maximum quotient: 190662 1990593

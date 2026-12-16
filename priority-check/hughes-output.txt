@@ -1,0 +1,4 @@
+﻿All scaled by 10^8. Count lower numerator, available loss, loss left at t=3:
+813412331841 387668159 88643393
+Loss for cheapest 3104 and 3105 omissions: 88410333 90611373
+W321169: 8138 primes, 133 outside the S6 reference set, cofactor at 5 is 2.

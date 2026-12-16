@@ -1,0 +1,17 @@
+Odd primes through 368000: 31381    |G|: 8135    max G: 321053
+Other prefixes: 14   maximum: (304040100572397187, (5, 7))
+B, retained, outside, unpaid: 321053 8135 7725 0
+t, cap, loss, z(t), final: 0 225 3448839149974 3174 5881
+t, cap, loss, z(t), final: 1 190 2405133123298 8060 10347
+t, cap, loss, z(t), final: 2 150 1444283254780 19148 20955
+t, cap, loss, z(t), final: 3 70 314198293685 27212 28059
+CF lengths and maxima for delta/g, c/N: (78844, 1088728) (106292, 54225)
+B, retained, outside, unpaid: 334000 8425 8027 0
+K, excluded s, available, loss, e: 8146 282 17065904161620 17226324723017 86300
+Optional: max s, costs at s and s+1, exponent: 280 17056316956776 17141285593387 86566
+Optional: K ceiling, t checked from 0 to, P(n) exponent: 8146 11 4762
+B, retained, outside, unpaid: 368000 9171 8803 0
+K, excluded s, available, loss, e: 8266 910 204459800493080 206560166935151 65500
+Optional: max s, costs at s and s+1, exponent: 903 204360565494238 204674367916919 66501
+Optional: K ceiling, t checked from 0 to, P(n) exponent: 8266 131 332
+Independent arithmetic checks passed.
