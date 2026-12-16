@@ -9,3 +9,5 @@ Thumbs.db
 /MaxLeanCertL5.lean
 /GiugaLean/.lake/
 /GiugaLean/.verify-*/
+/GiugaLean/.compare-*/
+/GiugaLean/fixture-*/

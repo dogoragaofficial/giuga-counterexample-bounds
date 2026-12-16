@@ -92,9 +92,9 @@ namespace Small
 theorem pool_eq : w.pool = Giuga.Pool.primes := by native_decide
 theorem pool_nodup : w.pool.Nodup := pool_eq.symm ▸ Giuga.Pool.distinct
 
-theorem checked : Checked small w :=
+theorem checked (hp : w.pool = Giuga.Pool.primes) : Checked small w :=
   checked_of (rows := rows) (lookup := lookup) (size := size) (d := small)
-    pool_eq (by native_decide) (by native_decide) (by native_decide)
+    hp (by native_decide) (by native_decide) (by native_decide)
 
 end Small
 
@@ -103,9 +103,9 @@ namespace High
 theorem pool_eq : w.pool = Giuga.Pool.primes := by native_decide
 theorem pool_nodup : w.pool.Nodup := pool_eq.symm ▸ Giuga.Pool.distinct
 
-theorem checked : Checked high w :=
+theorem checked (hp : w.pool = Giuga.Pool.primes) : Checked high w :=
   checked_of (rows := rows) (lookup := lookup) (size := size) (d := high)
-    pool_eq (by native_decide) (by native_decide) (by native_decide)
+    hp (by native_decide) (by native_decide) (by native_decide)
 
 end High
 end Giuga.Graph

@@ -7,13 +7,21 @@ Start at the repository root with Git, [elan](https://github.com/leanprover/elan
 ```sh
 cd GiugaLean
 sha256sum -c SHA256SUMS
+python3 -B check_second.py
 lake exe cache get
-lake env python3 verify.py --jobs 2
+lake env python3 -B compare_proofs.py --jobs 2
 ```
 
-The checksum command uses GNU coreutils. On a machine with limited memory, choose `--jobs 1`. The [driver](GiugaLean/verify.py) builds the 64 local modules from source in a fresh temporary directory. Look for `Checked 64 source modules` and compare the final theorem and both axiom lists with the [recorded output](GiugaLean/verification.txt#L126-L161). The order and timing of independent modules can vary.
+The checksum command uses GNU coreutils. On a machine with limited memory, choose `--jobs 1`. The [numerical check](GiugaLean/check_second.py) uses the complete checkout and needs no Lean installation. The [comparison driver](GiugaLean/compare_proofs.py) builds both proofs in a fresh directory, checks the second import graph in isolation, and compares the theorem statements and axiom lists. Expect 79 local modules plus one temporary probe. Module order and timing can vary.
 
-The [GitHub workflow](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules and their dependencies, runs the same driver, and checks the final output. The [project guide](GiugaLean/README.md) explains how to check just one bound. Data regeneration is optional. If regenerating in a copy of this checkout, set `V=../round-1/Giuga-740000/verify_740000.py` from inside `GiugaLean`. The generators overwrite files.
+Look for `Same elaborated statements` and the confirmation that all ten auxiliary reports match. The [original run](GiugaLean/verification.txt#L126-L161) and the [second comparison](GiugaLean/comparison.txt) record different stages of the work. To rebuild just one development, use one of the following commands in `GiugaLean`.
+
+```sh
+lake env python3 -B verify.py --target Bounds --jobs 2
+lake env python3 -B verify.py --target SecondBounds --jobs 2
+```
+
+The [GitHub workflow](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules, runs regression tests and the comparison driver, and checks the first theorem against the previous transcript. The [project guide](GiugaLean/README.md) explains how to check just one bound. Data regeneration is optional. If regenerating in a copy of this checkout, set `V=../round-1/Giuga-740000/verify_740000.py` from inside `GiugaLean`. The generators overwrite files.
 
 ## Original research calculations
 

@@ -4,7 +4,9 @@
 
 This guide links the mathematical implications to the exact calculations. The detailed proofs and internal reviews are preserved in [round-1](round-1/README.md).
 
-For the formal argument, start at [Bounds.lean](GiugaLean/Bounds.lean). Its two branches end in [FactorCount.lean](GiugaLean/FactorCount.lean) and [LargestPrime.lean](GiugaLean/LargestPrime.lean). The [Lean guide](GiugaLean/README.md#guide-to-the-formal-arguments) maps the intermediate steps, some of which differ from the calculations below.
+The original formal proof is [Bounds.lean](GiugaLean/Bounds.lean). The [Lean guide](GiugaLean/README.md#guide-to-the-formal-arguments) maps its intermediate steps to the calculations below.
+
+The second proof is [SecondBounds.lean](GiugaLean/SecondBounds.lean). It gives the same two unconditional bounds. For the alternative steps, see [the single omission inequality](GiugaLean/COUNT.md) and [the six-versus-ten contradiction](GiugaLean/PRIME.md). The [comparison guide](GiugaLean/SECOND-PROOF.md) identifies which lemmas, data and compiled checks the two arguments share.
 
 ## 1. Reduce the power sum
 

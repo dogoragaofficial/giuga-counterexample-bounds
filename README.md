@@ -2,7 +2,7 @@
 
 **Research note · 16 December 2026 · Independent review invited**
 
-[Lean theorem](GiugaLean/Bounds.lean) · [Rebuild the proof](REPRODUCING.md#lean-verification) · [Four-page report (PDF)](round-1/Giuga-report.pdf) · [Proof guide](PROOF-GUIDE.md) · [Comparison with earlier work](priority-check/README.md)
+[Compare both Lean proofs](GiugaLean/SECOND-PROOF.md) · [Rebuild](REPRODUCING.md#lean-verification) · [Four-page report (PDF)](round-1/Giuga-report.pdf) · [Proof guide](PROOF-GUIDE.md) · [Comparison with earlier work](priority-check/README.md)
 
 Giuga asked whether a composite integer $n>1$ can satisfy
 
@@ -19,14 +19,14 @@ Every prime passes this test. **The conjecture remains open.** This repository g
 
 Both bounds apply to every composite solution, with no upper limit on $n$ and no requirement that $146965$ divide $n$.
 
-## Lean proof of both bounds
+## Two Lean proofs of both bounds
 
-[`Giuga.counterexample_bounds`](GiugaLean/Bounds.lean) starts from the power sum above. It counts distinct prime factors and produces a prime divisor at least 740,189, which gives the same lower bound for the largest prime divisor.
+The [first proof](GiugaLean/Bounds.lean) and [second proof](GiugaLean/SecondBounds.lean) start from the power sum above. Lean checks that the two combined theorems have exactly the same hypotheses and conclusions. The [comparison](GiugaLean/CompareProofs.lean) also checks the way the arguments are bound. A separate import check excludes the original result modules from the second proof.
 
-- **[At least 8,146 distinct prime factors](GiugaLean/FactorCount.lean).** Lean reports only its standard axioms `propext`, `Classical.choice` and `Quot.sound`.
-- **[A prime divisor of at least 740,189](GiugaLean/LargestPrime.lean).** Lean also reports 24 computations performed by `native_decide`. This proof and the combined theorem rely on Lean’s compiler and runtime in addition to the kernel.
+- **At least 8,146 distinct prime factors.** Both [the original proof](GiugaLean/FactorCount.lean) and [the new argument using one inequality](GiugaLean/COUNT.md) use only Lean’s three standard axioms.
+- **A prime divisor of at least 740,189.** The [first proof](GiugaLean/LargestPrime.lean) relies on 24 compiled checks. The [second](GiugaLean/PRIME.md) reduces this to 20 and derives a contradiction between at most six and at least ten factors in the same interval. Both rely on Lean’s compiler and runtime for those checks.
 
-See the [formal proof guide](GiugaLean/README.md), [recorded theorem and axiom lists](GiugaLean/verification.txt#L126-L159) and [GitHub verification runs](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/actions/workflows/lean.yml). The additional conditional estimates below are outside the scope of the combined theorem.
+The two proofs share mathematical lemmas and numerical certificates. See [what is shared](GiugaLean/SECOND-PROOF.md), the [original log](GiugaLean/verification.txt#L126-L159), the [comparison log](GiugaLean/comparison.txt) and [GitHub verification runs](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/actions/workflows/lean.yml).
 
 ## The step to scrutinize
 
@@ -35,6 +35,10 @@ Hughes exhibits a set of 8,138 primes satisfying seven relaxed conditions. To ex
 The [factor-count argument, §§2–3](round-1/Giuga-8146/Proof.md) combines those four cases with the exact reciprocal identity and a continued-fraction estimate. The [proof guide](PROOF-GUIDE.md) shows where the contradiction enters. The [comparison packet](priority-check/README.md) explains the overlap with previous methods and includes a 13,490-prime example that separates particular tests. That example fails the required congruence at 37.
 
 ## Additional results under explicit hypotheses
+
+**Also checked in Lean.** If at least one of 5, 7 and 13 does not divide the composite solution, then at least **434** of its prime factors exceed 740,000 and **$P\ge746231$**. See [the two corollaries](GiugaLean/SecondBounds.lean) and [the interval count](GiugaLean/SecondWindow.lean). This leaves the general bound unchanged.
+
+The following three estimates come from the original research calculations. They are outside the scope of the two combined Lean theorems.
 
 | If a composite solution satisfies | The argument gives |
 | :--- | :--- |

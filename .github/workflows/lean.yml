@@ -6,6 +6,10 @@ on:
     paths:
       - 'GiugaLean/**'
       - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - 'GiugaLean/**'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
 
 permissions:
@@ -14,7 +18,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: GiugaLean
@@ -25,6 +29,8 @@ jobs:
           persist-credentials: false
       - name: Check the project manifest
         run: sha256sum --strict -c SHA256SUMS
+      - name: Recompute small numerical checks
+        run: python3 -B check_second.py
       - name: Set up Lean
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
@@ -37,11 +43,15 @@ jobs:
           mapfile -t roots < <(awk '$1 == "import" {print $2} $1 == "public" && $2 == "import" {print $3}' *.lean Giuga/*.lean | grep '^Mathlib\.' | sort -u)
           test "${#roots[@]}" -gt 0
           lake exe cache get "${roots[@]}"
-      - name: Check both proofs from source
-        run: lake env python3 verify.py --jobs 2 | tee "$RUNNER_TEMP/giuga.log"
+      - name: Exercise the comparison driver
+        run: |
+          export LEAN_TEST_BIN="$(dirname "$(lake env which lean)")"
+          lake env python3 -B test_compare_proofs.py
+      - name: Build and compare both derivations from source
+        run: lake env python3 -B compare_proofs.py --jobs 2 | tee "$RUNNER_TEMP/giuga.log"
       - name: Compare the theorem and axiom lists with the recorded run
         run: |
-          grep -q '^Checked 64 source modules in ' "$RUNNER_TEMP/giuga.log"
+          grep -q '^\[OK\] Same elaborated statements\.' "$RUNNER_TEMP/giuga.log"
           report() {
             sed -n '/^theorem Giuga\.counterexample_bounds /,/^$/p' "$1"
           }

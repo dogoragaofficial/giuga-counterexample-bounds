@@ -17,8 +17,8 @@ theorem product_above_740000 {n : ℕ} {ps : List ℕ}
   PrimeBridge.core_product h hc
     ⟨Heights.tests0, Heights.coprime0, Heights.tests1, Heights.coprime1⟩
     (ws := Graph.Small.w) (wh := Graph.High.w)
-    ⟨Graph.Small.checked, Funding.all_small, GraphPoly.small₀, GraphPoly.small₁⟩
-    ⟨Graph.High.checked, Funding.all_high, GraphPoly.high₀, GraphPoly.high₁⟩
+    ⟨Graph.Small.checked Graph.Small.pool_eq, Funding.all_small, GraphPoly.small₀, GraphPoly.small₁⟩
+    ⟨Graph.High.checked Graph.High.pool_eq, Funding.all_high, GraphPoly.high₀, GraphPoly.high₁⟩
 
 theorem giuga_740189_prime {n : ℕ} (hn : IsGiugaCounterexample n) :
     ∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ 740189 ≤ p := by

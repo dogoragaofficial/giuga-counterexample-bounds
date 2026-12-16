@@ -1,6 +1,6 @@
 # Two bounds for a possible counterexample to Giuga's conjecture
 
-Open [Bounds.lean](Bounds.lean) for the combined theorem and [verification.txt](verification.txt) for the clean build and Lean's axiom reports. This AI-assisted Lean formalization targets the two unconditional bounds in the [research repository at c380a2b](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882).
+The [first proof](Bounds.lean) and [second proof](SecondBounds.lean) formalize the two unconditional bounds in the [research repository at c380a2b](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882). Both are AI-assisted. See the [side-by-side guide](SECOND-PROOF.md) for shared inputs, new arguments and a conditional result when 5, 7 or 13 is missing. The [first run](verification.txt) and [comparison](comparison.txt) record Lean's output.
 
 For every natural number n at least 2 that is composite and satisfies the power-sum congruence, both restrictions hold. The interval Ico 1 n contains precisely 1 through n − 1. The residue n − 1 represents −1 modulo n.
 
@@ -19,17 +19,21 @@ Use a 64-bit machine with Lean installed through elan, Git and Python 3.10 or la
 
 ```sh
 lake exe cache get
-lake env python3 verify.py --jobs 2
+lake env python3 -B compare_proofs.py --jobs 2
 ```
 
-The script calls Lean on every local module reachable from Bounds, creates new local objects in a temporary directory, prints the theorem and axiom lists, and removes those temporary objects on exit. Each Lean process uses a single worker and a larger stack for integer computations. If memory is limited, use `--jobs 1`. The two individual entry points can be checked separately.
+The comparison script builds both developments from source in a temporary directory. It checks theorem types, the imports of the second proof in isolation, and the complete axiom sets. Each Lean process uses a single worker and a larger stack for integer computations. If memory is limited, use `--jobs 1`. The following commands check individual entry points separately.
 
 ```sh
 lake env python3 verify.py --target FactorCount
 lake env python3 verify.py --target LargestPrime
+lake env python3 verify.py --target SecondCount
+lake env python3 verify.py --target SecondPrime
 ```
 
-The recorded run used Linux x86-64, Lean 4.35.0, mathlib v4.35.0 at `56a005855ea17e0b0958f73ec801ae140b0a1679`, and `python3 verify.py --jobs 3` with the cached dependencies supplied through LEAN_PATH. Only the dependencies were prebuilt. There are no project build objects in the archive. The optional generators below are unnecessary for verification. The [original project snapshot](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/46e6a301675de1809bfd3f5a69fb1defb255fd18/GiugaLean) preserves the supplied package. Subsequent corrections here cover the documentation, comments and data regeneration.
+The first recorded run used Linux x86-64, Lean 4.35.0, mathlib v4.35.0 at `56a005855ea17e0b0958f73ec801ae140b0a1679`, and `python3 verify.py --jobs 3`. Only the dependencies were prebuilt. The [original project snapshot](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/46e6a301675de1809bfd3f5a69fb1defb255fd18/GiugaLean) preserves that package.
+
+The [local comparison](comparison.txt) used Windows x86-64 with the same Lean and mathlib versions. It compiled all 79 project modules in incremental batches and ran the isolation test in a separate Lean process. The clean replay command above builds in a fresh directory. The archive contains no project build objects. The optional generators below are unnecessary for verification.
 
 ## How to read the trust report
 
@@ -39,8 +43,11 @@ The last two commands in [Bounds.lean](Bounds.lean) print the axioms used by eac
 | --- | --- |
 | [Giuga.power_sum_8146](FactorCount.lean) | Only propext, Classical.choice and Quot.sound. The kernel checks the arithmetic used in this proof. |
 | [Giuga.power_sum_740189](LargestPrime.lean) | The same three plus 24 results from native_decide. These computations also rely on Lean's compiler and runtime. |
+| [Giuga.Second.count](SecondCount.lean) | The same three standard axioms. |
+| [Giuga.Second.prime](SecondPrime.lean) | The three standard axioms and 20 compiled checks. |
+| [Giuga.Second.many_large_factors and Giuga.Second.noncore_prime](SecondBounds.lean) | The three standard axioms. Both require at least one of 5, 7 or 13 to be missing. |
 
-The combined theorem inherits the second theorem's trust requirements. The additional dependencies cover mixed congruence systems (2), allocation and credit checks (6), graph certificates and pool equality (8), polynomial credits (2), and polynomial tests, coprimality and absence of roots (6). The precise names appear in the log. Neither proof uses sorry or an assumed theorem asserting either bound. A requirement that every computation reduce inside the kernel would require further work on the 740,189 proof.
+Each combined theorem inherits the corresponding largest-prime proof's trust requirements. The first uses compiled checks for mixed congruence systems (2), allocation and credits (6), graphs and pool equality (8), polynomial credits (2), and polynomial tests, coprimality and absence of roots (6). The second replaces both pool equalities and both root scans with [kernel-checked arguments](SECOND-PROOF.md#what-the-proof-checker-trusts). Neither combined theorem depends on `sorryAx`. Removing all compiled checks from the 740,189 proof remains open.
 
 ## Guide to the formal arguments
 
