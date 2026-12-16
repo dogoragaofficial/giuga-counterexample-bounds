@@ -1,0 +1,66 @@
+name = "GiugaLean"
+version = "1.0.0"
+defaultTargets = ["Bounds"]
+moreLeanArgs = ["-s", "256000", "-j1"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Bounds"
+roots = [
+  "Allocation",
+  "Average",
+  "Bounds",
+  "CheckEuclid",
+  "Count",
+  "Critical",
+  "Decompose",
+  "Euclid",
+  "FactorCount",
+  "FromPowerSum",
+  "Funding",
+  "FundingCalc",
+  "FundingData",
+  "FundingLogs",
+  "FundingReplay",
+  "Giuga",
+  "Graph",
+  "GraphBounds",
+  "GraphChecks",
+  "GraphHighData",
+  "GraphPoly",
+  "GraphSmallData",
+  "Heights",
+  "Interval",
+  "LargestPrime",
+  "Local",
+  "LogFloor",
+  "Mixed",
+  "NoRoots",
+  "Other",
+  "Other0",
+  "Other1",
+  "Other2",
+  "Other3",
+  "Other4",
+  "Other5",
+  "OtherCore",
+  "OtherProof",
+  "PolyCredits",
+  "Polynomial",
+  "Pool",
+  "Prefix",
+  "PrimeBridge",
+  "Product",
+  "Recurrence",
+  "Reference",
+  "ReferenceCF",
+  "SystemCheck",
+  "Systems",
+  "SystemsProof",
+  "TableTests",
+  "Tables"
+]

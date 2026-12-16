@@ -7,3 +7,5 @@ __pycache__/
 Thumbs.db
 /Giuga.zip
 /MaxLeanCertL5.lean
+/GiugaLean/.lake/
+/GiugaLean/.verify-*/

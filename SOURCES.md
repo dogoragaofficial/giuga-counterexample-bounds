@@ -21,8 +21,14 @@ José María Grau Ribas and Raúl Sánchez Galán released [their computational 
 
 The three congruence designs (`small.json`, `full.json`, `high.json`) are separate inputs generated for this investigation. The [high/512 example](priority-check/high-512.json) extracts one system from the high design. The license above applies to the identified third-party files. No blanket license is asserted for the rest of the repository.
 
+## Lean sources
+
+The [Lean project](GiugaLean/README.md) formalizes the two unconditional bounds from [the original research revision](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882). Its [manifest](GiugaLean/SHA256SUMS) covers the supplied source files, generators, dependency pins, license, documentation and verification log.
+
+The project includes Tyler B. Hughes’s [Giuga.lean](GiugaLean/Giuga.lean) and [Giuga modules](GiugaLean/Giuga/) under the [Apache 2.0 license](GiugaLean/LICENSE). [Prefix.lean](GiugaLean/Prefix.lean) identifies its changes to Hughes’s work. The [project credits](GiugaLean/README.md#sources-and-attribution) describe the conversion of the four CC BY 4.0 data files above into Lean structures with additional witnesses.
+
 ## What was checked
 
 The two folders preserve the original research and comparison packets. AI agents generated the arguments, code, transcripts and internal audit notes. Internal review included separate implementations for several steps. Both full quadratic parameter scans used the same C# implementation. The separate Python analysis checked selected cases and bounds.
 
-The team has not obtained external peer review or a proof-assistant verification of the proposed extensions. The comparison with earlier work covers the specified tests and revisions. It cannot establish that no one else has proved these bounds or that all alternative uses of the earlier methods fail. The [detailed comparison](priority-check/README.md) sets out those limits.
+The [Lean axiom reports](GiugaLean/verification.txt#L132-L159) distinguish the standard axioms used for the factor count from the additional 24 native computations used for the largest prime. The combined theorem covers the two main bounds. The conditional estimates remain separate, and no external referee report is included. The [comparison with earlier work](priority-check/README.md) covers the specified tests and revisions and does not establish priority.

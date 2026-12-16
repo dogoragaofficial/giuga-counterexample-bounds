@@ -1,0 +1,16 @@
+import Systems
+import SystemCheck
+
+/-! These finite checks use Lean's compiled evaluator. Rebuilding requires
+no external certificates, but does trust the compiler via Lean.ofReduceBool. -/
+namespace Giuga.Systems
+open Giuga.Average
+set_option maxHeartbeats 30000000
+
+theorem checkedSmall : ∀ u ∈ smallRows, Checked u := checked (by native_decide)
+
+theorem checkedHigh : ∀ u ∈ highRows, Checked u := checked (by native_decide)
+
+end Giuga.Systems
+#print axioms Giuga.Systems.checkedSmall
+#print axioms Giuga.Systems.checkedHigh

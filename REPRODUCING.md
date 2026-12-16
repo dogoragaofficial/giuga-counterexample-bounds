@@ -1,6 +1,23 @@
-# Reproducing the calculations
+# Reproducing the proofs and calculations
 
-Use a complete checkout or extract the GitHub source ZIP. Run the commands from the **repository root**. Use Python 3.11 with assertions enabled. Leave `PYTHONOPTIMIZE` unset and omit `-O` and `-OO`. The `-B` flag prevents Python from writing bytecode into the source tree.
+## Lean verification
+
+Start at the repository root with Git, [elan](https://github.com/leanprover/elan) and Python 3.10 or later on a 64-bit machine. The project pins Lean and mathlib to 4.35.0. Keep the supplied lockfile. The first run downloads the toolchain, dependencies and mathlib cache.
+
+```sh
+cd GiugaLean
+sha256sum -c SHA256SUMS
+lake exe cache get
+lake env python3 verify.py --jobs 2
+```
+
+The checksum command uses GNU coreutils. On a machine with limited memory, choose `--jobs 1`. The [driver](GiugaLean/verify.py) builds the 64 local modules from source in a fresh temporary directory. Look for `Checked 64 source modules` and compare the final theorem and both axiom lists with the [recorded output](GiugaLean/verification.txt#L126-L161). The order and timing of independent modules can vary.
+
+The [GitHub workflow](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules and their dependencies, runs the same driver, and checks the final output. The [project guide](GiugaLean/README.md) explains how to check just one bound. Data regeneration is optional. If regenerating in a copy of this checkout, set `V=../round-1/Giuga-740000/verify_740000.py` from inside `GiugaLean`. The generators overwrite files.
+
+## Original research calculations
+
+Run the remaining commands from the **repository root**. Use Python 3.11 with assertions enabled. Leave `PYTHONOPTIMIZE` unset and omit `-O` and `-OO`. The `-B` flag prevents Python from writing bytecode into the source tree.
 
 ## Factor count on any platform
 

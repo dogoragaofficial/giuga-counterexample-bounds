@@ -1,0 +1,50 @@
+name: Verify Giuga bounds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GiugaLean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: GiugaLean
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the project manifest
+        run: sha256sum --strict -c SHA256SUMS
+      - name: Set up Lean
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: GiugaLean
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Fetch the mathlib dependencies
+        run: |
+          mapfile -t roots < <(awk '$1 == "import" {print $2} $1 == "public" && $2 == "import" {print $3}' *.lean Giuga/*.lean | grep '^Mathlib\.' | sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Check both proofs from source
+        run: lake env python3 verify.py --jobs 2 | tee "$RUNNER_TEMP/giuga.log"
+      - name: Compare the theorem and axiom lists with the recorded run
+        run: |
+          grep -q '^Checked 64 source modules in ' "$RUNNER_TEMP/giuga.log"
+          report() {
+            sed -n '/^theorem Giuga\.counterexample_bounds /,/^$/p' "$1"
+          }
+          report verification.txt > "$RUNNER_TEMP/expected.txt"
+          test -s "$RUNNER_TEMP/expected.txt"
+          diff -u "$RUNNER_TEMP/expected.txt" <(report "$RUNNER_TEMP/giuga.log")

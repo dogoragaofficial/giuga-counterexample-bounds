@@ -2,7 +2,7 @@
 
 **Research note · 16 December 2026 · Independent review invited**
 
-[Four-page report (PDF)](round-1/Giuga-report.pdf) · [Proof guide](PROOF-GUIDE.md) · [Run the calculations](REPRODUCING.md) · [Comparison with earlier work](priority-check/README.md)
+[Lean theorem](GiugaLean/Bounds.lean) · [Rebuild the proof](REPRODUCING.md#lean-verification) · [Four-page report (PDF)](round-1/Giuga-report.pdf) · [Proof guide](PROOF-GUIDE.md) · [Comparison with earlier work](priority-check/README.md)
 
 Giuga asked whether a composite integer $n>1$ can satisfy
 
@@ -17,7 +17,16 @@ Every prime passes this test. **The conjecture remains open.** This repository g
 | Number of distinct prime factors $K$ | [Hughes, ed. 7](https://mathdiscoveries.org/results/giuga) · at least 8,138 | **At least 8,146** | [Argument](round-1/Giuga-8146/Proof.md) · [Internal audit](round-1/Giuga-8146-audit/Audit.md) |
 | Largest prime factor $P$ | [Grau and Sánchez Galán, Theorem 4](https://arxiv.org/pdf/2612.08266v1#page=3) · greater than 721,282 | **At least 740,189** | [Product bound](round-1/Giuga-740000/PROOF.md) · [Final step](round-1/Giuga-740000-audit/review740.md) |
 
-Both proposed bounds apply whether or not $146965$ divides $n$. The scripts check finite inequalities used in the arguments. The mathematical notes explain why they apply to candidates of arbitrarily large size.
+Both bounds apply to every composite solution, with no upper limit on $n$ and no requirement that $146965$ divide $n$.
+
+## Lean proof of both bounds
+
+[`Giuga.counterexample_bounds`](GiugaLean/Bounds.lean) starts from the power sum above. It counts distinct prime factors and produces a prime divisor at least 740,189, which gives the same lower bound for the largest prime divisor.
+
+- **[At least 8,146 distinct prime factors](GiugaLean/FactorCount.lean).** Lean reports only its standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+- **[A prime divisor of at least 740,189](GiugaLean/LargestPrime.lean).** Lean also reports 24 computations performed by `native_decide`. This proof and the combined theorem rely on Lean’s compiler and runtime in addition to the kernel.
+
+See the [formal proof guide](GiugaLean/README.md), [recorded theorem and axiom lists](GiugaLean/verification.txt#L126-L159) and [GitHub verification runs](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/actions/workflows/lean.yml). The additional conditional estimates below are outside the scope of the combined theorem.
 
 ## The step to scrutinize
 
@@ -47,7 +56,7 @@ This one command covers the factor count and both size refinements. Compare with
 
 ## Scope and credits
 
-AI agents developed the arguments, generated the code and performed the internal reviews. The proposed improvements have no external referee report or Lean formalization. Historical priority remains undetermined. The earlier authors’ Lean results do not certify these extensions.
+AI agents developed the arguments, generated the code and performed the internal reviews. The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The original packets retain their historical verification notes. External peer review and historical priority remain open.
 
 The [research packet](round-1/README.md) contains the original report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods, third-party material and licenses.
 

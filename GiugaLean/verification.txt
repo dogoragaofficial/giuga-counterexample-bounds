@@ -1,0 +1,161 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+[OK] Giuga/MaxLeanEngine.lean (0.9 s)
+[OK] Giuga/Defs.lean (4.4 s)
+[OK] Reference.lean (23.0 s)
+[OK] Giuga/MaxLeanCertL4.lean (21.3 s)
+[OK] Giuga/MaxLeanCertL3.lean (16.8 s)
+[OK] Giuga/MaxLeanCertL2.lean (40.7 s)
+[OK] Giuga/LemmaW.lean (4.3 s)
+[OK] Giuga/MaxLeanCertL1.lean (19.7 s)
+[OK] Product.lean (0.9 s)
+'Giuga.Product.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[OK] Recurrence.lean (1.0 s)
+[OK] Polynomial.lean (0.9 s)
+[OK] Giuga/MaxLeanLog.lean (7.1 s)
+[OK] Count.lean (1.0 s)
+[OK] Giuga/CeilingAndRules.lean (7.6 s)
+[OK] Heights.lean (14.7 s)
+[OK] Mixed.lean (0.7 s)
+[OK] Average.lean (0.9 s)
+'Giuga.Average.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[OK] Systems.lean (6.0 s)
+[OK] Interval.lean (0.8 s)
+[OK] Local.lean (0.8 s)
+[OK] Allocation.lean (32.5 s)
+[OK] LogFloor.lean (1.0 s)
+[OK] Tables.lean (2.3 s)
+[OK] FundingData.lean (0.9 s)
+[OK] Giuga/UnconditionalAndDigits.lean (42.4 s)
+[OK] Pool.lean (22.1 s)
+[OK] FundingCalc.lean (0.6 s)
+[OK] Decompose.lean (0.6 s)
+[OK] Critical.lean (0.8 s)
+[OK] Euclid.lean (0.8 s)
+[OK] TableTests.lean (10.8 s)
+[OK] Graph.lean (0.4 s)
+[OK] OtherCore.lean (0.4 s)
+[OK] GraphHighData.lean (5.9 s)
+[OK] GraphSmallData.lean (5.9 s)
+[OK] Giuga/Witness8135.lean (34.5 s)
+[OK] Other3.lean (69.7 s)
+[OK] Other5.lean (80.9 s)
+[OK] Other4.lean (64.6 s)
+[OK] Other1.lean (61.6 s)
+[OK] Other0.lean (41.8 s)
+[OK] PolyCredits.lean (0.5 s)
+[OK] OtherProof.lean (1.2 s)
+[OK] CheckEuclid.lean (0.5 s)
+[OK] Other2.lean (53.5 s)
+[OK] Other.lean (0.6 s)
+[OK] FromPowerSum.lean (2.8 s)
+[OK] GraphBounds.lean (0.3 s)
+[OK] SystemCheck.lean (0.4 s)
+[OK] GraphChecks.lean (9.4 s)
+[OK] NoRoots.lean (11.6 s)
+[OK] PrimeBridge.lean (0.6 s)
+[OK] GraphPoly.lean (4.4 s)
+[OK] Giuga.lean (1.3 s)
+[OK] ReferenceCF.lean (19.0 s)
+[OK] Giuga/MaxLeanSoundness.lean (24.1 s)
+[OK] Prefix.lean (2.4 s)
+[OK] FactorCount.lean (2.0 s)
+'Giuga.power_sum_8146' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[OK] SystemsProof.lean (32.7 s)
+'Giuga.Systems.checkedSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
+'Giuga.Systems.checkedHigh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1]
+
+[OK] FundingLogs.lean (10.2 s)
+[OK] FundingReplay.lean (13.5 s)
+[OK] Funding.lean (0.4 s)
+'Giuga.Funding.all_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Funding.small_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.small_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.small_order._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1,
+ Giuga.Graph.Small.pool_eq._native.native_decide.ax_1_1]
+'Giuga.Funding.all_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Funding.high_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.high_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.high_order._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Graph.High.pool_eq._native.native_decide.ax_1_1]
+
+[OK] LargestPrime.lean (2.0 s)
+'Giuga.power_sum_740189' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Funding.high_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.high_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.high_order._native.native_decide.ax_1_1,
+ Giuga.Funding.small_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.small_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.small_order._native.native_decide.ax_1_1,
+ Giuga.GraphPoly.highCheck._native.native_decide.ax_1_1,
+ Giuga.GraphPoly.smallCheck._native.native_decide.ax_1_1,
+ Giuga.Heights.coprime0._native.native_decide.ax_1_1,
+ Giuga.Heights.coprime1._native.native_decide.ax_1_1,
+ Giuga.Heights.noRoot0._native.native_decide.ax_1_1,
+ Giuga.Heights.noRoot1._native.native_decide.ax_1_1,
+ Giuga.Heights.tests0._native.native_decide.ax_1_1,
+ Giuga.Heights.tests1._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_1,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_2,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_3,
+ Giuga.Graph.High.pool_eq._native.native_decide.ax_1_1,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_1,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_2,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_3,
+ Giuga.Graph.Small.pool_eq._native.native_decide.ax_1_1]
+
+[OK] Bounds.lean (2.0 s)
+theorem Giuga.counterexample_bounds : ∀ {n : ℕ},
+  2 ≤ n →
+    ¬Nat.Prime n →
+      ∑ k ∈ Finset.Ico 1 n, k ^ (n - 1) ≡ n - 1 [MOD n] →
+        8146 ≤ n.primeFactors.card ∧ ∃ p, Nat.Prime p ∧ p ∣ n ∧ 740189 ≤ p :=
+fun {n} hn hc hs => ⟨Giuga.power_sum_8146 hn hc hs, Giuga.power_sum_740189 hn hc hs⟩
+'Giuga.power_sum_8146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.power_sum_740189' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Giuga.Funding.high_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.high_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.high_order._native.native_decide.ax_1_1,
+ Giuga.Funding.small_alloc._native.native_decide.ax_1_1,
+ Giuga.Funding.small_credits._native.native_decide.ax_1_1,
+ Giuga.Funding.small_order._native.native_decide.ax_1_1,
+ Giuga.GraphPoly.highCheck._native.native_decide.ax_1_1,
+ Giuga.GraphPoly.smallCheck._native.native_decide.ax_1_1,
+ Giuga.Heights.coprime0._native.native_decide.ax_1_1,
+ Giuga.Heights.coprime1._native.native_decide.ax_1_1,
+ Giuga.Heights.noRoot0._native.native_decide.ax_1_1,
+ Giuga.Heights.noRoot1._native.native_decide.ax_1_1,
+ Giuga.Heights.tests0._native.native_decide.ax_1_1,
+ Giuga.Heights.tests1._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
+ Giuga.Systems.checkedSmall._native.native_decide.ax_1_1,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_1,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_2,
+ Giuga.Graph.High.checked._native.native_decide.ax_1_3,
+ Giuga.Graph.High.pool_eq._native.native_decide.ax_1_1,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_1,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_2,
+ Giuga.Graph.Small.checked._native.native_decide.ax_1_3,
+ Giuga.Graph.Small.pool_eq._native.native_decide.ax_1_1]
+
+Checked 64 source modules in 301.4 seconds.

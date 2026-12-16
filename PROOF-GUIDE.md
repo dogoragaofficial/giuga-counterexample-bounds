@@ -4,6 +4,8 @@
 
 This guide links the mathematical implications to the exact calculations. The detailed proofs and internal reviews are preserved in [round-1](round-1/README.md).
 
+For the formal argument, start at [Bounds.lean](GiugaLean/Bounds.lean). Its two branches end in [FactorCount.lean](GiugaLean/FactorCount.lean) and [LargestPrime.lean](GiugaLean/LargestPrime.lean). The [Lean guide](GiugaLean/README.md#guide-to-the-formal-arguments) maps the intermediate steps, some of which differ from the calculations below.
+
 ## 1. Reduce the power sum
 
 Let $n>1$ be a composite solution and let $S$ be its set of prime divisors. For each $p\in S$, the sum through $n$ has the same residue modulo $p$ as the sum through $n-1$. Split it into $n/p$ complete blocks modulo $p$. Each block sums to zero unless $p-1$ divides $n-1$, in which case it sums to $-1$. Thus a solution needs
