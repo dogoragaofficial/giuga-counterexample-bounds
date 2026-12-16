@@ -1,8 +1,12 @@
 # Giuga’s conjecture · Bounds on a possible counterexample
 
-**Research note · 16 December 2026 · Independent review invited**
+**[Read the full paper on GitHub](paper/README.md)** · **[Open the 24-page PDF](paper/Giuga-Prime-Factor-Bounds.pdf)** · [Four-page summary](round-1/Giuga-report.pdf)
 
-[Compare both Lean proofs](GiugaLean/SECOND-PROOF.md) · [Rebuild](REPRODUCING.md#lean-verification) · [Four-page report (PDF)](round-1/Giuga-report.pdf) · [Proof guide](PROOF-GUIDE.md) · [Comparison with earlier work](priority-check/README.md)
+*Prime factors of a possible counterexample to Giuga’s conjecture* · 16 December 2026 · AI-assisted research manuscript · Independent review invited
+
+The paper explains both proof routes. [Appendix B.1](paper/README.md#proofmap) links each theorem to its Lean declaration and gives commands to check it. [Appendix C](paper/README.md#quadratic) treats the separate conditional result about 1,587 prime factors. The paper uses the [proof files and numerical certificates](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969) from the [successful verification run](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379).
+
+[Compare both Lean proofs](GiugaLean/SECOND-PROOF.md) · [Rebuild](REPRODUCING.md#lean-verification) · [Paper source](paper/source/) · [Proof guide](PROOF-GUIDE.md) · [Comparison with earlier work](priority-check/README.md)
 
 Giuga asked whether a composite integer $n>1$ can satisfy
 
@@ -26,11 +30,11 @@ The [first proof](GiugaLean/Bounds.lean) and [second proof](GiugaLean/SecondBoun
 - **At least 8,146 distinct prime factors.** Both [the original proof](GiugaLean/FactorCount.lean) and [the new argument using one inequality](GiugaLean/COUNT.md) use only Lean’s three standard axioms.
 - **A prime divisor of at least 740,189.** The [first proof](GiugaLean/LargestPrime.lean) relies on 24 compiled checks. The [second](GiugaLean/PRIME.md) reduces this to 20 and derives a contradiction between at most six and at least ten factors in the same interval. Both rely on Lean’s compiler and runtime for those checks.
 
-The two proofs share mathematical lemmas and numerical certificates. See [what is shared](GiugaLean/SECOND-PROOF.md), the [original log](GiugaLean/verification.txt#L126-L159), the [comparison log](GiugaLean/comparison.txt) and [GitHub verification runs](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/actions/workflows/lean.yml).
+The two proofs share mathematical lemmas and numerical certificates. See [what is shared](GiugaLean/SECOND-PROOF.md), the [original log](GiugaLean/verification.txt#L126-L159), the [comparison log](GiugaLean/comparison.txt) and [GitHub verification runs](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/workflows/lean.yml).
 
 ## The step to scrutinize
 
-Hughes exhibits a set of 8,138 primes satisfying seven relaxed conditions. To exclude **every** set of that size, we compare a candidate with a reference set of 8,135 primes. An 8,138-factor candidate can have at most three prime factors above $10^8$. That leaves four cases, with zero, one, two or three such factors. In the last case at most **69** reference primes can be missing.
+Hughes exhibits a set of 8,138 primes satisfying seven relaxed conditions. To exclude **every** set of that size, we compare a candidate with a reference set of 8,135 primes. An 8,138-factor candidate can have at most three prime factors above $10^8$. That leaves four cases, with zero, one, two or three such factors. In the last case the [first proof](paper/README.md#firstcount) allows at most **69** missing reference primes. The [second proof](paper/README.md#count) uses a single inequality and allows **71**. Even that weaker limit suffices for the [contradiction](paper/README.md#completion).
 
 The [factor-count argument, §§2–3](round-1/Giuga-8146/Proof.md) combines those four cases with the exact reciprocal identity and a continued-fraction estimate. The [proof guide](PROOF-GUIDE.md) shows where the contradiction enters. The [comparison packet](priority-check/README.md) explains the overlap with previous methods and includes a 13,490-prime example that separates particular tests. That example fails the required congruence at 37.
 
@@ -60,7 +64,7 @@ This one command covers the factor count and both size refinements. Compare with
 
 ## Scope and credits
 
-AI agents developed the arguments, generated the code and performed the internal reviews. The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The [original research packets](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
+AI agents developed the arguments, generated the code and performed the internal reviews. The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The [original research packets](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
 
 The [research packet](round-1/README.md) contains the updated report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods, third-party material and licenses.
 

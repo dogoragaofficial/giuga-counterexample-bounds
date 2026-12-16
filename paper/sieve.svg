@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="100" viewBox="0 0 784 100" role="img" aria-labelledby="heading">
+<title id="heading">Sieve for the 94 odd integers from 740,001 to 740,187</title>
+<rect width="784" height="100" fill="#f3f7f7"/>
+<rect x="17" y="16" width="13" height="15" fill="#ad7545"><title>740,001 · incompatible</title></rect>
+<rect x="33" y="16" width="13" height="15" fill="#c5d3d9"><title>740,003 · divisible</title></rect>
+<rect x="49" y="16" width="13" height="15" fill="#c5d3d9"><title>740,005 · divisible</title></rect>
+<rect x="65" y="16" width="13" height="15" fill="#c5d3d9"><title>740,007 · divisible</title></rect>
+<rect x="81" y="16" width="13" height="15" fill="#c5d3d9"><title>740,009 · divisible</title></rect>
+<rect x="97" y="16" width="13" height="15" fill="#ad7545"><title>740,011 · incompatible</title></rect>
+<rect x="113" y="16" width="13" height="15" fill="#ad7545"><title>740,013 · incompatible</title></rect>
+<rect x="129" y="16" width="13" height="15" fill="#c5d3d9"><title>740,015 · divisible</title></rect>
+<rect x="145" y="16" width="13" height="15" fill="#c5d3d9"><title>740,017 · divisible</title></rect>
+<rect x="161" y="16" width="13" height="15" fill="#c5d3d9"><title>740,019 · divisible</title></rect>
+<rect x="177" y="16" width="13" height="15" fill="#ad7545"><title>740,021 · incompatible</title></rect>
+<rect x="193" y="16" width="13" height="15" fill="#00675e"><title>740,023 · eligible</title></rect>
+<rect x="209" y="16" width="13" height="15" fill="#c5d3d9"><title>740,025 · divisible</title></rect>
+<rect x="225" y="16" width="13" height="15" fill="#ad7545"><title>740,027 · incompatible</title></rect>
+<rect x="241" y="16" width="13" height="15" fill="#c5d3d9"><title>740,029 · divisible</title></rect>
+<rect x="257" y="16" width="13" height="15" fill="#ad7545"><title>740,031 · incompatible</title></rect>
+<rect x="273" y="16" width="13" height="15" fill="#c5d3d9"><title>740,033 · divisible</title></rect>
+<rect x="289" y="16" width="13" height="15" fill="#c5d3d9"><title>740,035 · divisible</title></rect>
+<rect x="305" y="16" width="13" height="15" fill="#c5d3d9"><title>740,037 · divisible</title></rect>
+<rect x="321" y="16" width="13" height="15" fill="#ad7545"><title>740,039 · incompatible</title></rect>
+<rect x="337" y="16" width="13" height="15" fill="#ad7545"><title>740,041 · incompatible</title></rect>
+<rect x="353" y="16" width="13" height="15" fill="#c5d3d9"><title>740,043 · divisible</title></rect>
+<rect x="369" y="16" width="13" height="15" fill="#c5d3d9"><title>740,045 · divisible</title></rect>
+<rect x="385" y="16" width="13" height="15" fill="#c5d3d9"><title>740,047 · divisible</title></rect>
+<rect x="401" y="16" width="13" height="15" fill="#c5d3d9"><title>740,049 · divisible</title></rect>
+<rect x="417" y="16" width="13" height="15" fill="#ad7545"><title>740,051 · incompatible</title></rect>
+<rect x="433" y="16" width="13" height="15" fill="#00675e"><title>740,053 · eligible</title></rect>
+<rect x="449" y="16" width="13" height="15" fill="#ad7545"><title>740,055 · incompatible</title></rect>
+<rect x="465" y="16" width="13" height="15" fill="#c5d3d9"><title>740,057 · divisible</title></rect>
+<rect x="481" y="16" width="13" height="15" fill="#00675e"><title>740,059 · eligible</title></rect>
+<rect x="497" y="16" width="13" height="15" fill="#ad7545"><title>740,061 · incompatible</title></rect>
+<rect x="513" y="16" width="13" height="15" fill="#c5d3d9"><title>740,063 · divisible</title></rect>
+<rect x="529" y="16" width="13" height="15" fill="#ad7545"><title>740,065 · incompatible</title></rect>
+<rect x="545" y="16" width="13" height="15" fill="#c5d3d9"><title>740,067 · divisible</title></rect>
+<rect x="561" y="16" width="13" height="15" fill="#ad7545"><title>740,069 · incompatible</title></rect>
+<rect x="577" y="16" width="13" height="15" fill="#ad7545"><title>740,071 · incompatible</title></rect>
+<rect x="593" y="16" width="13" height="15" fill="#c5d3d9"><title>740,073 · divisible</title></rect>
+<rect x="609" y="16" width="13" height="15" fill="#c5d3d9"><title>740,075 · divisible</title></rect>
+<rect x="625" y="16" width="13" height="15" fill="#c5d3d9"><title>740,077 · divisible</title></rect>
+<rect x="641" y="16" width="13" height="15" fill="#c5d3d9"><title>740,079 · divisible</title></rect>
+<rect x="657" y="16" width="13" height="15" fill="#ad7545"><title>740,081 · incompatible</title></rect>
+<rect x="673" y="16" width="13" height="15" fill="#ad7545"><title>740,083 · incompatible</title></rect>
+<rect x="689" y="16" width="13" height="15" fill="#c5d3d9"><title>740,085 · divisible</title></rect>
+<rect x="705" y="16" width="13" height="15" fill="#00675e"><title>740,087 · eligible</title></rect>
+<rect x="721" y="16" width="13" height="15" fill="#c5d3d9"><title>740,089 · divisible</title></rect>
+<rect x="737" y="16" width="13" height="15" fill="#ad7545"><title>740,091 · incompatible</title></rect>
+<rect x="753" y="16" width="13" height="15" fill="#c5d3d9"><title>740,093 · divisible</title></rect>
+<rect x="17" y="35" width="13" height="15" fill="#c5d3d9"><title>740,095 · divisible</title></rect>
+<rect x="33" y="35" width="13" height="15" fill="#ad7545"><title>740,097 · incompatible</title></rect>
+<rect x="49" y="35" width="13" height="15" fill="#00675e"><title>740,099 · eligible</title></rect>
+<rect x="65" y="35" width="13" height="15" fill="#ad7545"><title>740,101 · incompatible</title></rect>
+<rect x="81" y="35" width="13" height="15" fill="#c5d3d9"><title>740,103 · divisible</title></rect>
+<rect x="97" y="35" width="13" height="15" fill="#c5d3d9"><title>740,105 · divisible</title></rect>
+<rect x="113" y="35" width="13" height="15" fill="#c5d3d9"><title>740,107 · divisible</title></rect>
+<rect x="129" y="35" width="13" height="15" fill="#c5d3d9"><title>740,109 · divisible</title></rect>
+<rect x="145" y="35" width="13" height="15" fill="#ad7545"><title>740,111 · incompatible</title></rect>
+<rect x="161" y="35" width="13" height="15" fill="#c5d3d9"><title>740,113 · divisible</title></rect>
+<rect x="177" y="35" width="13" height="15" fill="#c5d3d9"><title>740,115 · divisible</title></rect>
+<rect x="193" y="35" width="13" height="15" fill="#ad7545"><title>740,117 · incompatible</title></rect>
+<rect x="209" y="35" width="13" height="15" fill="#c5d3d9"><title>740,119 · divisible</title></rect>
+<rect x="225" y="35" width="13" height="15" fill="#ad7545"><title>740,121 · incompatible</title></rect>
+<rect x="241" y="35" width="13" height="15" fill="#00675e"><title>740,123 · eligible</title></rect>
+<rect x="257" y="35" width="13" height="15" fill="#ad7545"><title>740,125 · incompatible</title></rect>
+<rect x="273" y="35" width="13" height="15" fill="#c5d3d9"><title>740,127 · divisible</title></rect>
+<rect x="289" y="35" width="13" height="15" fill="#c5d3d9"><title>740,129 · divisible</title></rect>
+<rect x="305" y="35" width="13" height="15" fill="#ad7545"><title>740,131 · incompatible</title></rect>
+<rect x="321" y="35" width="13" height="15" fill="#c5d3d9"><title>740,133 · divisible</title></rect>
+<rect x="337" y="35" width="13" height="15" fill="#c5d3d9"><title>740,135 · divisible</title></rect>
+<rect x="353" y="35" width="13" height="15" fill="#c5d3d9"><title>740,137 · divisible</title></rect>
+<rect x="369" y="35" width="13" height="15" fill="#ad7545"><title>740,139 · incompatible</title></rect>
+<rect x="385" y="35" width="13" height="15" fill="#ad7545"><title>740,141 · incompatible</title></rect>
+<rect x="401" y="35" width="13" height="15" fill="#ad7545"><title>740,143 · incompatible</title></rect>
+<rect x="417" y="35" width="13" height="15" fill="#c5d3d9"><title>740,145 · divisible</title></rect>
+<rect x="433" y="35" width="13" height="15" fill="#c5d3d9"><title>740,147 · divisible</title></rect>
+<rect x="449" y="35" width="13" height="15" fill="#c5d3d9"><title>740,149 · divisible</title></rect>
+<rect x="465" y="35" width="13" height="15" fill="#ad7545"><title>740,151 · incompatible</title></rect>
+<rect x="481" y="35" width="13" height="15" fill="#ad7545"><title>740,153 · incompatible</title></rect>
+<rect x="497" y="35" width="13" height="15" fill="#c5d3d9"><title>740,155 · divisible</title></rect>
+<rect x="513" y="35" width="13" height="15" fill="#c5d3d9"><title>740,157 · divisible</title></rect>
+<rect x="529" y="35" width="13" height="15" fill="#c5d3d9"><title>740,159 · divisible</title></rect>
+<rect x="545" y="35" width="13" height="15" fill="#ad7545"><title>740,161 · incompatible</title></rect>
+<rect x="561" y="35" width="13" height="15" fill="#c5d3d9"><title>740,163 · divisible</title></rect>
+<rect x="577" y="35" width="13" height="15" fill="#c5d3d9"><title>740,165 · divisible</title></rect>
+<rect x="593" y="35" width="13" height="15" fill="#ad7545"><title>740,167 · incompatible</title></rect>
+<rect x="609" y="35" width="13" height="15" fill="#ad7545"><title>740,169 · incompatible</title></rect>
+<rect x="625" y="35" width="13" height="15" fill="#ad7545"><title>740,171 · incompatible</title></rect>
+<rect x="641" y="35" width="13" height="15" fill="#c5d3d9"><title>740,173 · divisible</title></rect>
+<rect x="657" y="35" width="13" height="15" fill="#c5d3d9"><title>740,175 · divisible</title></rect>
+<rect x="673" y="35" width="13" height="15" fill="#c5d3d9"><title>740,177 · divisible</title></rect>
+<rect x="689" y="35" width="13" height="15" fill="#c5d3d9"><title>740,179 · divisible</title></rect>
+<rect x="705" y="35" width="13" height="15" fill="#ad7545"><title>740,181 · incompatible</title></rect>
+<rect x="721" y="35" width="13" height="15" fill="#c5d3d9"><title>740,183 · divisible</title></rect>
+<rect x="737" y="35" width="13" height="15" fill="#c5d3d9"><title>740,185 · divisible</title></rect>
+<rect x="753" y="35" width="13" height="15" fill="#c5d3d9"><title>740,187 · divisible</title></rect>
+<rect x="17" y="67" width="12" height="12" fill="#00675e"/>
+<text x="37" y="79" font-family="sans-serif" font-size="16" fill="#243f52">6 survivors</text>
+<rect x="267" y="67" width="12" height="12" fill="#ad7545"/>
+<text x="287" y="79" font-family="sans-serif" font-size="16" fill="#243f52">34 incompatible</text>
+<rect x="505" y="67" width="12" height="12" fill="#c5d3d9"/>
+<text x="525" y="79" font-family="sans-serif" font-size="16" fill="#243f52">54 removed by trial division</text>
+</svg>
