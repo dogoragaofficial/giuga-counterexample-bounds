@@ -30,7 +30,7 @@ See the [formal proof guide](GiugaLean/README.md), [recorded theorem and axiom l
 
 ## The step to scrutinize
 
-Hughes exhibits a set of 8,138 primes satisfying seven relaxed conditions. To exclude **every** set of that size, we compare a candidate with a reference set of 8,135 primes. The more very large primes the candidate contains, the fewer reference primes it can omit. With exactly three factors above $10^8$, for example, at most **69** reference primes can be missing.
+Hughes exhibits a set of 8,138 primes satisfying seven relaxed conditions. To exclude **every** set of that size, we compare a candidate with a reference set of 8,135 primes. An 8,138-factor candidate can have at most three prime factors above $10^8$. That leaves four cases, with zero, one, two or three such factors. In the last case at most **69** reference primes can be missing.
 
 The [factor-count argument, §§2–3](round-1/Giuga-8146/Proof.md) combines those four cases with the exact reciprocal identity and a continued-fraction estimate. The [proof guide](PROOF-GUIDE.md) shows where the contradiction enters. The [comparison packet](priority-check/README.md) explains the overlap with previous methods and includes a 13,490-prime example that separates particular tests. That example fails the required congruence at 37.
 
@@ -56,8 +56,8 @@ This one command covers the factor count and both size refinements. Compare with
 
 ## Scope and credits
 
-AI agents developed the arguments, generated the code and performed the internal reviews. The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The original packets retain their historical verification notes. External peer review and historical priority remain open.
+AI agents developed the arguments, generated the code and performed the internal reviews. The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The [original research packets](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
 
-The [research packet](round-1/README.md) contains the original report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods, third-party material and licenses.
+The [research packet](round-1/README.md) contains the updated report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods, third-party material and licenses.
 
 For a correction, please identify the statement, equation or input involved. For a computational discrepancy, include the command, environment and first differing output line.

@@ -50,7 +50,7 @@ def compare(name, expected):
 
 
 def allocation(reference, outside):
-    # A recipient is charged to its first compatible payer in the indicated
+    # A recipient is charged to its first incompatible payer in the indicated
     # order. For this cutoff every payment fits wholly within one row.
     def weight(p):
         return (10**12 * T + p - 1) // p - 10**12

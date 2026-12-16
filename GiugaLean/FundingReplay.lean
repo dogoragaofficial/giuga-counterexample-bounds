@@ -6,7 +6,7 @@ import GraphHighData
 
 /-!
 The four large evaluations of layer shares and vertex payments below use
-native_decide. They rely on Lean's compiler and its reduction axiom.
+`native_decide`. Each call introduces an axiom trusting the compiled result.
 The relationships between the tests and the mathematical statements
 are proved in FundingCalc and here.
 -/

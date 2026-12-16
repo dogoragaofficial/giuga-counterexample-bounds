@@ -1,4 +1,4 @@
-﻿# Large prime factors in a hypothetical counterexample to Giuga's conjecture
+# Large prime factors in a hypothetical counterexample to Giuga's conjecture
 
 **Proposed computer-assisted result, 16 December 2026. Independent review requested.**
 
@@ -10,7 +10,9 @@ The empty product is 1. The certificate proves the two proposed inequalities
 
     B_735000 > 10^295,          B_740000 > 10^41.
 
-In particular, the largest prime divisor exceeds 740,000. These bounds cover all prefixes, including 146965 = 5 * 7 * 13 * 17 * 19 dividing n. They do not limit the number of digits of n from above and do not resolve the conjecture. A single sufficiently large prime could meet both product bounds.
+In particular, the largest prime divisor exceeds 740,000. The [separate interval argument](../Giuga-740000-audit/review740.md#additional-consequences-checked-separately) raises the lower bound to 740,189. These bounds cover all prefixes, including the case $146965=5\cdot7\cdot13\cdot17\cdot19\mid n$. They do not limit the number of digits of n from above and do not resolve the conjecture. A single sufficiently large prime could meet both product bounds.
+
+The subsequent [Lean proof](../../GiugaLean/LargestPrime.lean) proves the 740,189 largest-prime bound. It uses the 740,000 product estimate for the critical prefix and a separate argument for the other prefixes. The 735,000 estimate below is outside that theorem.
 
 ## Reproduce the checks
 
@@ -72,7 +74,7 @@ Unlisted entries are zero. The aggregate credit cannot exceed the available laye
 
 Use the two polynomials and their matching tables listed under Sources below. For an integer polynomial F and a row (r,b,q,e,t), assign credit 2b log r at the prime r if b>0, and et log r at the prime q if t>0 and r^e | q-1. Only contributions at primes through Q are retained. The verifier checks each retained condition independently.
 
-Writing F(a+z)=sum_j F^[j](a) z^j, the code checks r^(s(k-j)) | F^[j](a) for 0<=j<k, using (a,s,k)=(r,2,b) or (1,e,t), respectively. Therefore if n=a modulo r^s, then r^(sk) divides F(n). For a fixed r the two conditions cannot both be triggered by selected prime divisors since r | q-1 contradicts normality if r and q both divide n. Distinct rows have distinct r. Checking every residue modulo 2000081 for the first polynomial and 2000029 for the second proves neither polynomial has an integer zero. Thus total assigned credit is at most log |F(n)|.
+Writing $F(a+z)=\sum_j F^{[j]}(a)z^j$, the code checks $r^{s(k-j)}\mid F^{[j]}(a)$ for $0\le j<k$, using $(a,s,k)=(r,2,b)$ or $(1,e,t)$, respectively. Therefore if n=a modulo r^s, then r^(sk) divides F(n). For a fixed r the two conditions cannot both be triggered by selected prime divisors since r | q-1 contradicts normality if r and q both divide n. Distinct rows have distinct r. Checking every residue modulo 2000081 for the first polynomial and 2000029 for the second proves neither polynomial has an integer zero. Thus total assigned credit is at most log |F(n)|.
 
 Let X=10^65319 and H be the bit length of sum_i |F_i| X^i, where F_i are the coefficients. The verifier obtains H=2312805 and 2331733 respectively, and h=floor(log X)=216985. For n<=X use |F(n)|<2^H. For n>=X, divide the triangle bound by n^10 and use the nonincreasing terms n^(i-10). In either case, with z=0 for n<=X and z=1 for n>=X, the credits G_{i,p} for polynomial i satisfy
 
@@ -129,5 +131,5 @@ A further consequence is that if all factors are at most 10^6 then at least 50 e
 
 - D. Borwein, J. M. Borwein, P. B. Borwein and R. Girgensohn, [Giuga's Conjecture on Primality](https://doi.org/10.1080/00029890.1996.12004697), American Mathematical Monthly 103 (1996), Theorem 1 and Section 2, provide the local criterion and normal-set approach.
 - J. M. Grau and R. Sánchez Galán, [Size and counting bounds for Giuga's primality conjecture](https://arxiv.org/pdf/2612.08266v1), preprint dated 4 December 2026, Sections 3 and S3.3, Theorem 4, and Section S6.2. They report the earlier bound 721282. This calculation uses their polynomial technique and the continued-fraction comparison in a different family of weighted CRT systems.
-- J. M. Grau Ribas and R. Sánchez Galán, [Lean proofs and computational certificates](https://doi.org/10.5281/zenodo.24840798), version 1.0.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The embedded files polynomial_00.hex, rules_00.txt, size_rebalanced_01.hex and rules_01.txt are reproduced unchanged from Giuga_MathComp/supplement/digits/ in the authors' Giuga.zip. Its archive MD5 was checked against Zenodo. The local verifier rechecks the polynomial properties it uses. This new calculation has no Lean formalization.
+- J. M. Grau Ribas and R. Sánchez Galán, [Lean proofs and computational certificates](https://doi.org/10.5281/zenodo.24840798), version 1.0.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The embedded files polynomial_00.hex, rules_00.txt, size_rebalanced_01.hex and rules_01.txt are reproduced unchanged from Giuga_MathComp/supplement/digits/ in the authors' Giuga.zip. Its archive MD5 was checked against Zenodo. The local verifier rechecks the polynomial properties it uses.
 - The script contains the new integer designs small.json, full.json and high.json. During discovery we optimized fractional prime selections subject to normality and polynomial bounds. For each potential congruence we allowed a nonnegative variable at least twice its selection indicator minus one. For each predecessor layer we applied that inequality to every eligible trigger. We converted the resulting multiplier suggestions into 10 masks per design and split the layer weights among their triggers. Only these finite designs and the checked inequalities enter the proof. Neither full coverage of that search space nor a claim of optimality is intended.

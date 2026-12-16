@@ -5,7 +5,8 @@ SystemsProof.lean checks the candidates again without trusting the generator.
 from pathlib import Path
 import sys, ast, io, base64, json, zipfile, math
 from gmpy2 import mpz, invert
-source = Path(sys.argv[1]) if len(sys.argv)>1 else Path('../giuga/round-1/Giuga-740000/verify_740000.py')
+default_source = Path(__file__).resolve().parents[1] / 'round-1' / 'Giuga-740000' / 'verify_740000.py'
+source = Path(sys.argv[1]) if len(sys.argv) > 1 else default_source
 field, = [x for x in ast.parse(source.read_bytes()).body if isinstance(x, ast.Assign)
           and isinstance(x.targets[0], ast.Name) and x.targets[0].id=='EMBEDDED']
 data=zipfile.ZipFile(io.BytesIO(base64.b64decode(ast.literal_eval(field.value))))
@@ -43,4 +44,4 @@ for tag in ['small','high']:
   for p in reversed(C):z=(z<<20)+p
   out+=f'def {name} : Row :=\n  ⟨unpack {len(C)} {hx(z)},\n   {hx(ell)},\n   {hx(c)},\n   {j}, {bits}⟩\n\n'
  out+=f'def {tag}Rows : List Row := ['+', '.join(names)+']\n\n'
-Path('Systems.lean').write_text(out+'end Giuga.Systems\n')
+Path('Systems.lean').write_text(out+'end Giuga.Systems\n', encoding='utf-8', newline='\n')

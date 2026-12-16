@@ -7,7 +7,8 @@ Lean checks the generated data independently.
 from pathlib import Path
 import ast, base64, hashlib, io, sys, zipfile
 
-path = Path(sys.argv[1] if len(sys.argv)>1 else '../giuga/round-1/Giuga-740000/verify_740000.py')
+default_source = Path(__file__).resolve().parents[1] / 'round-1' / 'Giuga-740000' / 'verify_740000.py'
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_source
 source = path.read_bytes()
 if hashlib.sha256(source).hexdigest() != 'b80b170ebf166f0c37af63f421b72a3d65f22ddbe3eda41c2162010bb4ebd316':
     raise ValueError('Expected verify_740000.py from commit c380a2bc')

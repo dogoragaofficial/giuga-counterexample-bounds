@@ -15,7 +15,7 @@ The finite set of prime factors counts each prime once. The existential statemen
 
 ## Recheck from source
 
-Use a 64-bit machine with Lean installed through elan, Git and Python 3.10 or later. Run the following in the extracted GiugaLean directory. The first command needs network access to obtain the pinned dependencies and mathlib build cache. Keep the included lockfile.
+Use a 64-bit machine with Lean installed through elan, Git and Python 3.10 or later. Run the following from the `GiugaLean` directory in this checkout. The first command needs network access to obtain the pinned dependencies and mathlib build cache. Keep the included lockfile.
 
 ```sh
 lake exe cache get
@@ -29,11 +29,11 @@ lake env python3 verify.py --target FactorCount
 lake env python3 verify.py --target LargestPrime
 ```
 
-The recorded run used Linux x86-64, Lean 4.35.0, mathlib v4.35.0 at `56a005855ea17e0b0958f73ec801ae140b0a1679`, and `python3 verify.py --jobs 3` with the cached dependencies supplied through LEAN_PATH. Only the dependencies were prebuilt. There are no project build objects in the archive. The optional generators below are unnecessary for verification.
+The recorded run used Linux x86-64, Lean 4.35.0, mathlib v4.35.0 at `56a005855ea17e0b0958f73ec801ae140b0a1679`, and `python3 verify.py --jobs 3` with the cached dependencies supplied through LEAN_PATH. Only the dependencies were prebuilt. There are no project build objects in the archive. The optional generators below are unnecessary for verification. The [original project snapshot](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/tree/46e6a301675de1809bfd3f5a69fb1defb255fd18/GiugaLean) preserves the supplied package. Subsequent corrections here cover the documentation, comments and data regeneration.
 
 ## How to read the trust report
 
-The last two commands in Bounds.lean ask Lean to print the transitive axiom dependencies of each result separately.
+The last two commands in [Bounds.lean](Bounds.lean) print the axioms used by each proof, including those inherited from other theorems. The [first GitHub build](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/actions/runs/49842883119) reproduced both lists.
 
 | Theorem | What Lean reports |
 | --- | --- |
@@ -50,18 +50,18 @@ These files give proofs of the two conclusions. Several intermediate arguments d
 - [Prefix.lean](Prefix.lean) eliminates four branches in the case of fewer than 8,146 prime factors. The remaining set must contain 5, 7 and 13.
 - [Count.lean](Count.lean), [Critical.lean](Critical.lean) and [Allocation.lean](Allocation.lean) reduce the remaining possibility to 8,138 factors. For 0, 1, 2 or 3 primes above 100,000,000 the respective omission limits from the 8,135-prime reference set are 224, 189, 149 and 69.
 - [Decompose.lean](Decompose.lean) and [Recurrence.lean](Recurrence.lean) exclude those four cases. [Euclid.lean](Euclid.lean), [CheckEuclid.lean](CheckEuclid.lean) and [ReferenceCF.lean](ReferenceCF.lean) prove the required approximation bound by Euclidean division. Lean verifies the steps between the supplied checkpoints.
-- [PrimeBridge.lean](PrimeBridge.lean) combines the mixed congruence systems, polynomial bounds and graph certificates at the 740,000 cutoff. It covers both sides of the split at 10^65319. When 5, 7 and 13 all divide n, [LargestPrime.lean](LargestPrime.lean) proves that the product of prime factors above 740,000 exceeds 10^41.
+- [PrimeBridge.lean](PrimeBridge.lean) combines the mixed congruence systems, polynomial bounds and graph certificates at the 740,000 cutoff. It covers both sides of the split at $10^{65319}$. When 5, 7 and 13 all divide n, [LargestPrime.lean](LargestPrime.lean) proves that the product of prime factors above 740,000 exceeds $10^{41}$.
 - [Interval.lean](Interval.lean) shows that at most six compatible primes in that interval could occur if every prime divisor were below 740,189. Their product is too small. For the other choices of small primes, [Other.lean](Other.lean) uses six groups of graph certificates and the sufficient upper bound 0.9995 for the reciprocal contribution through 740,000. Even all 14 primes in the remaining open interval would leave the sum below 1.
 
 ## Optional data reproduction
 
-Run these in a separate copy of the project. Several scripts overwrite generated Lean files. For the last five commands, set V to the pinned research repository's [verify_740000.py](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/blob/c380a2bc2a2217d52f0a9882e7815290a34e5882/round-1/Giuga-740000/verify_740000.py). The graph script checks the SHA-256 digest and executes an instrumented copy of that verifier. Use Python with assertions enabled. The systems generator additionally uses gmpy2 (tested with 2.3.2).
+Use a separate copy of the repository because several scripts overwrite generated Lean files. The last five generators use the bundled [verify_740000.py](https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/blob/c380a2bc2a2217d52f0a9882e7815290a34e5882/round-1/Giuga-740000/verify_740000.py). Run these commands in Bash from `GiugaLean`. The graph script checks the SHA-256 digest and executes an instrumented copy of that verifier. Use Python with assertions enabled. The systems generator additionally uses gmpy2 (tested with 2.3.2).
 
 ```sh
 python3 check_pools.py
 python3 generate_other.py
 python3 generate_cf.py
-V=../giuga-counterexample-bounds/round-1/Giuga-740000/verify_740000.py
+V=../round-1/Giuga-740000/verify_740000.py
 python3 generate_heights.py "$V"
 python3 generate_tables.py "$V"
 python3 generate_graph.py "$V"

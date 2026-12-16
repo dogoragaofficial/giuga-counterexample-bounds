@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-src=Path('Reference.lean').read_text()
+src=Path('Reference.lean').read_text(encoding='utf-8')
 a,b=map(lambda x:int(x,16),re.findall('def (?:g|delta) : Nat := (0x[0-9a-fA-F]+)',src))
 k=11
 f=Path('ReferenceCF.lean')
@@ -32,4 +32,4 @@ theorem approx (z : Nat) (j : Int) (hz : 0 < z) (hu : z < g) :
   Euclid.distance divisions (Nat.le_of_lt delta_bounds.2) (by decide) z j hz hu
 end Giuga.Reference
 '''
-f.write_text(out)
+f.write_text(out, encoding='utf-8', newline='\n')

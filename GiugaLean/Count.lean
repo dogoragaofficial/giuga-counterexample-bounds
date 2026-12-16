@@ -250,8 +250,9 @@ theorem four_costs {S : List Nat} {rows : List Row} (h : Thresholds rows) :
     omega
 
 /-- Input left to be supplied from the local arithmetic and the finite
-allocation. The first disjunct covers the fourteen noncritical prefixes.
-In the second, s counts omitted reference rows. -/
+allocation. The first disjunct allows a direct capacity bound. Here
+`Prefix.forced` rules out noncritical prefixes separately, and
+`Critical.certificate` uses the second disjunct with s omitted rows. -/
 structure Input (S : List Nat) (n v s : Nat) : Prop where
   distinct : S.Nodup
   divisors : ∀ p ∈ S, 0 < p ∧ p ∣ n

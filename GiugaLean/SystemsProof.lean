@@ -2,7 +2,8 @@ import Systems
 import SystemCheck
 
 /-! These finite checks use Lean's compiled evaluator. Rebuilding requires
-no external certificates, but does trust the compiler via Lean.ofReduceBool. -/
+no external certificates. Each `native_decide` call adds a separate axiom
+that relies on the Lean compiler and runtime. -/
 namespace Giuga.Systems
 open Giuga.Average
 set_option maxHeartbeats 30000000

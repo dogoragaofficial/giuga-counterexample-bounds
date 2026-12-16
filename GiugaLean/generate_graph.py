@@ -33,7 +33,7 @@ def export(case,prices,logs,credit,pen,pen2,values):
         assert 0<=v<2**k
         return (z<<k)+v
     file=Path(__file__).parent/f'Graph{case}Data.lean'
-    with file.open('w') as f:
+    with file.open('w', encoding='utf-8', newline='\n') as f:
         def emit(s): print(s,file=f)
         emit('import Graph\nimport Pool\n')
         emit(f'namespace Giuga.Graph.{case}\nopen Giuga.Product\n')

@@ -19,7 +19,7 @@ The [GitHub workflow](.github/workflows/lean.yml) downloads the cache for the im
 
 Run the remaining commands from the **repository root**. Use Python 3.11 with assertions enabled. Leave `PYTHONOPTIMIZE` unset and omit `-O` and `-OO`. The `-B` flag prevents Python from writing bytecode into the source tree.
 
-## Factor count on any platform
+### Factor count on any platform
 
 The following two commands use only the Python standard library. The first runs all three stages of the factor-count proof. The second reconstructs the calculation separately.
 
@@ -30,7 +30,7 @@ python -B round-1/Giuga-8146-audit/audit_8146.py
 
 Compare the [primary transcript](round-1/Giuga-8146/expected_refinements.txt) and the [audit transcript](round-1/Giuga-8146-audit/audit_output.txt) with the corresponding outputs. The two programs print different summaries. Both should give 8,135 reference primes, the same four final exponents and the refined size exponents 86,566 and 66,501.
 
-## Largest prime on any platform
+### Largest prime on any platform
 
 ```sh
 python -B round-1/Giuga-740000/verify_740000.py
@@ -47,7 +47,7 @@ python -B round-1/Giuga-740000-audit/audit740_bounds.py round-1/Giuga-740000
 
 Compare the [congruence calculations](round-1/Giuga-740000-audit/crt_checks.txt) and [reciprocal sums](round-1/Giuga-740000-audit/bounds_checks.txt).
 
-## Full first-round replay on Windows
+### Full first-round replay on Windows
 
 The original environment used 64-bit Windows, Python 3.11, `gmpy2==2.3.2` and the 64-bit .NET Framework 4.x C# compiler, `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`. With these installed, run
 
@@ -77,7 +77,7 @@ python -B round-1/GiugaQuadratic-audit/quadratic_check.py
 python -B priority-check/check.py
 ```
 
-For all comparison rows, place two unchanged external files at the repository root. Download [Giuga.zip from the authors’ Zenodo record](https://doi.org/10.5281/zenodo.24840798) and [MaxLeanCertL5.lean from Hughes’s pinned revision](https://raw.githubusercontent.com/mathdiscoveries/giuga-conjecture-counterexample/a09f71155ebfe10277546ddc91e1b755fe3afd24/Giuga/MaxLeanCertL5.lean). The scripts use the files as data. The expected SHA-256 for the ZIP is `4cb4cdd9e6f14d46bffee10a63f8b5a8e45228c61bdac943a301aa8d3a1b4e88`.
+For all comparison rows, place two unchanged external files at the repository root. Download [Giuga.zip from the authors’ Zenodo record](https://doi.org/10.5281/zenodo.24840798) and [MaxLeanCertL5.lean from Hughes’s pinned revision](https://raw.githubusercontent.com/mathdiscoveries/giuga-conjecture-counterexample/a09f71155ebfe10277546ddc91e1b755fe3afd24/Giuga/MaxLeanCertL5.lean). The scripts use the files as data. The expected SHA-256 for the Lean input is `640adca0499c9e7970223143c3a03246673bb61d3e95fc1b7fd5198cc2ff7fad`. The expected SHA-256 for the ZIP is `4cb4cdd9e6f14d46bffee10a63f8b5a8e45228c61bdac943a301aa8d3a1b4e88`.
 
 ```sh
 python -B priority-check/check.py Giuga.zip
@@ -89,6 +89,6 @@ Read the corresponding [example](priority-check/check-output.txt), [bound compar
 
 ## Integrity and interpretation
 
-The [root checksum list](SHA256SUMS.txt) covers all 39 original research files. The [original manifest](round-1/SHA256SUMS.txt) is relative to the `round-1` directory. Git preserves file bytes so that hash checks on the audited C# source agree across platforms.
+The [root checksum list](SHA256SUMS.txt) covers all 39 files in `round-1` and `priority-check`. The [first-round manifest](round-1/SHA256SUMS.txt) is relative to `round-1`. The [Lean manifest](GiugaLean/SHA256SUMS) is relative to `GiugaLean`. Git preserves file bytes so that hash checks on the audited C# source agree across platforms.
 
 Matching output checks the arithmetic for specified inputs. Review of the deductions from those inputs is a separate task. See the [proof guide](PROOF-GUIDE.md) and [sources](SOURCES.md).

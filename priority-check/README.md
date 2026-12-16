@@ -1,4 +1,4 @@
-﻿# Giuga priority check
+# Giuga priority check
 
 16 December 2026 | Internal computation, unrefereed
 
@@ -18,14 +18,15 @@ An additional precedent is the [2 December Hexagon preprint, Lemmas 3.2 and 4.1 
 
 ## The largest prime
 
-[Grau and Sánchez Galán, Theorems 2–4](https://arxiv.org/pdf/2612.08266v1#page=3), [§3.3, Lemma 5](https://arxiv.org/pdf/2612.08266v1#page=10) and [§S3.3, equation (S3)](https://arxiv.org/pdf/2612.08266v1#page=21) supply the preceding bounds. The table shows our evaluations of the upper bound on the reciprocal sum for the critical prefix {5,7,13}. Only an upper bound at most one excludes a candidate. The original multipliers are unchanged. Graph prices are recomputed. Values shown are rounded for display.
+[Grau and Sánchez Galán, Theorems 2–4](https://arxiv.org/pdf/2612.08266v1#page=3), [§3.3, Lemma 5](https://arxiv.org/pdf/2612.08266v1#page=9) and [§S3.3, equation (S3)](https://arxiv.org/pdf/2612.08266v1#page=21) supply the preceding bounds. The table shows all eight [computed upper bounds](repricing-output.txt) on the reciprocal sum for the critical prefix {5,7,13}. Only an upper bound at most one excludes a candidate. The original multipliers are unchanged. Graph prices are recomputed. Values shown are rounded for display.
 
 | Conditions applied | Cap on P | Upper bound |
 |---|---:|---:|
 | Original §S3.3 | 721,282 | 0.999994926153 |
 | Original §S3.3 | 740,188 | 1.003177142709 |
-| Ordinary Giuga case, trial 10^65319 | 721,576 | 0.999995285808 |
+| Ordinary Giuga case, trial $10^{65319}$ | 721,576 | 0.999995285808 |
 | Same | 721,577 | 1.000002276033 |
+| Same | 740,188 | 1.003141912328 |
 | Ordinary case, Theorem 2 trial and first homogeneous height | 721,738 | 0.999996994806 |
 | Same | 721,739 | 1.000004000151 |
 | Same | 740,188 | 1.003114547738 |
@@ -43,13 +44,12 @@ The explicit list in primes.txt contains **13,490 primes**, largest **740,123**.
 
 For the last implication let Δ = sum(g/p) over the black primes. Choose c with cΔ ≡ 1 modulo g and cg ≡ 1 modulo ℓ. Put N = gℓ. A solution has n ≡ gc modulo E by the local conditions. For d = M/E this gives dn/M ≡ dc/N modulo one. If d < N, the largest Euclidean quotient A of N,c gives distance to an integer greater than 1/(2^32 d) because 4(A+1) < 2^32. Indeed, for 2d < N take the first convergent of denominator b > 2d. Then b ≤ 2d(A+1) and the distance is at least 1/b − d/b² > 1/(2b). For 2d ≥ N use 1/N. Hence n > M/(2^32 d²). For d ≥ N the latter follows from M/N² = 1/ℓ. The basic case with ℓ = 1 is already visible in Proposition S6. The distinguishing work uses many mixed moduli, apportions shared predecessor powers, and bounds the product of primes above a cutoff.
 
-This comparison does not address every consequence of the complete congruences, other choices of auxiliary polynomials, reassignments of divisibility credits, new case splits, or unpublished work. No Lean compilation or external review was performed for this check.
+This comparison does not address every consequence of the complete congruences, other choices of auxiliary polynomials, reassignments of divisibility credits, new case splits, or unpublished work. This historical comparison is separate from the [Lean proof of the two main bounds](../GiugaLean/Bounds.lean). The comparison itself has not been formalized or externally reviewed.
 
 ## Reproduction
 
-Use Python 3.11 or later with assertions enabled. No third-party packages are needed. The scripts do not download data or run archive code.
+Run the commands below from `priority-check` with Python 3.11 or later and assertions enabled. The paths below assume both downloaded inputs are in this directory. For inputs at the repository root, use the [root instructions](../REPRODUCING.md#separate-comparison-with-earlier-work). No third-party packages are needed. The scripts do not download data or run archive code.
 
 1. Run `python check.py` for the local example and mixed system. The mixed-system input is the bit 512 subset of the high design in the original Round 1 verifier. Its continued-fraction calculation is repeated here.
 2. Download [Giuga.zip from the authors’ Zenodo v1 archive](https://doi.org/10.5281/zenodo.24840798). Pass it unchanged to `python check.py Giuga.zip` for all table checks and `python reprice.py Giuga.zip` for the cap evaluations. Both scripts check its SHA-256 digest. The public tables are inputs to this comparison. Their original proof of validity is not rerun. In the pricing output −1 denotes the Theorem 2 trial with the first homogeneous height.
 3. Download [MaxLeanCertL5.lean at the checked commit](https://raw.githubusercontent.com/mathdiscoveries/giuga-conjecture-counterexample/a09f71155ebfe10277546ddc91e1b755fe3afd24/Giuga/MaxLeanCertL5.lean) and run `python hughes.py MaxLeanCertL5.lean`. The count check decodes the integer prices and verifies the edge and capacity conditions. It does not assume the size-price field is a count price.
-

@@ -45,7 +45,7 @@ In particular $t\le3$. The [integer calculation](round-1/Giuga-8146/verify_8146.
 
 ## 3. Why all four rows contradict the same integer
 
-Put $g=\prod_{p\in G}p$ and $\epsilon=\sum_{p\in G}1/p-1$. Let $V$ be the product of the omitted primes. Let $U_0$ include every added prime up to $10^8$, and successively multiply in the remaining primes $q_1<\cdots<q_t$ to form $U_i$. Write $Z_i=VU_i$. Grouping the smaller additions at the start means that only $t$ steps remain.
+Put $g=\prod_{p\in G}p$ and $\epsilon=\sum_{p\in G}1/p-1$. Let $V$ be the product of the omitted primes. Let $U_0$ be the product of all added primes up to $10^8$, and successively multiply in the remaining primes $q_1<\cdots<q_t$ to form $U_i$. Write $Z_i=VU_i$. Grouping the smaller additions at the start means that only $t$ steps remain.
 
 The reciprocal identity gives
 
@@ -68,9 +68,9 @@ The [separate reconstruction](round-1/Giuga-8146-audit/Audit.md) checks the fini
 
 ## 4. Why the largest-prime statement ends at 740,189
 
-Let $B_y$ be the product of all prime factors above $y$. The [product argument](round-1/Giuga-740000/PROOF.md) combines thirty systems of congruences, two degree-ten polynomials and a bound on the reciprocal sum. It covers both sides of $n=10^{65319}$. Assuming $B_{740000}\le10^{41}$ forces the entire reciprocal sum below one, contradicting $v\ge1$.
+Let $B_y$ be the product of all prime factors above $y$. The [product argument](round-1/Giuga-740000/PROOF.md) uses three groups of ten congruence systems across two cutoffs. The 740,000 cutoff uses two of these groups (`small` and `high`), two degree-ten polynomials and a bound on the reciprocal sum. It covers both sides of $n=10^{65319}$. Assuming $B_{740000}\le10^{41}$ forces the entire reciprocal sum below one, contradicting $v\ge1$.
 
-The [audit’s last section](round-1/Giuga-740000-audit/review740.md) supplies the remaining step. If all prime factors were below 740,189, only fourteen primes would lie above 740,000. For all but one possible choice of factors through 13, even adding all fourteen reciprocals leaves the sum below one. For the remaining choice $\{5,7,13\}$, only six are compatible.
+The [audit’s last section](round-1/Giuga-740000-audit/review740.md#additional-consequences-checked-separately) supplies the remaining step. Only fourteen primes lie strictly between 740,000 and 740,189. If all prime factors were below 740,189, these would be the only possible factors above 740,000. For all but one possible choice of factors through 13, even adding all fourteen reciprocals leaves the sum below one. For the remaining choice $\{5,7,13\}$, only six are compatible.
 
 $$
 740023,\ 740053,\ 740059,\ 740087,\ 740099,\ 740123.

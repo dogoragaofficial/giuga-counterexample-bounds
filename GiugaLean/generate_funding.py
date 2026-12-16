@@ -3,7 +3,7 @@ from pathlib import Path
 import ast, io, base64, json, zipfile, sys
 
 here = Path(__file__).resolve().parent
-path = Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'giuga'/'round-1'/'Giuga-740000'/'verify_740000.py'
+path = Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'round-1'/'Giuga-740000'/'verify_740000.py'
 embedded, = [v for v in ast.parse(path.read_bytes()).body
              if isinstance(v, ast.Assign) and isinstance(v.targets[0], ast.Name)
              and v.targets[0].id=='EMBEDDED']
@@ -73,4 +73,4 @@ for name in ['small','high']:
     out += [f'def {name}Packs : List Pack := [' + ', '.join(chunks) + '].flatten',
             f'def {name}Layers : List Layer := {name}Packs.map Pack.layer','']
 out.append('end Giuga.Funding')
-(here/'FundingData.lean').write_text('\n'.join(out)+'\n')
+(here/'FundingData.lean').write_text('\n'.join(out)+'\n', encoding='utf-8', newline='\n')

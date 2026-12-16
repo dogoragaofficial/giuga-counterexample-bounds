@@ -1,4 +1,4 @@
-﻿#set document(title: "Giuga’s conjecture | First research round", author: "Math Research")
+#set document(title: "Giuga’s conjecture | First research round", author: "Math Research")
 #let ink=rgb("#142b40")
 #let green=rgb("#006a64")
 #let fog=rgb("#edf6f3")
@@ -55,7 +55,7 @@ Every prime satisfies it by Fermat’s little theorem. We found neither a compos
  [$K = 8146$], [$n>10^86566$ and $P>10^4762$],
  [$C ∣ n$ and $n < 10^235699$], [$P < root(3,n) / 1000$ and at least 1,587 prime factors in $[50000,2500000)$.],
 )
-#boxnote[*Status of the evidence.* The proofs and exact computations received independent internal review. The rows above use no numerical preprint theorem. The work has no external referee report or formal proof-assistant verification. We make no priority claim.]
+#boxnote[*Verification.* #src("https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/actions/runs/49842883119",[Lean checked]) the #src("https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds/blob/46e6a301675de1809bfd3f5a69fb1defb255fd18/GiugaLean/Bounds.lean",[two bounds in the first row]). The count uses standard axioms only. The largest-prime proof also relies on 24 native computations. The other rows are outside this formalization. We make no priority claim.]
 #sec("How these results compare with the literature")
 The #src("https://www.unsolvedmath.com/problems/OPG-37411",[problem record]) lists the conjecture as open. We found no verified resolution or stronger subsequent bounds in the sources checked through 16 December 2026.
 
@@ -63,7 +63,7 @@ The #src("https://www.unsolvedmath.com/problems/OPG-37411",[problem record]) lis
 
 *Unrefereed work.* #src("https://mathdiscoveries.org/static/papers/giuga/2026-12-07-v7/giuga-2026-12-07-v7-paper.pdf",[Hughes, edition 7]) reports $K >= 8138$. #src("https://arxiv.org/pdf/2612.08266v1",[Grau and Sánchez Galán, Theorems 2–4]) report $P>721282$ and $n>5 dot 10^65319$ for every counterexample. If $C ∤ n$, they report the much larger bound $n>1.3 dot 10^235698$. Their results thus force $C ∣ n$ up to the latter threshold. We did not rebuild the external formal proofs.
 #sec("What changed")
-The earlier 8,138-prime example passes a relaxed set of tests. We compare any putative solution with an explicit reference set and use the exact reciprocal identity to rule out the entire 8,138-factor case. This raises the factor count while leaving the preprint’s general size bound unchanged.
+Hughes’s 8,138-prime example passes a relaxed set of tests. We compare any putative solution with an explicit reference set and use the exact reciprocal identity to rule out the entire 8,138-factor case. This raises the factor count while leaving the preprint’s general size bound unchanged.
 
 #pagebreak()
 #head("02   /   FACTOR COUNT","Why 8,138 factors cannot work")
@@ -119,20 +119,19 @@ $ A p-M=t_q dot (q-1), quad A q-M=t_p dot (p-1), $
 $ (A p-M)(A q-M)=M^2-A. $
 The other primes require $A p q equiv -1$ modulo $M$ and $M p q equiv 1$ modulo $lambda(M)$. In particular,
 $ (A+M)^2-4 M^3 equiv M^4(p-q)^2 quad (mod lambda(M)). $
-The factorization is in #src("https://www.cecm.sfu.ca/~pborwein/PAPERS/P114.pdf",[Borwein et al., Theorem 3]). The value-one case with the two divisibilities appears in #src("https://arxiv.org/pdf/2612.08266v1#page=28",[Grau and Sánchez Galán, §S6.1 (S7)]). The difficulty is to restrict all possible choices of $M$.
+The factorization is in #src("https://www.math.stonybrook.edu/~moira/mat331-spr10/papers/1996%20BorweinGiuga%27s%20Conjecture%20on%20Primality.pdf#page=7",[Borwein et al., Theorem 3]). The value-one case with the two divisibilities appears in #src("https://arxiv.org/pdf/2612.08266v1#page=28",[Grau and Sánchez Galán, §S6.1 (S7)]). The difficulty is to restrict all possible choices of $M$.
 #sec("Excluding small quotients across an entire family")
 Assume $146965 ∣ n$ and $n<10^235699$. Define $Delta_s=t_s dot (t_s-4)$. For any other prime $r ∣ n$, the identity $n=s[1+t_s s(s-1)]$ forces
 $ Delta_s equiv [t_s dot (2s-1)]^2 quad (mod r). $
 If $r ∣ t_s-4$, reduction modulo $r^2$ gives $t_s equiv 4-8r$ modulo $r^2$. The discriminant then contains exactly one factor of $r$. These tests restrict the other primes for each possible quotient.
 
-After testing the five fixed primes, 5,049,305 candidate quotients remained among $1$ through $10^9$. Weighted reciprocal bounds excluded all of them. The corresponding scan excluded 1,899,475 surviving squarefree parameters between 2 and $10^8$. Both scans cover parameter values, with no search through small integers $n$.
+For $s ∤ C$, the five fixed primes leave 5,049,305 quotients through $10^9$. Weighted reciprocal bounds exclude all of them. For $s ∣ C$, the elementary bound $n>10^36$ suffices. The second scan excludes 1,899,475 surviving squarefree parameters from 2 through $10^8$.
 #boxnote[*Consequence.* Every $t_s>10^9$, giving $P<root(3,n) / 1000$. There exist 1,587 factors in $[50000,2500000)$ for which every nonempty product of their discriminants has squarefree part greater than $10^8$. The squarefree part is what remains after stripping off the largest square divisor.]
 
 To see why a product cannot easily be a square, write each discriminant, up to a square factor, as $(n-s)(n-s(2s-1)^2)$. The corresponding polynomial product has a simple prime root. Truncating its formal square root yields an integer square too close to the product for both to be squares when $n$ is sufficiently large.
 
 The existence statement uses an elementary size bound and a count of square relations. With the cited preprint’s Theorem 2, the conclusion holds for *every* selection of up to 1,587 interval primes. That stronger quantifier uses the cited size theorem.
 #sec("First gap and next calculation")
-At exactly 8,146 factors, as many as 11 primes can exceed $10^8$. The exponent in the one-at-a-time estimate on page 2 triples at each step. It loses control before reaching 11. The next calculation is to constrain the final pair jointly using the product residue modulo $M$, the discriminant modulo $lambda(M)$ and both quotient tests. A uniform bound over the allowed missing primes is still needed.
+At exactly 8,146 factors, the estimate allows at most 11 primes above $10^8$. Each step on page 2 replaces the exponent $z$ by $3z+8$. This bound becomes too weak before step 11. The next calculation is to constrain the final pair jointly using the product residue modulo $M$, the discriminant modulo $lambda(M)$ and both quotient tests. A uniform bound over the allowed missing primes is still needed.
 
-#text(font:sans,size:10pt,fill:grey)[The accompanying archive contains the full proofs, source code, exact outputs, independent audits and reproduction instructions. No material was submitted for publication.]
-
+#text(font:sans,size:10pt,fill:grey)[The #src("https://github.com/jumbleoptionslotm1934-art/giuga-counterexample-bounds",[repository]) contains the proofs, source code, transcripts, internal audits and reproduction instructions. The two main bounds were formalized with AI assistance.]
