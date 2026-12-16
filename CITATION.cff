@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify the revision of the proof files you checked."
+authors:
+  - family-names: "Lin"
+    given-names: "Mathias"
+title: "Giuga counterexample bounds: manuscript and verification files"
+url: "https://github.com/dogoragaofficial/giuga-counterexample-bounds"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Lin"
+      given-names: "Mathias"
+  title: "Prime factors of a possible counterexample to Giuga’s conjecture"
+  year: 2026
+  month: 12
+  url: "https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/main/paper/README.md"
+  notes: "AI-assisted research manuscript, 27-page English edition. Not externally refereed."

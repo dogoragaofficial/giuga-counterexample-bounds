@@ -6,7 +6,7 @@ def read(n): return (P/n).read_text(encoding="utf-8")
 def save(n,s): (P/n).write_text(s,encoding="utf-8",newline="\n")
 src=read("Giuga.md")
 sections=re.findall(r'^# (.*?) \{#([a-z]+)\}$',src,re.M)
-assert len(sections)==24,sections
+assert len(sections)==27,sections
 def conv(fmt):
     opts=['--wrap=none']
     if fmt=='html5': opts+=['--mathml']
@@ -18,14 +18,19 @@ def pdf():
     t=re.sub(r'\\\| (.*?) \\\|',r'abs(\1)',t)
     t=t.replace('#h(2em) \\( ', '#h(1.7em) \\( ')
     t=t.replace('∥frac(z a, d)∥','lr(‖frac(z a, d)‖)').replace("∥frac(c V^2 D', N)∥","lr(‖frac(c V^2 D', N)‖)")
-    t=t.replace('parallel z epsilon.alt parallel','‖z epsilon.alt‖').replace('parallel t c \\/ N parallel','‖t c \\/ N‖')
+    t=t.replace('parallel z epsilon.alt parallel','‖z epsilon.alt‖').replace('parallel tau c \\/ N parallel','‖tau c \\/ N‖')
     t=t.replace('Only inclusion matters.', '#windowplot\n\nOnly inclusion matters.')
     pages=re.split(r'(?m)(?=^= )',t)
     pages=[page.strip() for page in pages if page.strip()]
-    assert len(pages)==24,len(pages)
+    assert len(pages)==27,len(pages)
     parts=[]
     for i,chunk in enumerate(pages,1):
         size,lead,space=(13.15,0.75,1.08)
+        section=sections[i-1][1]
+        if section in ('title','replay','references','certificates'):
+            size,lead,space=(12.35,0.64,0.89)
+        if section=='certificates':
+            chunk=re.sub(r'columns: \([\d.,% ]+\),', 'columns: (68%,16%,16%),', chunk, count=1)
         before=f'#set text(size:{size}pt)\n#set par(leading:{lead}em,spacing:{space}em)\n'
         if i==1:
             before+='''#show heading.where(level:1): it => block(width:100%,below:12pt)[
@@ -35,8 +40,8 @@ def pdf():
   #line(length:37pt,stroke:2pt+teal)
 ]
 '''
-            chunk=chunk.replace("#strong[Math Research] · AI-assisted research manuscript · 16 December 2026","#text(font:sans, size:11pt,fill:slate)[#strong[Math Research]  ·  AI-assisted research manuscript  ·  16 December 2026]")
-        if i==14:
+            chunk=chunk.replace("#strong[Mathias Lin] · AI-assisted research manuscript · 16 December 2026","#text(font:sans, size:11pt,fill:slate)[#strong[Mathias Lin]  ·  AI-assisted research manuscript  ·  16 December 2026]")
+        if sections[i-1][1]=='arithmetic':
             chunk=chunk.replace('#figure(\n  align(center)[#table(\n    columns: 3,\n    align: (left,right,right,),\n    table.header([Design]', '#figure(\n  align(center)[#show table: set text(size:10.3pt);#table(\n    columns: 3,\n    align: (left,right,right,),\n    table.header([Design]')
         parts.append('#[\n'+before+chunk+'\n]')
     out=read('style.typ')+'\n'+'\n#pagebreak()\n'.join(parts)+'\n'

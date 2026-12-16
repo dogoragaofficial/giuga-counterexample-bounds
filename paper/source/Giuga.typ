@@ -1,4 +1,4 @@
-#set document(title: "Prime factors of a possible counterexample to Giuga’s conjecture", author: "Math Research", keywords: ("Giuga’s conjecture", "primality", "Lean 4", "number theory"))
+#set document(title: "Prime factors of a possible counterexample to Giuga’s conjecture", author: "Mathias Lin", keywords: ("Giuga’s conjecture", "primality", "Lean 4", "number theory"))
 #let ink=rgb("#192f43")
 #let bodyink=rgb("#1c2933")
 #let teal=rgb("#006a63")
@@ -7,7 +7,7 @@
 #let hair=rgb("#bfd1d4")
 #let sans="Calibri"
 #let face="Libertinus Serif"
-#let running=("Research manuscript","The question","Arithmetic preliminaries","Factor count","Factor count","Factor count","Factor count","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Formal verification","First proof · Factor count","First proof · Largest prime","Additional estimates","Additional estimates","Reproducibility","Lean proof guide","Conditional estimates","Conditional estimates","Bibliography")
+#let running=("Research manuscript","The question","Arithmetic preliminaries","Factor count","Factor count","Factor count","Factor count","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Formal verification","First proof · Factor count","First proof · Largest prime","Prior work","Additional estimates","Additional estimates","Reproducibility","Lean proof guide","Worked example","Computational checks","Conditional estimates","Conditional estimates","Bibliography")
 #set page(paper:"a4",margin:(x:56pt,top:69pt,bottom:57pt),
  header-ascent:19pt,footer-descent:12pt,
  header:context {
@@ -69,8 +69,8 @@
 ]
 
 #[
-#set text(size:13.15pt)
-#set par(leading:0.75em,spacing:1.08em)
+#set text(size:12.35pt)
+#set par(leading:0.64em,spacing:0.89em)
 #show heading.where(level:1): it => block(width:100%,below:12pt)[
   #set par(leading:0.40em)
   #text(font:face,weight:"bold",size:26.4pt,fill:ink)[Prime factors of a possible#linebreak() counterexample to Giuga’s conjecture]
@@ -79,7 +79,7 @@
 ]
 = Prime factors of a possible counterexample to Giuga's conjecture
 <title>
-#text(font:sans, size:11pt,fill:slate)[#strong[Math Research]  ·  AI-assisted research manuscript  ·  16 December 2026]
+#text(font:sans, size:11pt,fill:slate)[#strong[Mathias Lin]  ·  AI-assisted research manuscript  ·  16 December 2026]
 
 == Abstract
 <abstract>
@@ -87,19 +87,21 @@ Every prime $n$ passes Giuga's power-sum test
 
 $ sum_(a = 1)^(n - 1) a^(n - 1) equiv - 1 med \( mod med n \) . $
 
-Could a composite number pass it too? We prove two necessary conditions for such a number. It must have at least #strong[8,146 distinct prime factors], and its largest prime factor must be at least #strong[740,189]. If it lacks even one of the factors $5 \, 7 \, 13$, at least 434 of its prime factors exceed 740,000 and its largest prime factor is at least #strong[746,231].
+We prove that a composite $n > 1$ passing this test must have at least #strong[8,146 distinct prime factors], with the largest at least #strong[740,189]. Hughes gave a lower bound of 8,138 factors. Grau and Sánchez Galán proved the largest must exceed 721,282. If any of $5 \, 7 \, 13$ is absent, at least 434 prime factors exceed 740,000 and the largest is at least #strong[746,231].
 
-The factor-count argument compares a candidate with a fixed set of 8,135 primes. Omitting reference primes and introducing very large primes compete for the same limited allowance. A continued-fraction estimate then shows that the exact reciprocal sum cannot be attained with 8,138 factors. For the largest-prime bound we combine simultaneous congruences, two polynomials and a weighted graph. Below the proposed cutoff, six possible factors would have to fill at least ten places.
+We bound the number of primes missing from a reference set and use the exact reciprocal sum to rule out 8,138 factors. If all three small primes divide $n$ and the largest factor is below 740,189, simultaneous congruences and polynomial estimates force ten factors into an interval that admits at most six.
+
+The two Lean derivations share lemmas and data. The 8,146 bound uses only Lean's standard axioms. For the 740,189 bound, the first derivation relies on 24 compiled checks and the second on 20. These additionally require trust in Lean's compiler and runtime.
 
 #quote(block: true)[
-#strong[Scope.] These bounds hold at every size. Whether any composite number passes the test remains open.
+#strong[Scope.] These bounds hold at every size. Whether a composite number can pass the test remains open.
 ]
 
 == How to read this paper
 <how-to-read-this-paper>
-#link(<question>)[Section 1] states the theorems. #link(<local>)[Sections 2--5] bound the factor count and #link(<tail>)[Sections 6--10] bound the largest prime. #link(<comparison>)[Section 11] compares the proofs and develops the alternative arguments. #link(<replay>)[Appendix B] gives the checks and a #link(<proofmap>)[guide to the Lean files]. #link(<sizes>)[Appendices A] and #link(<quadratic>)[C] give separate size and interval estimates.
+#link(<local>)[Sections 2--5] treat the count and #link(<tail>)[§§6--10] the largest prime. #link(<comparison>)[Section 11] compares the proofs and #link(<contribution>)[§11.3] identifies what changes from earlier work. #link(<replay>)[Appendix B] links the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969")[proof archive], #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379")[successful build] and #link(<proofmap>)[Lean declarations]. #link(<sizes>)[Appendices A] and #link(<quadratic>)[C] report separate calculations outside Lean.
 
-The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969")[proof archive] contains the finite certificates, source code and exact outputs. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379")[public verification run] rebuilt both derivations. The count proofs use Lean's standard axioms. The largest-prime proofs also rely on compiled computations. This manuscript has not undergone external peer review.
+AI agents developed the proofs, code and text under Mathias Lin's direction. The paper has not undergone external peer review.
 ]
 #pagebreak()
 #[
@@ -181,15 +183,15 @@ For instance, weights $8 \, 3 \, 4$ at $3 \, 7 \, 13$ allow amounts $3 \, 4$ on 
 
 == The four excluded cases
 <the-four-excluded-cases>
-Let $A$ be the primes of $S$ below $d$, and $R = S \\ A$. Put $J = 10^5$ and $m = floor.l J \( 1 - sum_(p in A) 1 \/ p \) floor.r$. For a cutoff $C$ use all primes $d lt.eq p < C$ compatible with $A$, with weight $ceil.l C J \/ p ceil.r - J$. Call the right side of (5) $B$. Each prime of $R$ at or above $C$ contributes at most $J$ to $C J sum_(p in R) 1 \/ p$. From (3),
+Let $S_0$ be the primes of $S$ below $x_0$, and $S_1 = S \\ S_0$. Put $J = 10^5$ and $m_0 = floor.l J \( 1 - sum_(p in S_0) 1 \/ p \) floor.r$. For a cutoff $x_1$ use all primes $x_0 lt.eq p < x_1$ compatible with $S_0$, with weight $ceil.l x_1 J \/ p ceil.r - J$. Call the right side of (5) $Phi$. Each prime of $S_1$ at or above $x_1$ contributes at most $J$ to $x_1 J sum_(p in S_1) 1 \/ p$. From (3),
 
-$ C m < C J sum_(p in R) 1 / p lt.eq J abs(R) + B . $
+$ x_1 m_0 < x_1 J sum_(p in S_1) 1 / p lt.eq J abs(S_1) + Phi . $
 
 #figure(
   align(center)[#table(
     columns: 7,
     align: (left,right,right,right,right,right,right,),
-    table.header([$A$], [$d$], [$C$], [$m$], [Edges], [$B$], [Minimum $K$],),
+    table.header([$S_0$], [$x_0$], [$x_1$], [$m_0$], [Edges], [$Phi$], [Minimum $K$],),
     [${ 3 }$], [5], [92,000], [66,666], [2,608], [5,224,792,108], [9,086],
     [$diameter$], [7], [87,000], [100,000], [6,356], [7,790,291,032], [9,098],
     [${ 5 }$], [13], [68,000], [80,000], [2,816], [4,527,661,514], [9,125],
@@ -198,7 +200,7 @@ $ C m < C J sum_(p in R) 1 / p lt.eq J abs(R) + B . $
   , kind: table
   )
 
-The last column is $abs(A) + floor.l \( C m - B \) \/ J floor.r + 1$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Giuga")[four edge lists] and #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Prefix.lean")[prefix proof] check these cases. They exhaust the alternatives to $5 \, 7 \, 13 in S$. Indeed, first decide $3$, then $5$, then $7$, then $13$. Once $5$ occurs, $11$ is forbidden. We call ${ 5 \, 7 \, 13 }$ the #strong[core].
+The last column is $abs(S_0) + floor.l \( x_1 m_0 - Phi \) \/ J floor.r + 1$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Giuga")[four edge lists] and #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Prefix.lean")[prefix proof] check these cases. They exhaust the alternatives to $5 \, 7 \, 13 in S$. Indeed, first decide $3$, then $5$, then $7$, then $13$. Once $5$ occurs, $11$ is forbidden. We call ${ 5 \, 7 \, 13 }$ the #strong[core].
 ]
 #pagebreak()
 #[
@@ -246,15 +248,15 @@ Thus the reciprocal sum of $G$ is $1 + epsilon.alt$. Direct integer arithmetic g
 
 == An approximation lemma
 <an-approximation-lemma>
-Write $norm(x)$ for the distance from $x$ to the nearest integer. Suppose $0 < a < d$ are coprime and every quotient in the Euclidean algorithm for $d \, a$ is at most $H$. For $1 lt.eq z < d$ and $C > 4 \( H + 1 \)$,
+Write $norm(x)$ for the distance from $x$ to the nearest integer. Suppose $0 < a < d$ are coprime integers and every quotient in the Euclidean algorithm for $d \, a$ is at most $q_max$. For $1 lt.eq z < d$ and $C > 4 \( q_max + 1 \)$,
 
 $ lr(‖frac(z a, d)‖) > frac(1, C z) . #h(1.7em) \( 9 \) $
 
-#strong[Proof.] If $2 z gt.eq d$, coprimality gives distance at least $1 \/ d$. Otherwise, in the ordinary continued fraction for $a \/ d$, take the first convergent $h \/ b$ with $b > 2 z$. It exists since the final denominator is $d$. The denominator recurrence gives $b lt.eq 2 z \( H + 1 \)$. The convergent error is at most $1 \/ b^2$, even at the exact final convergent.
+#strong[Proof.] If $2 z gt.eq d$, coprimality gives distance at least $1 \/ d$. Otherwise, in the ordinary continued fraction for $a \/ d$, take the first convergent $h \/ b$ with $b > 2 z$. It exists since the final denominator is $d$. The denominator recurrence gives $b lt.eq 2 z \( q_max + 1 \)$. The convergent error is at most $1 \/ b^2$, even at the exact final convergent.
 
 For any integer $j$, the integer $z h - j b$ is nonzero since $gcd \( h \, b \) = 1$ and $0 < z < b$. The triangle inequality now gives
 
-$ lr(|frac(z a, d) - j|) gt.eq 1 / b - z / b^2 > frac(1, 2 b) gt.eq frac(1, 4 z \( H + 1 \)) . $
+$ lr(|frac(z a, d) - j|) gt.eq 1 / b - z / b^2 > frac(1, 2 b) gt.eq frac(1, 4 z \( q_max + 1 \)) . $
 
 This proves (9). In particular $C = 10^7$ works for $epsilon.alt$.
 
@@ -268,23 +270,23 @@ An omission of $p$ subtracts $1 \/ p$ from the reference sum. An addition of $q$
 #set par(leading:0.75em,spacing:1.08em)
 = 5.1. Completing the reciprocal sum
 <completion>
-Let $M = G \\ S$ and $m = product_(p in M) p$. Initially let $A$ contain the additions in $S \\ G$ up to $Y$, and let $T$ contain the rest. We will move one prime at a time from $T$ into $A$. At every stage put $u = product_(p in A) p$ and $z = m u$. Empty products are one. Since $v = 1$, subtracting the reciprocal sums gives
+Let $cal(M) = G \\ S$ and $m = product_(p in cal(M)) p$. Initially let $A$ contain the additions in $S \\ G$ up to $Y$, and let $R$ contain those above $Y$. We will move one prime at a time from $R$ into $A$. At every stage put $u = product_(p in A) p$ and $z = m u$. Empty products are one. Since $v = 1$, subtracting the reciprocal sums gives
 
-$ eta = sum_(p in M) 1 / p - sum_(p in A) 1 / p - epsilon.alt = sum_(q in T) 1 / q - 1 / n . #h(1.7em) \( 10 \) $
+$ eta = sum_(p in cal(M)) 1 / p - sum_(p in A) 1 / p - epsilon.alt = sum_(q in R) 1 / q - 1 / n . #h(1.7em) \( 10 \) $
 
 Multiplying the first two sums by $z$ clears their denominators. For $z < g$, (9) yields $z abs(eta) gt.eq ‖z epsilon.alt‖ > 1 \/ \( 10^7 z \)$.
 
-#strong[If primes remain], take $q = min T$. Then $0 < eta < 3 \/ q$, because $q < n$ and at most three terms remain. Thus $q < 3 dot.op 10^7 z^2$. Moving $q$ into $A$ changes $z$ to $z' = z q$, so $10^4 z' lt.eq \( 10^4 z \)^3$.
+#strong[If primes remain], take $q = min R$. Then $0 < eta < 3 \/ q$, because $q < n$ and at most three terms remain. Thus $q < 3 dot.op 10^7 z^2$. Moving $q$ into $A$ changes $z$ to $z' = z q$, so $10^4 z' lt.eq \( 10^4 z \)^3$.
 
-#strong[At the last step], $T$ is empty, $eta = - 1 \/ n$ and $n = g u \/ m$. Therefore $z abs(eta) = m^2 \/ g$, giving $g < 10^7 m^2 z$ if $z < g$. Induction on the number of remaining primes gives at every stage
+#strong[At the last step], $R$ is empty, $eta = - 1 \/ n$ and $n = g u \/ m$. Therefore $z abs(eta) = m^2 \/ g$, giving $g < 10^7 m^2 z$ if $z < g$. Induction on the number of remaining primes gives at every stage
 
-$ g lt.eq 10^7 m^2 \( 10^4 z \)^(3^(abs(T))) . #h(1.7em) \( 11 \) $
+$ g lt.eq 10^7 m^2 \( 10^4 z \)^(3^(abs(R))) . #h(1.7em) \( 11 \) $
 
 Indeed, the last step proves the base case and the cubic inequality proves the induction step. If $z gt.eq g$ at any stage, (11) already holds there. We never apply (9) outside its range.
 
 == The contradiction
 <the-contradiction>
-Initially $abs(A) + t = s + 3$, because $8138 - 8135 = 3$. Hence $m lt.eq 10^(6 s)$ and $10^4 z lt.eq 10^(14 s + 28)$. Equation (11) bounds $g$ by $10^E$ with $E = 7 + 12 s + \( 14 s + 28 \) 3^t$. Each column uses the largest $s$ allowed by (8).
+Initially $abs(R) = t$ and $abs(A) + t = s + 3$ since $8138 - 8135 = 3$. Hence $m lt.eq 10^(6 s)$ and $10^4 z lt.eq 10^(14 s + 28)$. Equation (11) bounds $g$ by $10^(e \( s \, t \))$ with $e \( s \, t \) = 7 + 12 s + \( 14 s + 28 \) 3^t$. Each column uses the largest $s$ allowed by (8).
 
 #figure(
   align(center)[#table(
@@ -292,7 +294,7 @@ Initially $abs(A) + t = s + 3$, because $8138 - 8135 = 3$. Hence $m lt.eq 10^(6 
     align: (left,right,right,right,right,),
     table.header([Number $t$ above $10^8$], [0], [1], [2], [3],),
     [Maximum omissions $s$], [416], [301], [186], [71],
-    [Maximum exponent $E$], [10,851], [16,345], [25,927], [28,453],
+    [Maximum exponent $e \( s \, t \)$], [10,851], [16,345], [25,927], [28,453],
   )]
   , kind: table
   )
@@ -374,29 +376,29 @@ The next two sections derive three inequalities that restrict the same set $L_0$
 #set par(leading:0.75em,spacing:1.08em)
 = 8. Combining the local congruences
 <crt>
-Fix a nonempty finite set $C$ of primes. Write $g_C = product_(p in C) p$, $delta = sum_(p in C) g_C \/ p$. Choose an integer $ell gt.eq 2$ coprime to $g_C$. For this section abbreviate $g_C$ to $g$. Put $M = g^2 ell$ and $N = g ell$. The Chinese remainder theorem determines $0 < c < N$ by
+Fix a nonempty finite set $cal(P)$ of primes. Write $gamma = product_(p in cal(P)) p$ and $delta = sum_(p in cal(P)) gamma \/ p$. Choose an integer $ell gt.eq 2$ coprime to $gamma$. Put $M = gamma^2 ell$ and $N = gamma ell$. The Chinese remainder theorem determines $0 < c < N$ by
 
-$ c delta equiv 1 med \( mod med g \) \, #h(2em) c g equiv 1 med \( mod med ell \) . $
+$ c delta equiv 1 med \( mod med gamma \) \, #h(2em) c gamma equiv 1 med \( mod med ell \) . $
 
-The inverses exist because $delta equiv g \/ p equiv.not 0 med \( mod med p \)$ for $p in C$. In particular $gcd \( c \, N \) = 1$. At each $p in C$, $c \( g \/ p \) equiv 1 med \( mod med p \)$, so $g c equiv p med \( mod med p^2 \)$.
+The inverses exist because $delta equiv gamma \/ p equiv.not 0 med \( mod med p \)$ for $p in cal(P)$. In particular $gcd \( c \, N \) = 1$. At each $p in cal(P)$, $c \( gamma \/ p \) equiv 1 med \( mod med p \)$, so $gamma c equiv p med \( mod med p^2 \)$.
 
 == Keeping only the congruences that apply
 <keeping-only-the-congruences-that-apply>
-Let $lambda = "lcm"_(p in S) \( p - 1 \)$. Some primes of $C$ may be absent from $S$. Define
+Let $lambda = "lcm"_(p in S) \( p - 1 \)$. Some primes of $cal(P)$ may be absent from $S$. Define
 
-$ E = (product_(p in C ∩ S) p)^2 gcd \( ell \, lambda \) \, #h(2em) t = M \/ E . $
+$ E = (product_(p in cal(P) ∩ S) p)^2 gcd \( ell \, lambda \) \, #h(2em) tau = M \/ E . $
 
-By (2), $n equiv p med \( mod med p^2 \)$ at every selected $p$ and $n equiv 1 med \( mod med lambda \)$. Thus $E$ divides both $M$ and $n - g c$, giving $t n \/ M equiv t c \/ N$ modulo $1$.
+By (2), $n equiv p med \( mod med p^2 \)$ at every selected $p$ and $n equiv 1 med \( mod med lambda \)$. Thus $E$ divides both $M$ and $n - gamma c$, giving $tau n \/ M equiv tau c \/ N$ modulo $1$.
 
-Across the twenty #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Systems.lean")[systems] used below the largest Euclidean quotient for $N \, c$ is $47 \, 438 \, 781$. Hence $2^32 > 4 \( H + 1 \)$ in (9). If $t < N$, then $t n \/ M gt.eq ‖t c \/ N‖ > 1 \/ \( 2^32 t \)$. If $t gt.eq N$, then $M \/ t^2 lt.eq 1 \/ ell < n$. Both cases give $E^2 < 2^32 M n$, or
+Among the twenty #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Systems.lean")[systems] the largest Euclidean quotient for $N \, c$ is $q_max = 47 \, 438 \, 781$. Thus $2^32 > 4 \( q_max + 1 \)$ in (9). If $tau < N$, then $tau n \/ M gt.eq ‖tau c \/ N‖ > 1 \/ \( 2^32 tau \)$. If $tau gt.eq N$, then $M \/ tau^2 lt.eq 1 \/ ell < n$. Both cases give $E^2 < 2^32 M n$, or
 
 $ 2 log E < log n + log M + 32 . #h(1.7em) \( 15 \) $
 
 == Weighted combinations
 <weighted-combinations>
-Each of two data sets contains ten such systems, with weights $j = 1 \, 2 \, 4 \, dots.h \, 512$ summing to $R = 1023$. Let $"bits" \( m \) = 1 + floor.l log m floor.r$ for $m > 0$. Put $B_(*) = sum_j j \( "bits" \( M_j \) + 32 \)$. Multiplying (15) by $j$ and adding yields
+Each of two data sets contains ten such systems, with weights $j = 1 \, 2 \, 4 \, dots.h \, 512$ summing to $J_(*) = 1023$. Let $"bits" \( m \) = 1 + floor.l log m floor.r$ for $m > 0$. Put $B_(*) = sum_j j \( "bits" \( M_j \) + 32 \)$. Multiplying (15) by $j$ and adding yields
 
-$ 2 sum_j j log E_j lt.eq R log n + B_(*) . $
+$ 2 sum_j j log E_j lt.eq J_(*) log n + B_(*) . $
 
 For a concrete example, in the high design the system of weight $512$ uses 16,513 primes. Its modulus $M$ has 622,177 bits. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/Giuga-740000/expected.txt")[full table of systems] records these sizes, the division counts and the largest quotients. We must now express the left side in terms of individual primes without counting the same condition twice.
 ]
@@ -406,19 +408,19 @@ For a concrete example, in the high design the system of weight $512$ uses 16,51
 #set par(leading:0.75em,spacing:1.08em)
 = 8.1. Assigning the congruence credits
 <layers>
-A prime $p$ occurring in a system's $C_j$ contributes $2 log p$ to $log E_j$ whenever $p divides n$. The second part of $E_j$ is less direct. Several selected primes can make the same prime power divide $lambda$, but that power is available only once.
+A prime $p$ occurring in a system's $cal(P)_j$ contributes $2 log p$ to $log E_j$ whenever $p divides n$. The second part of $E_j$ is less direct. Several selected primes can make the same prime power divide $lambda$, but that power is available only once.
 
 == Counting a predecessor contribution once
 <counting-a-predecessor-contribution-once>
 For each prime power $r^k divides ell_j$, regard the $k$th copy of $r$ as contributing $log r$ if $r^k divides lambda$. For example, if both $p - 1$ and $q - 1$ are divisible by $8$, they jointly guarantee three copies of $2$ in the least common multiple. Adding both guarantees separately would give six.
 
-Write $F = 65536$, $W_(*) = 10000$, $D = F R W_(*)$ and $b_r = floor.l F log r floor.r$. For each $r^k$ the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Funding.lean")[allocation tables] provide nonnegative integers $a_(r^k \, p)$, allowed to be nonzero only if $r^k divides p - 1$. They satisfy
+Write $F = 65536$, $W_(*) = 10000$, $D = F J_(*) W_(*)$ and $b_r = floor.l F log r floor.r$. For each $r^k$ the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Funding.lean")[allocation tables] provide nonnegative integers $a_(r^k \, p)$, allowed to be nonzero only if $r^k divides p - 1$. They satisfy
 
 $ sum_p a_(r^k \, p) lt.eq W_(*) sum_(j : med r^k divides ell_j) j . #h(1.7em) \( 16 \) $
 
 If none of the selected primes triggers the condition, its allocated sum over $L_0$ is zero. Otherwise the entire right side is available, even if several primes trigger it. The integer assigned to a prime $p$ satisfies
 
-$ z_p lt.eq 2 W_(*) b_p sum_(j : med p in C_j) j + sum_(r^k) b_r a_(r^k \, p) . $
+$ z_p lt.eq 2 W_(*) b_p sum_(j : med p in cal(P)_j) j + sum_(r^k) b_r a_(r^k \, p) . $
 
 Summing over $L_0$ gives $sum z_p lt.eq F W_(*) sum_j j log E_j$. The weighted form of (15) now yields
 
@@ -440,23 +442,23 @@ The other two credits come from degree-ten integer polynomials $F_0 \, F_1$ of G
 
 == Divisibility from a shifted polynomial
 <divisibility-from-a-shifted-polynomial>
-Write $F \( a + Z \) = sum_(j = 0)^10 c_j Z^j$. If a prime $r$ satisfies $r^(s \( k - j \)) divides c_j$ for every $j < k$, then
+Fix $i in { 0 \, 1 }$. Write $F_i \( a + Z \) = sum_(j = 0)^10 c_j Z^j$. If a prime $r$ satisfies $r^(s \( k - j \)) divides c_j$ for every $j < k$, then
 
-$ n equiv a med \( mod med r^s \) quad arrow.r.double quad r^(s k) divides F \( n \) . #h(1.7em) \( 18 \) $
+$ n equiv a med \( mod med r^s \) quad arrow.r.double quad r^(s k) divides F_i \( n \) . #h(1.7em) \( 18 \) $
 
 Indeed $Z = n - a$ supplies a factor $r^(s j)$ in each term. For $j < k$ the coefficient supplies the difference. For $j gt.eq k$ the power of $Z$ suffices.
 
-A rule with base $r$ may use $\( a \, s \, k \) = \( r \, 2 \, b \)$ if $r in S$, or $\( 1 \, e \, t \)$ if $q in S$ and $r^e divides q - 1$, with $e gt.eq 1$. Both substitutions follow from (2). The corresponding contributions are $2 b log r$ and $e t log r$. They cannot both occur, since $r divides q - 1$ excludes $r \, q in S$. The tables use distinct prime bases within each polynomial. Their guaranteed powers therefore multiply.
+A rule with base $r$ may use $\( a \, s \, k \) = \( r \, 2 \, b \)$ if $r in S$, or $\( 1 \, e \, b' \)$ if $q in S$ and $r^e divides q - 1$, with $e gt.eq 1$. Both substitutions follow from (2). The corresponding contributions are $2 b log r$ and $e b' log r$. They cannot both occur, since $r divides q - 1$ excludes $r \, q in S$. The tables use distinct prime bases within each polynomial. Their guaranteed powers therefore multiply.
 
 == Why the polynomial values are nonzero
 <why-the-polynomial-values-are-nonzero>
-For $F_0$ use $p = 61$, and for $F_1$ use $p = 127$. In each case the only root modulo $p$ is $1$. Every coefficient of $F_i \( 1 + p Y \)$ is divisible by $p^10$, and the quotient polynomial has no root modulo $p$. An integer root would give a root of that quotient. These #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SecondRoots.lean")[two residue checks per polynomial] require $2 \( 61 + 127 \) = 376$ evaluations. Thus the product in (18), accumulated over the applicable bases, is at most $abs(F_i \( n \))$.
+For $F_0$ use $p = 61$, and for $F_1$ use $p = 127$. In each case the only root modulo $p$ is $1$. Every coefficient of $F_i \( 1 + p Z \)$ is divisible by $p^10$, and the quotient polynomial has no root modulo $p$. An integer root would give a root of that quotient. These #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SecondRoots.lean")[two residue checks per polynomial] require $2 \( 61 + 127 \) = 376$ evaluations. Thus the product in (18), accumulated over the applicable bases, is at most $abs(F_i \( n \))$.
 
 == Bounding the size
 <bounding-the-size>
-Write $F_i \( x \) = sum_j c_(i j) x^j$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Heights.lean")[height checks] give $sum_j abs(c_(i j)) X^j < 2^(H_i)$ with $H_0 = 2312805$, $H_1 = 2331733$ and $floor.l log X floor.r = 216985$. Set $d = 0$ below the split and $d = 10$ above it. For $n gt.eq X$ divide by $n^10$ and use that $n^(j - 10)$ is nonincreasing. For $n lt.eq X$ use the triangle inequality directly. In either case,
+Write $F_i \( x \) = sum_j c_(i j) x^j$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Heights.lean")[height checks] give $sum_j abs(c_(i j)) X^j < 2^(H_i)$ with $H_0 = 2312805$, $H_1 = 2331733$ and $floor.l log X floor.r = 216985$. Set $d_(*) = 0$ below the split and $d_(*) = 10$ above it. For $n gt.eq X$ divide by $n^10$ and use that $n^(j - 10)$ is nonincreasing. For $n lt.eq X$ use the triangle inequality directly. In either case,
 
-$ log abs(F_i \( n \)) lt.eq H_i - 216985 d + d log n . #h(1.7em) \( 19 \) $
+$ log abs(F_i \( n \)) lt.eq H_i - 216985 d_(*) + d_(*) log n . #h(1.7em) \( 19 \) $
 ]
 #pagebreak()
 #[
@@ -464,11 +466,11 @@ $ log abs(F_i \( n \)) lt.eq H_i - 216985 d + d log n . #h(1.7em) \( 19 \) $
 #set par(leading:0.75em,spacing:1.08em)
 = 10. The graph forces ten large factors
 <graph>
-Use the pool of 34,117 odd primes through $Q$ compatible with $5 \, 7 \, 13$, including the three primes themselves. It contains $L_0$. With $D = 65536 dot.op 1023 dot.op 10000$, set $U = 10^16 D$ and $h_i = D \( H_i - 216985 d \)$.
+Use the pool of 34,117 odd primes through $Q$ compatible with $5 \, 7 \, 13$, including the three primes themselves. It contains $L_0$. With $D = 65536 dot.op 1023 dot.op 10000$, set $U = 10^16 D$ and $h_i = D \( H_i - 216985 d_(*) \)$.
 
 The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphChecks.lean")[graph checks] verify the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphSmallData.lean")[small] and #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphHighData.lean")[high] tables. Both give nonnegative integers $u_p \, x_p \, y_p \, z_p$ at each vertex. Here $u_p gt.eq D log p$. The values $x_p \, y_p$ are lower bounds for the polynomial contributions of §9 in units of $1 \/ D$ of a bit, and $z_p$ is from §8.1. Thus over $L_0$,
 
-$ sum x_p lt.eq h_0 + d D log n \, #h(2em) sum y_p lt.eq h_1 + d D log n \, $
+$ sum x_p lt.eq h_0 + d_(*) D log n \, #h(2em) sum y_p lt.eq h_1 + d_(*) D log n \, $
 
 $ 2 sum z_p lt.eq K_(*) + D log n . #h(1.7em) \( 20 \) $
 
@@ -478,19 +480,19 @@ Lower bounds on credited logarithms and upper bounds on charged logarithms are e
 <what-the-graph-certifies>
 Take nonnegative integer multipliers $alpha \, beta \, mu$ and put
 
-$ c = mu + d \( alpha + beta \) \, #h(2em) C_(*) = mu K_(*) + alpha h_0 + beta h_1 . $
+$ theta = mu + d_(*) \( alpha + beta \) \, #h(2em) C_(*) = mu K_(*) + alpha h_0 + beta h_1 . $
 
 Each edge $e$ joins an incompatible pair and has a nonnegative weight $w_e$. Each vertex has a nonnegative remainder $s_p$. The certificates check at each vertex
 
-$ 2 \( f_U \( p \) + c u_p \) lt.eq 2 \( alpha x_p + beta y_p + 2 mu z_p \) + s_p + sum_(e ∋ p) w_e . #h(1.7em) \( 21 \) $
+$ 2 \( f_U \( p \) + theta u_p \) lt.eq 2 \( alpha x_p + beta y_p + 2 mu z_p \) + s_p + sum_(e ∋ p) w_e . #h(1.7em) \( 21 \) $
 
-They also check $2 C_(*) + sum_(upright("pool")) s_p + sum_e w_e lt.eq N_(*)$. Summing (21) over $L_0$ counts each edge at most once by normality. By (20) the three weighted credits together contribute at most $C_(*) + c D log n$ before doubling. Consequently
+They also check $2 C_(*) + sum_(upright("pool")) s_p + sum_e w_e lt.eq N_(*)$. Summing (21) over $L_0$ counts each edge at most once by normality. By (20) the three weighted credits together contribute at most $C_(*) + theta D log n$ before doubling. Consequently
 
-$ 2 sum_(p in L_0) f_U \( p \) lt.eq N_(*) + 2 c (D log n - sum_(p in L_0) u_p) . $
+$ 2 sum_(p in L_0) f_U \( p \) lt.eq N_(*) + 2 theta (D log n - sum_(p in L_0) u_p) . $
 
 By (14) the expression in parentheses is at most $117 D$. All the dependence on the unknown size of $n$ has disappeared. We obtain
 
-$ 2 sum_(p in L_0) f_U \( p \) lt.eq N_(*) + 234 c D . #h(1.7em) \( 22 \) $
+$ 2 sum_(p in L_0) f_U \( p \) lt.eq N_(*) + 234 theta D . #h(1.7em) \( 22 \) $
 ]
 #pagebreak()
 #[
@@ -505,11 +507,11 @@ Here are the integers needed to finish the proof. The first table uses the norma
     columns: 3,
     align: (left,right,right,),
     table.header([Parameter], [Small design, $n lt.eq X$], [High design, $n gt.eq X$],),
-    [$d$], [0], [10],
+    [$d_(*)$], [0], [10],
     [$alpha$], [176,118,353], [117,395,258],
     [$beta$], [0], [50,094,732],
     [$mu$], [81,577,077], [629,993,662],
-    [$c$], [81,577,077], [2,304,893,562],
+    [$theta$], [81,577,077], [2,304,893,562],
     [$B_(*)$], [515,608,396], [624,888,203],
   )]
   , kind: table
@@ -521,7 +523,7 @@ For clarity the next table gives the exact numerators without grouping digits. B
   align(center)[#table(
     columns: (15%,42.5%,42.5%),
     align: (left,right,right,),
-    table.header([Design], [$N_(*)$], [$N_(*) + 234 c D$],),
+    table.header([Design], [$N_(*)$], [$N_(*) + 234 theta D$],),
     [Small], [13407034777034876480536220160], [13407047574959906066415260160],
     [High], [13408129933023418621100648182], [13408491527923511096246888182],
   )]
@@ -572,7 +574,7 @@ For the core case the first proof establishes that the product of the prime fact
 
 The three standard axioms are propositional extensionality, classical choice and soundness of quotients. The additional checks use Lean's `native_decide` and rely on the compiler and runtime. The second route replaces two comparisons of prime lists and two scans for polynomial roots. The remaining twenty checks concern graphs, credit allocations, mixed systems and polynomial rules.
 
-The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/CompareProofs.lean")[comparison program] checks the precise hypotheses and conclusions, including how variables are bound. An isolated import test rejects a dependency of the second proof on the first proof's final theorems. Neither combined result depends on an unfinished proof placeholder. These checks do not certify every sentence in this manuscript.
+The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/CompareProofs.lean")[comparison program] checks the precise hypotheses and conclusions, including how variables are bound. An isolated import test rejects a dependency of the second proof on the first proof's final theorems. Neither combined result depends on an unfinished proof placeholder. See #link(<walkthrough>)[one worked row] and the #link(<certificates>)[full list of compiled checks].
 ]
 #pagebreak()
 #[
@@ -580,17 +582,17 @@ The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/
 #set par(leading:0.75em,spacing:1.08em)
 = 11.1. Four thresholds and an integer recurrence
 <firstcount>
-Retain $K = 8138$, $v = 1$ and the notation of §§4--5. Write $R = sum_(p in G \\ S) r_p$ and $H \( a \) = sum_(p in G) max \( 0 \, a - r_p \)$. The allocation bound before (7) and the strict inequality (6) give
+Retain $K = 8138$, $v = 1$ and the notation of §§4--5. Write $rho = sum_(p in G \\ S) r_p$ and $Psi \( a \) = sum_(p in G) max \( 0 \, a - r_p \)$. The allocation bound before (7) and the strict inequality (6) give
 
-$ R + 996000000000 thin t < 3294888153685 < 3295000000000 . $
+$ rho + 996000000000 thin t < 3294888153685 < 3295000000000 . $
 
-If $s gt.eq b$, summing $r_p gt.eq a - max \( 0 \, a - r_p \)$ over the omissions gives $R gt.eq b a - H \( a \)$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Count.lean")[four threshold checks] give the following bounds. Each exceeds the remaining allowance for its row, forcing $s < b$. For example, when $t = 3$ the relaxed allowance is $307000000000$. The last row rules out 70 omissions, leaving at most 69.
+If $s gt.eq b$, summing $r_p gt.eq a - max \( 0 \, a - r_p \)$ over the omissions gives $rho gt.eq b a - Psi \( a \)$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Count.lean")[four threshold checks] give the following bounds. Each exceeds the remaining allowance for its row, forcing $s < b$. For example, when $t = 3$ the relaxed allowance is $307000000000$. The last row rules out 70 omissions, leaving at most 69.
 
 #figure(
   align(center)[#table(
     columns: 4,
     align: (right,right,right,right,),
-    table.header([$t$], [$b$], [Threshold $a$], [Lower bound on $b a - H \( a \)$],),
+    table.header([$t$], [$b$], [Threshold $a$], [Lower bound on $b a - Psi \( a \)$],),
     [0], [225], [33,511,136,579], [3,448,839,149,974],
     [1], [190], [26,591,033,361], [2,405,133,123,298],
     [2], [150], [20,794,053,029], [1,444,283,254,780],
@@ -601,11 +603,11 @@ If $s gt.eq b$, summing $r_p gt.eq a - max \( 0 \, a - r_p \)$ over the omission
 
 == Keeping the numerator integral
 <keeping-the-numerator-integral>
-Use $M \, m \, A \, T \, z$ from §5.1. Put $j = z \( sum_(p in M) 1 \/ p - sum_(p in A) 1 \/ p \)$, an integer. Writing $V = product_(q in T) q$ gives $n = g z V \/ m^2$. Clearing denominators in (10) gives
+Use $cal(M) \, m \, A \, R \, z$ from §5.1. Put $j = z \( sum_(p in cal(M)) 1 \/ p - sum_(p in A) 1 \/ p \)$, an integer. Writing $V_R = product_(q in R) q$ gives $n = g z V_R \/ m^2$. Clearing denominators in (10) gives
 
-$ \( j g - z Delta \) V + m^2 = z g sum_(q in T) V \/ q . $
+$ \( j g - z Delta \) V_R + m^2 = z g sum_(q in R) V_R \/ q . $
 
-Process $T$ in increasing order. Removing its first prime $q$ replaces $\( z \, j \)$ by $\( z q \, j q - z \)$. While $T$ is nonempty, $q abs(j g - z Delta) lt.eq 3 z g$ by (10). For $z < g$, (9) gives $g < 10^7 z abs(j g - z Delta)$, hence $z q lt.eq 10^8 z^3$. When $T$ is empty, the cleared identity gives $abs(j g - z Delta) = m^2$.
+Process $R$ in increasing order. Removing its first prime $q$ replaces $\( z \, j \)$ by $\( z q \, j q - z \)$. While $R$ is nonempty, $q abs(j g - z Delta) lt.eq 3 z g$ by (10). For $z < g$, (9) gives $g < 10^7 z abs(j g - z Delta)$, hence $z q lt.eq 10^8 z^3$. When $R$ is empty, the cleared identity gives $abs(j g - z Delta) = m^2$.
 
 Initially $m lt.eq 10^(6 b)$ and $z lt.eq 10^(14 b + 24)$ since at most $b + 3$ small primes were added. Starting at $e_0 = 14 b + 24$, the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Recurrence.lean")[recurrence] $e_(i + 1) = 3 e_i + 8$ bounds $z$ by $10^(e_i)$ after $i$ steps. The four values of $7 + 12 b + e_t$ are $5881 \, 10347 \, 20955 \, 28059$. Since $e_i lt.eq e_t < 40732$, induction gives $z < 10^40732 < g$ at each step, justifying (9). Its final use gives $g < 10^(7 + 12 b + e_t)$, a contradiction.
 ]
@@ -615,9 +617,9 @@ Initially $m lt.eq 10^(6 b)$ and $z lt.eq 10^(14 b + 24)$ since at most $b + 3$ 
 #set par(leading:0.75em,spacing:1.08em)
 = 11.2. A product bound before the interval test
 <firstprime>
-Set $Q = 740000$, $T = { q in S : q > Q }$ and $V = product_(q in T) q$. Suppose first that $5 \, 7 \, 13$ all divide $n$. We show $V > 10^41$ without assuming an upper bound on $P$.
+Set $Q = 740000$, $T = { q in S : q > Q }$ and $V_T = product_(q in T) q$. Suppose first that $5 \, 7 \, 13$ all divide $n$. We show $V_T > 10^41$ without assuming an upper bound on $P$.
 
-If $V lt.eq 10^41$, then $abs(T) lt.eq 6$ because $Q^7 > 10^41$. Also $V < 2^137$. Thus the factors in $T$ contribute at most $6 \/ Q$ to the reciprocal sum and less than 137 to $log n$. The second estimate replaces 117 in (14).
+If $V_T lt.eq 10^41$, then $abs(T) lt.eq 6$ because $Q^7 > 10^41$. Also $V_T < 2^137$. Thus the factors in $T$ contribute at most $6 \/ Q$ to the reciprocal sum and less than 137 to $log n$. The second estimate replaces 117 in (14).
 
 == Accounting for the extra twenty bits
 <accounting-for-the-extra-twenty-bits>
@@ -625,7 +627,7 @@ The proof uses the same congruence and polynomial inequalities as §§8--10. To 
 
 With the parameters of §10.1, the graph estimate immediately before (22) now gives
 
-$ 2 sum_(p in L_0) f_U \( p \) lt.eq N_(*) + 274 c D . $
+$ 2 sum_(p in L_0) f_U \( p \) lt.eq N_(*) + 274 theta D . $
 
 Multiplying the right side by $Q \/ \( 2 U \)$ and rounding up gives $739911$ for $n lt.eq X$ and $739994$ for $n gt.eq X$. In both cases the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Product.lean")[product argument] yields
 
@@ -635,7 +637,7 @@ This contradicts (3) and proves the product bound.
 
 == Returning to the interval
 <returning-to-the-interval>
-Now assume $P < 740189$. #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Interval.lean")[Trial division] leaves fourteen candidates in $\( 740000 \, 740189 \)$. With the core present, normality leaves the six in §7. Hence $V lt.eq 740188^6 < 10^41$, contradicting the bound just proved.
+Now assume $P < 740189$. #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Interval.lean")[Trial division] leaves fourteen candidates in $\( 740000 \, 740189 \)$. With the core present, normality leaves the six in §7. Hence $V_T lt.eq 740188^6 < 10^41$, contradicting the bound just proved.
 
 If a core prime is missing, the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Other.lean")[six cases] of §6 already bound the low reciprocal sum by $999500000000 \/ 10^12$. Even allowing all fourteen candidates gives at most $0.9995 + 14 \/ 740000 < 1$, again contradicting (3). This proves $P gt.eq 740189$ in every case.
 ]
@@ -643,9 +645,33 @@ If a core prime is missing, the #link("https://github.com/dogoragaofficial/giuga
 #[
 #set text(size:13.15pt)
 #set par(leading:0.75em,spacing:1.08em)
+= 11.3. What changes from earlier work
+<contribution>
+== Ruling out the last possible count
+<ruling-out-the-last-possible-count>
+#link("https://mathdiscoveries.org/results/giuga")[Hughes's seventh edition] gives a set of 8,138 primes satisfying seven relaxed tests. This shows a limit of those tests. It does not produce a composite satisfying (1). For a hypothetical solution with $K < 8146$, §4 forces $v = 1$ and $8135 lt.eq K < 8146$. By (4), $K equiv 2 med \( mod med 8 \)$. Exactly one count remains, namely 8,138.
+
+The #link("https://hexagonmath.org/2612.00263v1")[Hexagon manuscript] already bounds changes to a reference set by weighted allocations and uses Euclidean division. #link("https://arxiv.org/pdf/2612.08266v1#page=28")[Grau and Sánchez Galán, §S6.2], use continued fractions with a cubic recurrence. Their requirement of seven primes outside a particular set of 12,090 primes cannot simply be added to Hughes's count. His example already contains #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/priority-check/hughes-output.txt")[133 primes outside that set].
+
+Here the joint inequality $s + 115 t lt.eq 416$ links omissions to the number of additions above $10^8$. We absorb smaller additions into the initial denominator, so the recurrence runs at most three times. This excludes the remaining count using (3). The step from 8,138 to 8,146 then follows from the residue restriction.
+
+== A test the earlier estimates miss
+<a-test-the-earlier-estimates-miss>
+#link("https://arxiv.org/pdf/2612.08266v1#page=3")[Grau and Sánchez Galán, Theorem 4], give $P > 721282$. Sections 8--10 combine local congruences with polynomial estimates and account for incompatible prime pairs. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/priority-check/README.md#an-integer-example-separating-the-tests")[comparison data] illustrate how the extra restrictions matter.
+
+A set of 13,490 primes with maximum 740,123 passes the particular earlier height inequalities tested. A #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/priority-check/high-512.json")[mixed congruence test] excludes it. The set already fails (2) at $37$, where the cofactor is $2$ modulo $37$. Its purpose is to distinguish the tests.
+
+For the primes in that example, the integers defined as in §8 for that mixed system satisfy $E^2 > 2^55980 dot.op 2^32 M n$, whereas an actual solution requires $E^2 < 2^32 M n$. With the original archive, the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/priority-check/check.py")[comparison program] checks this gap and the earlier inequalities.
+
+This comparison is outside Lean. It does not establish historical priority or exclude other uses of earlier methods.
+]
+#pagebreak()
+#[
+#set text(size:13.15pt)
+#set par(leading:0.75em,spacing:1.08em)
 = Appendix A. Additional size restrictions
 <sizes>
-This appendix reports separate integer calculations. #strong[These refinements are outside the two combined Lean theorems.] They illustrate why attaining the smallest remaining factor count would require exceptionally large primes.
+#strong[Computational supplement outside Lean.] The integer comparisons use Python and illustrate why attaining the smallest remaining factor count would require exceptionally large primes.
 
 #figure(
   align(center)[#table(
@@ -713,8 +739,8 @@ These comparisons restrict small values of $K$. They give no unconditional lower
 ]
 #pagebreak()
 #[
-#set text(size:13.15pt)
-#set par(leading:0.75em,spacing:1.08em)
+#set text(size:12.35pt)
+#set par(leading:0.64em,spacing:0.89em)
 = Appendix B. Reproducing the computations
 <replay>
 The companion files form part of this computer-assisted proof. A certificate is a list of concrete integers together with checks that they satisfy the stated inequalities. The proof uses the validity of those checks. The search that found the integers need not be optimal. Readers can verify the supplied integers directly.
@@ -742,7 +768,7 @@ lake exe cache get
 lake env python3 -B compare_proofs.py --jobs 2
 ```
 
-The first setup needs network access. The comparison builds 79 project modules and a separate isolation test. The two proof paths use 64 and 69 modules respectively, with 55 shared. Check the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/comparison.txt")[transcript] for matching statements, the exact axiom lists and all ten auxiliary checks. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379")[public build] passed these checks on 16 December 2026.
+Initial setup requires network access. Use `--jobs 1` if memory is limited. The comparison builds 79 project modules and a separate isolation test. The two proof paths use 64 and 69 modules respectively, with 55 shared. Check the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/comparison.txt")[transcript] for matching statements, the exact axiom lists and all ten auxiliary checks. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379")[public build] passed these checks on 16 December 2026.
 
 #strong[Statement check.] The original formal sum is over the integers from $1$ to $n - 1$, with residue $n - 1$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SecondStatement.lean")[equivalence proof] permits the term at zero because $n - 1 > 0$, and identifies the residue with $- 1$ modulo $n$. As $n > 1$, its prime set is nonempty. Existence of a prime divisor at least $740189$ is equivalent to the same lower bound on its maximum.
 ]
@@ -793,29 +819,92 @@ Each invocation builds the requested modules and their dependencies. Use #link(<
 #[
 #set text(size:13.15pt)
 #set par(leading:0.75em,spacing:1.08em)
+= Appendix B.2. A graph vertex by hand
+<walkthrough>
+Take $p = 103$ in the small design of §10.1. It is the fifteenth prime in the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Pool.lean#L16")[first pool block]. Its #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphSmallData.lean#L7")[row] has $x_p = y_p = z_p = s_p = 0$ and lists only edge zero. We can verify (21) using this edge alone.
+
+Read the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphSmallData.lean#L143")[first edge] from the right, following the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Graph.lean#L55-L58")[decoder]. The first two groups of five hexadecimal digits, `00011` and `00067`, give $17$ and $103$. The next 24 digits, `006baf19b1cef4e129d8c8be`, give the weight $w_e$ below. Since $103 - 1 = 6 dot.op 17$, a normal set can use at most one endpoint.
+
+For the reciprocal charge, $U = 10^16 D$ gives
+
+$ f_U \( 103 \) = 65090609708737864077669903 \, #h(2em) 103 f_U \( 103 \) - U = 9 . $
+
+To check the logarithm with short numbers, start with $103 = 2^6 dot.op 1.609375$. Square the mantissa and double the exponent. Round the lower endpoint down and the upper endpoint up to six decimal places. Whenever both reach $2$, halve both, round outwards again and increase the exponent by one. The first step gives $2^13$ times an interval from $1.295043$ to $1.295044$. After sixteen steps,
+
+$ 1.367143 dot.op 2^438206 lt.eq 103^65536 lt.eq 1.421427 dot.op 2^438206 . $
+
+Thus $u_103 = 438207 dot.op 1023 dot.op 10000 = 4482857610000$ suffices. With $theta = 81577077$, both sides of (21) agree exactly.
+
+$ 2 \( f_U \( 103 \) + theta u_103 \) = 130181950814316590167279806 = w_e . $
+
+If $103$ occurs in $L_0$, its row uses all of $w_e$ and $17$ is absent. If $17$ occurs, the row for $103$ contributes nothing to the sum. If neither occurs, this edge contributes nothing. In all three cases the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Product.lean#L78-L103")[summation argument] needs only one copy of $w_e$.
+
+This verifies one row. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphChecks.lean#L43-L53")[full checks] test all 34,117 rows, 16,943 edges and the total budget for the small design. The high design requires a separate check. To reproduce this row, run `python -B tools/check_vertex.py` from the current paper repository.
+]
+#pagebreak()
+#[
+#set text(size:12.35pt)
+#set par(leading:0.64em,spacing:0.89em)
+= Appendix B.3. What the computer checks
+<certificates>
+A reader can follow the argument from each vertex inequality to (22) by hand. To verify the numerical bound one must also check every row. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/comparison.txt#L285-L289")[dependency report] lists the compiled computations on which each theorem depends. Searching every source file for a tactic also counts uses outside these theorems.
+
+#figure(
+  align(center)[#table(
+    columns: (68%,16%,16%),
+    align: (left,right,right,),
+    table.header([Finite check for the largest prime], [First], [Second],),
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphChecks.lean")[Graph edges, rows and budgets]], [6], [6],
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/FundingLogs.lean")[Layer order], #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/FundingReplay.lean")[allocations and credits]], [6], [6],
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SystemsProof.lean")[Mixed congruence systems]], [2], [2],
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/GraphPoly.lean")[Polynomial credits at vertices]], [2], [2],
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/TableTests.lean#L191-L201")[Rule tests and pairwise coprimality]], [4], [4],
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SecondGraph.lean")[Equality of prime lists]], [2], [0],
+    [#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SecondRoots.lean#L131-L139")[Absence of polynomial roots]], [2], [0],
+    [#strong[Total compiled checks]], [#strong[24]], [#strong[20]],
+  )]
+  , kind: table
+  )
+
+A zero means that the second proof verifies the property in Lean's kernel. The other entries depend on #link("https://lean-lang.org/doc/reference/latest/Axioms/")[compiled evaluation]. A single check can cover thousands of rows.
+
+== What is reused
+<what-is-reused>
+#link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Prefix.lean#L108-L154")[Hughes's four certificates] exclude the first four cases in the count argument. Lean checks the concrete inputs and the lemma that turns each successful test into a bound. Neither proof of $K gt.eq 8146$ depends on compiled evaluation.
+
+For the largest prime, the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/generate_tables.py#L41-L50")[conversion] disables triggers above 740,000 and repacks the remaining rules. It retains 24,616 and 24,614 rows, respectively. Lean checks conditions on these rows and the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Polynomial.lean#L299-L312")[polynomial inequality] that follows. The proof requires the stated properties of the data. The search that found them need not be optimal.
+
+== Checking the transcription
+<checking-the-transcription>
+In the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds")[paper repository], run `python -B tools/check_tables.py --taylor`. It compares all 22 coefficients and 49,230 retained rules and tests 232,766 divisibilities by binomial expansion. This separate arithmetic check does not verify the logarithmic weights or graph credits. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/main/REPRODUCING.md")[reproduction guide] also explains how to compare the bundled files with both upstream archives.
+]
+#pagebreak()
+#[
+#set text(size:13.15pt)
+#set par(leading:0.75em,spacing:1.08em)
 = Appendix C. A conditional interval count
 <quadratic>
 Assume that $n$ is a composite solution of (1) and that
 
 $ 146965 divides n \, #h(2em) n < 10^235699 . $
 
-Then #strong[at least 1,587 distinct prime factors] lie in $I = \[ 50000 \, 2500000 \)$. We also obtain $P < n^(1 \/ 3) \/ 1000$ in #link(<bands>)[Appendix C.1]. These supplementary calculations are outside the two Lean proofs.
+Then #strong[at least 1,587 distinct prime factors] lie in $I = \[ 50000 \, 2500000 \)$. We also obtain $P < n^(1 \/ 3) \/ 1000$ in #link(<bands>)[Appendix C.1]. #strong[Neither estimate is formalized in Lean.]
 
 == Bounding the contribution of small primes
 <bounding-the-contribution-of-small-primes>
-Let $D = { 5 \, 7 \, 13 \, 17 \, 19 }$ be the prime divisors of $146965$. Every prime in $S \\ D$ is at least $23$ by normality. Put $B = 10^12$ and $c = 19048$. For any prime $r$ define
+Let $cal(D) = { 5 \, 7 \, 13 \, 17 \, 19 }$ be the prime divisors of $146965$. Every prime in $S \\ cal(D)$ is at least $23$ by normality. Put $L = 10^12$ and $kappa = 19048$. For any prime $r$ define
 
-$ w_c \( r \) = max \( 0 \, ceil.l B \/ r ceil.r - c floor.l log_2 r floor.r \) . $
+$ w_kappa \( r \) = max \( 0 \, ceil.l L \/ r ceil.r - kappa floor.l log_2 r floor.r \) . $
 
-Thus $B \/ r lt.eq c log_2 r + w_c \( r \)$. The weight vanishes for $r gt.eq 2500000$ since $21 c gt.eq 400000$. On $I$ it is at most $20000000 - 15 c = 19714280$.
+Thus $L \/ r lt.eq kappa log_2 r + w_kappa \( r \)$. The weight vanishes for $r gt.eq 2500000$ since $21 kappa gt.eq 400000$. On $I$ it is at most $20000000 - 15 kappa = 19714280$.
 
-Take the 2,619 primes from 23 to 49,999 compatible with $D$. Join $p < q$ when $p divides q - 1$. Process the 1,518 edges in increasing order of $p$, then $q$. Assign each edge the smaller remaining weight of its endpoints and deduct that amount from both. In (5) the total original weight is $595482482779$ and the edge sum is $172910081774$. Adding $sum_(r in D) ceil.l B \/ r ceil.r = 531235328142$ gives $953807729147$.
+Take the 2,619 primes from 23 to 49,999 compatible with $cal(D)$. Join $p < q$ when $p divides q - 1$. Process the 1,518 edges in increasing order of $p$, then $q$. Assign each edge the smaller remaining weight of its endpoints and deduct that amount from both. In (5) the total original weight is $595482482779$ and the edge sum is $172910081774$. Adding $sum_(r in cal(D)) ceil.l L \/ r ceil.r = 531235328142$ gives $953807729147$.
 
 Write $m = abs(S ∩ I)$. The fixed primes have already been counted at full reciprocal weight. For the other primes we can bound the logarithmic terms by including all factors of $n$. Since $10^235699$ has 782,976 binary digits and $sum_(r in S) log_2 r = log_2 n$, (3) gives
 
-$ B < B sum_(r in S) 1 / r lt.eq 968721855995 + 19714280 m . $
+$ L < L sum_(r in S) 1 / r lt.eq 968721855995 + 19714280 m . $
 
-At $m = 1586$ the right side is $999988704075 < B$. Hence $m gt.eq 1587$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/GiugaSquareClasses.md")[earlier count of 1,584] used the looser bit ceiling 785,664. To reproduce the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic-audit/review_quadratic.md#5-separate-strengthening-without-a-numerical-preprint-premise")[sharper count], run from the archive root with Python 3.11.
+At $m = 1586$ the right side is $999988704075 < L$. Hence $m gt.eq 1587$. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/GiugaSquareClasses.md")[earlier count of 1,584] used the looser bit ceiling 785,664. To reproduce the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic-audit/review_quadratic.md#5-separate-strengthening-without-a-numerical-preprint-premise")[sharper count], run from the archive root with Python 3.11.
 
 ```text
 python -B round-1/GiugaQuadratic-audit/quadratic_check.py
@@ -827,23 +916,23 @@ python -B round-1/GiugaQuadratic-audit/quadratic_check.py
 #set par(leading:0.75em,spacing:1.08em)
 = Appendix C.1. Bounding the largest prime
 <bands>
-Retain all assumptions and notation of #link(<quadratic>)[Appendix C]. For $s in S$, (2) gives $n \/ s equiv 1$ modulo both $s$ and $s - 1$. Thus $t = \( n \/ s - 1 \) \/ \( s \( s - 1 \) \)$ is a positive integer. For $r in S$ other than $s$, reducing $n = s \[ 1 + t s \( s - 1 \) \]$ modulo $r$ gives
+Retain all assumptions and notation of #link(<quadratic>)[Appendix C]. For any $p in S$, (2) gives $n \/ p equiv 1$ modulo both $p$ and $p - 1$. Thus $j = \( n \/ p - 1 \) \/ \( p \( p - 1 \) \)$ is a positive integer. For $r in S$ other than $p$, reducing $n = p \[ 1 + j p \( p - 1 \) \]$ modulo $r$ gives
 
-$ t equiv.not 0 \, #h(2em) t \( t - 4 \) equiv \[ t \( 2 s - 1 \) \]^2 med \( mod med r \) . $
+$ j equiv.not 0 \, #h(2em) j \( j - 4 \) equiv \[ j \( 2 p - 1 \) \]^2 med \( mod med r \) . $
 
-If $t equiv 4 med \( mod med r \)$, then $2 s equiv 1 med \( mod med r \)$. Since $n equiv r med \( mod med r^2 \)$, the identity $4 n = s \[ 4 - t + t \( 2 s - 1 \)^2 \]$ gives $4 r equiv s \( 4 - t \) med \( mod med r^2 \)$. Hence $t equiv 4 - 8 r med \( mod med r^2 \)$.
+If $j equiv 4 med \( mod med r \)$, then $2 p equiv 1 med \( mod med r \)$. Since $n equiv r med \( mod med r^2 \)$, the identity $4 n = p \[ 4 - j + j \( 2 p - 1 \)^2 \]$ gives $4 r equiv p \( 4 - j \) med \( mod med r^2 \)$. Hence $j equiv 4 - 8 r med \( mod med r^2 \)$.
 
 == Excluding small quotients
 <excluding-small-quotients>
-Suppose $s > 10^9$ and $t lt.eq 10^9$. All five primes in $D$ must pass these tests. Of the billion possible values of $t$, 5,049,305 survive. Allow $B \/ 20$ for the exceptional term $B \/ s$. With $c = 31250$, the weight vanishes from $1600000$ onward. The fixed contribution is bounded by
+Suppose $p > 10^9$ and $j lt.eq 10^9$. All five primes in $cal(D)$ must pass these tests. Of the billion possible values of $j$, 5,049,305 survive. Allow $L \/ 20$ for the exceptional term $L \/ p$. With $kappa = 31250$, the weight vanishes from $1600000$ onward. The fixed contribution is bounded by
 
-$ sum_(r in D) ceil.l B \/ r ceil.r + B \/ 20 + 785664 c = 605787328142 . $
+$ sum_(r in cal(D)) ceil.l L \/ r ceil.r + L \/ 20 + 785664 kappa = 605787328142 . $
 
-List the 61,560 compatible primes from 23 to 1,599,999 in increasing order. For each surviving $t$, apply (5) to a prefix restricted to passing primes and separately to an unrestricted suffix. Ignore edges crossing the cut. For each edge deduct the smaller remaining weight from both endpoints. In the prefix visit larger endpoints in increasing order, then their smaller neighbors in increasing order. In the suffix visit smaller endpoints in decreasing order, then their larger neighbors in increasing order.
+List the 61,560 compatible primes from 23 to 1,599,999 in increasing order. For each surviving $j$, apply (5) to a prefix restricted to passing primes and separately to an unrestricted suffix. Ignore edges crossing the cut. For each edge deduct the smaller remaining weight from both endpoints. In the prefix visit larger endpoints in increasing order, then their smaller neighbors in increasing order. In the suffix visit smaller endpoints in decreasing order, then their larger neighbors in increasing order.
 
-The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/GiugaSplit.cs")[checked scan] tries cuts every 64 vertices. For every $t$ it finds a bound, including the fixed contribution, of at most $999999999993 < B$, contradicting (3).
+The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/GiugaSplit.cs")[checked scan] tries cuts every 64 vertices. For every $j$ it finds a bound, including the fixed contribution, of at most $999999999993 < L$, contradicting (3).
 
-Thus $t gt.eq 10^9 + 1$ for $s > 10^9$, so $t \( s - 1 \) gt.eq 10^9 s$ and $n = s + t s^2 \( s - 1 \) > 10^9 s^3$. For $s lt.eq 10^9$, Theorem 1 gives $n gt.eq 2^8146 > 10^36$. Both cases yield $P < n^(1 \/ 3) \/ 1000$.
+Thus $j gt.eq 10^9 + 1$ for $p > 10^9$, so $j \( p - 1 \) gt.eq 10^9 p$ and $n = p + j p^2 \( p - 1 \) > 10^9 p^3$. For $p lt.eq 10^9$, Theorem 1 gives $n gt.eq 2^8146 > 10^36$. Both cases yield $P < n^(1 \/ 3) \/ 1000$.
 
 To reproduce the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/GiugaQuadratic/output.txt")[full scan] from the root, use Python 3.11 on Windows with the 64-bit .NET Framework 4.x compiler. The Python check examines the closest cases. This command runs both complete sweeps.
 
@@ -853,8 +942,8 @@ python -B round-1/GiugaQuadratic/run_checked.py
 ]
 #pagebreak()
 #[
-#set text(size:13.15pt)
-#set par(leading:0.75em,spacing:1.08em)
+#set text(size:12.35pt)
+#set par(leading:0.64em,spacing:0.89em)
 = References and research record
 <references>
 == Mathematical sources
@@ -867,7 +956,7 @@ python -B round-1/GiugaQuadratic/run_checked.py
 
 #strong[\4.] T. B. Hughes. #link("https://mathdiscoveries.org/results/giuga")[How many prime factors could a counterexample to Giuga's conjecture have?] Edition 7, 7 December 2026, unrefereed. The reference set, earlier factor count and relaxed examples motivate §§3--5. The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Giuga")[adapted Lean sources] retain the #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/LICENSE")[Apache 2.0 license].
 
-#strong[\5.] Hexagon. #link("https://hexagonmath.org/pdf/2612.00263v1")[Size and counting bounds for Giuga--Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski]. Manuscript 2612.00263v1, 2 December 2026. See Lemmas 3.2 and 4.1 on reference sets and Euclidean reconstruction.
+#strong[\5.] #link("https://hexagonmath.org/pdf/2612.00263v1")[Size and counting bounds for Giuga--Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski]. #link("https://hexagonmath.org/2612.00263v1")[Hexagon 2612.00263v1], contributed by Floris Alderliefste. Manuscript dated 2 December 2026. See Theorem 1.1 and Lemmas 3.2 and 4.1.
 
 #strong[\6.] J. M. Grau and R. Sánchez Galán. #link("https://arxiv.org/pdf/2612.08266v1")[Size and counting bounds for Giuga's primality conjecture]. Preprint, arXiv:2612.08266v1, 4 December 2026. See Theorems 2--4 and §§S3.3, S6.1--S6.2 for the polynomial and continued-fraction methods.
 
@@ -877,5 +966,5 @@ python -B round-1/GiugaQuadratic/run_checked.py
 <provenance-and-review>
 #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds")[github.com/dogoragaofficial/giuga-counterexample-bounds]
 
-The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969")[repository snapshot] fixes the code and data used here at revision `4701e7c39ff330b94535b0a96b0bc94034a51969`. AI agents developed the arguments, wrote the programs and manuscript, and performed internal checks. The formal derivations share inputs. External mathematical review and assessment of originality remain open. No endorsement by the cited authors is implied.
+The #link("https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969")[proof snapshot] fixes the code and data used here at revision `4701e7c39ff330b94535b0a96b0bc94034a51969`. Mathias Lin directed the project. AI agents developed the arguments, wrote the code and text, and ran the internal checks. Independent mathematical review and priority remain open.
 ]

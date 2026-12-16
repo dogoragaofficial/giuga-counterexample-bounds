@@ -9,7 +9,7 @@ def tablewrap(match):
     return '<div class="table" tabindex="0">'+table+'</div>'
 body=re.sub(r'<table>.*?</table>',tablewrap,body,flags=re.S)
 body=re.sub(r'<p>(<math display="block".*?</math>)</p>',r'<div class="equation" tabindex="0">\1</div>',body)
-body=body.replace('<p><strong>Math Research</strong>', '<p class="byline"><strong>Math Research</strong>')
+body=body.replace('<p><strong>Mathias Lin</strong>', '<p class="byline"><strong>Mathias Lin</strong>')
 body=body.replace('<h1 id=', '</section>\n<section>\n<h1 id=').replace('</section>\n','',1)+'</section>'
 plot=[]
 for i in range(94):
@@ -20,13 +20,13 @@ assert [n for n,k in plot if k=='eligible']==[740023,740053,740059,740087,740099
 assert sum(k=='incompatible' for n,k in plot)==34
 figure='<figure><div class="sieve" aria-hidden="true">'+''.join(f'<i class="{kind}" title="{n:,} · {kind}"></i>' for n,kind in plot)+'</div><figcaption><span><i class="eligible"></i>6 survivors</span><span><i class="incompatible"></i>34 incompatible</span><span><i class="divisible"></i>54 removed by trial division</span></figcaption></figure>'
 body=body.replace('<p>Only inclusion matters.',figure+'\n<p>Only inclusion matters.')
-toc=["Overview","The question","From sums to primes","The small primes","Omissions and additions","Approximation lemma","Completing the sum","Missing core primes","The six possibilities","Local congruences","Congruence credits","Polynomial bounds","The graph inequality","The contradiction","What Lean checks","First proof · Count","First proof · Product","Size restrictions","Finite comparisons","Reproducing the proof","Lean proof guide","1,587 factors in an interval","Conditional upper bound","References"]
-nums=['','1','2','3','4','5','5.1','6','7','8','8.1','9','10','10.1','11','11.1','11.2','A','A.1','B','B.1','C','C.1','']
+toc=["Overview","The question","From sums to primes","The small primes","Omissions and additions","Approximation lemma","Completing the sum","Missing core primes","The six possibilities","Local congruences","Congruence credits","Polynomial bounds","The graph inequality","The contradiction","What Lean checks","First proof · Count","First proof · Product","What changes","Size restrictions","Finite comparisons","Reproducing the proof","Lean proof guide","Worked graph example","Certificate checks","1,587 factors in an interval","Conditional upper bound","References"]
+nums=['','1','2','3','4','5','5.1','6','7','8','8.1','9','10','10.1','11','11.1','11.2','11.3','A','A.1','B','B.1','B.2','B.3','C','C.1','']
 assert len(sections)==len(nums)==len(toc)
 nav=''
 for i,((heading,id_),label) in enumerate(zip(sections,toc)):
-    if i in (0,3,7,14,17):
-        nav+='<div class="group">'+{0:'Introduction',3:'Factor count',7:'Largest prime',14:'Proof comparison',17:'Appendices &amp; sources'}[i]+'</div>'
+    if i in (0,3,7,14,18):
+        nav+='<div class="group">'+{0:'Introduction',3:'Factor count',7:'Largest prime',14:'Proof comparison',18:'Appendices &amp; sources'}[i]+'</div>'
     nav+=f'<a href="#{id_}"><b>{nums[i]}</b>{label}</a>'
 css="""
 :root{color-scheme:light;--green:#00675e;--ink:#172e42;--rule:#c7d7d9;--muted:#496477;--paper:#fff;--bg:#f4f8f8;--fog:#eaf5f2}
@@ -70,7 +70,7 @@ footer{padding-top:18px;border:0}details{display:none}
 @media print{body{font-size:11pt;color:#111}.shell{display:block;padding:0}main{padding:0}nav,details,footer{display:none}section{break-before:page;border:0;padding:0}section:first-of-type{break-before:auto}table{font-size:9pt}h1{font-size:19pt}h2{font-size:12pt}th,thead math{color:#111}.table,.equation,pre{overflow:visible}figure,blockquote,table,.equation{break-inside:avoid}a{text-decoration:none}*{print-color-adjust:exact}}
 """
 page=f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A computer-assisted proof that a composite passing Giuga’s test must have at least 8,146 distinct prime factors and a prime divisor of at least 740,189."><title>{title}</title><style>{css}</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Mathias Lin"><meta name="referrer" content="no-referrer"><meta name="description" content="A computer-assisted proof that a composite passing Giuga’s test must have at least 8,146 distinct prime factors and a prime divisor of at least 740,189."><title>{title}</title><style>{css}</style></head>
 <body><div class="shell"><nav aria-label="Paper contents">{nav}</nav><main><div class="meta"><span>Number theory</span><span>Research manuscript</span></div>
 <details><summary>Contents</summary><nav aria-label="Paper contents for narrow screens">{nav}</nav></details>
 {body}

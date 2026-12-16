@@ -6,7 +6,7 @@ The paper is a computer-assisted research manuscript. It uses the linked proof a
 
 ## Make a change
 
-Edit [Giuga.md](Giuga.md), the manuscript in Pandoc Markdown with LaTeX mathematics. The document has 24 top-level headings with stable anchors. The PDF uses one page per heading. If you add or reorder pages, update the page list in [style.typ](style.typ), the checks in [build.py](build.py) and the navigation in [reader.py](reader.py).
+Edit [Giuga.md](Giuga.md), the manuscript in Pandoc Markdown with LaTeX mathematics. The document has 27 top-level headings with stable anchors. The PDF uses one page per heading. If you add or reorder pages, update the page list in [style.typ](style.typ), the checks in [build.py](build.py) and the navigation in [reader.py](reader.py).
 
 [Giuga.typ](Giuga.typ) is a standalone Typst file with the full text, layout and sieve illustration. You can edit it directly and run `typst compile Giuga.typ Giuga.pdf`. Rebuilding from Markdown replaces those edits. This edition uses Libertinus Serif, Calibri, DejaVu Sans Mono and New Computer Modern Math. With another sans-serif font, adjust the definition of `sans` in the stylesheet and check pagination.
 

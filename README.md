@@ -1,10 +1,14 @@
 # Giuga’s conjecture · Bounds on a possible counterexample
 
-**[Read the full paper on GitHub](paper/README.md)** · **[Open the 24-page PDF](paper/Giuga-Prime-Factor-Bounds.pdf)** · [Four-page summary](round-1/Giuga-report.pdf)
+**[Read the full paper on GitHub](paper/README.md)** · **[Open the 27-page PDF](paper/Giuga-Prime-Factor-Bounds.pdf)** · [Original four-page summary](round-1/Giuga-report.pdf)
 
-*Prime factors of a possible counterexample to Giuga’s conjecture* · 16 December 2026 · AI-assisted research manuscript · Independent review invited
+**Mathias Lin** · *Prime factors of a possible counterexample to Giuga’s conjecture* · 16 December 2026
 
-The paper explains both proof routes. [Appendix B.1](paper/README.md#proofmap) links each theorem to its Lean declaration and gives commands to check it. [Appendix C](paper/README.md#quadratic) treats the separate conditional result about 1,587 prime factors. The paper uses the [proof files and numerical certificates](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969) from the [successful verification run](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379).
+This 27-page English edition supersedes the earlier 19- and 24-page drafts. The [PDF](paper/Giuga-Prime-Factor-Bounds.pdf), [GitHub text](paper/README.md) and [offline HTML](paper/Giuga-Prime-Factor-Bounds.html) share [one source](paper/source/Giuga.md). For the HTML edition choose **Download raw file**. The four-page summary is an earlier research note.
+
+Mathias Lin directed the project. AI agents developed the arguments, wrote the code and manuscript, and performed the internal checks. Independent mathematical review and confirmation of originality are outstanding.
+
+See [what changes from earlier work](paper/README.md#contribution), [one worked graph row](paper/README.md#walkthrough) and [what the computer checks](paper/README.md#certificates). [Appendix B.1](paper/README.md#proofmap) links each theorem to its Lean declaration and gives commands to check it. [Appendix C](paper/README.md#quadratic) treats the separate conditional result about 1,587 prime factors.
 
 [Compare both Lean proofs](GiugaLean/SECOND-PROOF.md) · [Rebuild](REPRODUCING.md#lean-verification) · [Paper source](paper/source/) · [Proof guide](PROOF-GUIDE.md) · [Comparison with earlier work](priority-check/README.md)
 
@@ -32,6 +36,20 @@ The [first proof](GiugaLean/Bounds.lean) and [second proof](GiugaLean/SecondBoun
 
 The two proofs share mathematical lemmas and numerical certificates. See [what is shared](GiugaLean/SECOND-PROOF.md), the [original log](GiugaLean/verification.txt#L126-L159), the [comparison log](GiugaLean/comparison.txt) and [GitHub verification runs](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/workflows/lean.yml).
 
+## Which version passed?
+
+The [successful GitHub run](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) rebuilt both derivations at [`4701e7c`](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969). The [verification tag](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/lean-verified-4701e7c) points to that same commit. Later paper revisions preserve those proof files. The [proof archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/archive/4701e7c39ff330b94535b0a96b0bc94034a51969.zip) contains the verified inputs. The [current paper edition](paper/) adds exposition and optional audit tools. A shallow clone may omit the historical commit.
+
+In a current checkout or an extracted ZIP of the paper edition, run these checks from the root with Python 3.11. No Lean installation is needed for these commands.
+
+```sh
+python -B tools/check_release.py
+python -B tools/check_vertex.py
+python -B tools/check_tables.py --taylor
+```
+
+The first compares 144 files, including all 79 Lean modules, with the verified snapshot. The second reproduces the worked example at prime 103. The third compares the published coefficients and rule tables with their Lean encodings and checks the Taylor divisibilities. For a full proof build or the optional external archive comparison, see [Reproducing the proofs](REPRODUCING.md).
+
 ## The step to scrutinize
 
 Hughes exhibits a set of 8,138 primes satisfying seven relaxed conditions. To exclude **every** set of that size, we compare a candidate with a reference set of 8,135 primes. An 8,138-factor candidate can have at most three prime factors above $10^8$. That leaves four cases, with zero, one, two or three such factors. In the last case the [first proof](paper/README.md#firstcount) allows at most **69** missing reference primes. The [second proof](paper/README.md#count) uses a single inequality and allows **71**. Even that weaker limit suffices for the [contradiction](paper/README.md#completion).
@@ -42,7 +60,7 @@ The [factor-count argument, §§2–3](round-1/Giuga-8146/Proof.md) combines tho
 
 **Also checked in Lean.** If at least one of 5, 7 and 13 does not divide the composite solution, then at least **434** of its prime factors exceed 740,000 and **$P\ge746231$**. See [the two corollaries](GiugaLean/SecondBounds.lean) and [the interval count](GiugaLean/SecondWindow.lean). This leaves the general bound unchanged.
 
-The following three estimates come from the original research calculations. They are outside the scope of the two combined Lean theorems.
+The three rows below are computational supplements. They have not been formalized in Lean. See [Appendix A](paper/README.md#sizes) and [Appendix C](paper/README.md#quadratic).
 
 | If a composite solution satisfies | The argument gives |
 | :--- | :--- |
@@ -64,8 +82,10 @@ This one command covers the factor count and both size refinements. Compare with
 
 ## Scope and credits
 
-AI agents developed the arguments, generated the code and performed the internal reviews. The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The [original research packets](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
+The [Lean project](GiugaLean/) is a later AI-assisted formalization of the two main bounds. The [original research packets](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/c380a2bc2a2217d52f0a9882e7815290a34e5882) predate the Lean proof. There is no external referee report or claim of priority.
 
-The [research packet](round-1/README.md) contains the updated report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods, third-party material and licenses.
+The [research packet](round-1/README.md) contains the updated report, editable source, detailed arguments, code, transcripts, internal audits and checksums. The [comparison packet](priority-check/README.md) records the exact earlier inequalities examined and the limits of that comparison. See [sources and data attribution](SOURCES.md) for prior methods and [licenses and reuse](LICENSES.md) for the scope of each license.
+
+To cite the manuscript, use [the citation record](CITATION.cff). Identify the proof revision separately when reporting a verification run.
 
 For a correction, please identify the statement, equation or input involved. For a computational discrepancy, include the command, environment and first differing output line.

@@ -1,5 +1,41 @@
 # Reproducing the proofs and calculations
 
+## Quick checks for the paper edition
+
+Run these commands from the **current repository root**, using Python 3.11 with assertions enabled. On systems where Python 3 is named `python3`, substitute that command. These tools read files without changing them. They are separate from the [original proof archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/archive/4701e7c39ff330b94535b0a96b0bc94034a51969.zip), which predates the paper.
+
+```sh
+python -B tools/check_release.py
+python -B tools/check_vertex.py
+python -B tools/check_tables.py --taylor
+```
+
+- **File identity.** [check_release.py](tools/check_release.py) verifies the two pinned manifests, their 141 entries, and the Lean workflow. It includes all 79 Lean source modules. It works offline, even from a ZIP or shallow clone. It checks bytes only. The [passing build](https://github.com/dogoragaofficial/giuga-counterexample-bounds/actions/runs/49867143379) belongs to [the proof commit](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969).
+- **One worked vertex.** [check_vertex.py](tools/check_vertex.py) decodes vertex 103 and the edge joining it to 17 from the small graph. It verifies the rounding and the exact payment in [Appendix B.2](paper/README.md#walkthrough).
+- **Two rule tables.** [check_tables.py](tools/check_tables.py) compares 22 signed coefficients and 49,230 retained rows, checks the prime bases and verifies the active predecessor conditions. With `--taylor` it also checks 232,766 divisibilities by binomial expansion. Installing `gmpy2` speeds up this step. The script omits logarithm bounds, graph payments and the Lean replay.
+
+If file hashes differ, `python -B tools/check_release.py --allow-eol` distinguishes supported line-ending changes from other changes. This option is diagnostic. Re-extract the original bytes before running a full replay. The project keeps LF, CRLF and mixed files, and some verifiers check their inputs byte for byte. For transcript comparisons, decode UTF-8 with optional BOM and compare lines. In particular, `priority-check/hughes-output.txt` starts with a UTF-8 BOM.
+
+For a shallow clone, fetch just the verified commit by tag. Fetching the tag leaves the working tree in place.
+
+```sh
+git fetch --depth=1 origin tag lean-verified-4701e7c
+git rev-parse lean-verified-4701e7c
+git diff --exit-code lean-verified-4701e7c HEAD -- GiugaLean round-1 priority-check .github/workflows/lean.yml SHA256SUMS.txt
+```
+
+The tag should resolve to `4701e7c39ff330b94535b0a96b0bc94034a51969`. An empty diff means those paths are identical in the two commits. For local uncommitted changes, use the file comparison above.
+
+## Comparing the original sources
+
+Download [Giuga.zip from Zenodo](https://zenodo.org/records/24840798/files/Giuga.zip?download=1) and the [pinned Hughes ZIP](https://github.com/mathdiscoveries/giuga-conjecture-counterexample/archive/a09f71155ebfe10277546ddc91e1b755fe3afd24.zip). Keep both zipped. Save the latter as `Hughes.zip` for this example, or use its downloaded path.
+
+```sh
+python -B tools/check_sources.py Giuga.zip Hughes.zip
+```
+
+The [source comparison](tools/check_sources.py) checks the archive digest for Zenodo and compares the four embedded data files, 13 unchanged Hughes files and the Apache license with the upstream archives. It also checks the digest of the fifth certificate used in the historical comparison. It does not execute either archive or check the adapted `Prefix.lean`. [License and modification notes](LICENSES.md) identify the original works.
+
 ## Lean verification
 
 Start at the repository root with Git, [elan](https://github.com/leanprover/elan) and Python 3.10 or later on a 64-bit machine. The project pins Lean and mathlib to 4.35.0. Keep the supplied lockfile. The first run downloads the toolchain, dependencies and mathlib cache.

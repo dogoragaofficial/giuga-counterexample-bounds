@@ -1,4 +1,4 @@
-#set document(title: "Prime factors of a possible counterexample to Giuga’s conjecture", author: "Math Research", keywords: ("Giuga’s conjecture", "primality", "Lean 4", "number theory"))
+#set document(title: "Prime factors of a possible counterexample to Giuga’s conjecture", author: "Mathias Lin", keywords: ("Giuga’s conjecture", "primality", "Lean 4", "number theory"))
 #let ink=rgb("#192f43")
 #let bodyink=rgb("#1c2933")
 #let teal=rgb("#006a63")
@@ -7,7 +7,7 @@
 #let hair=rgb("#bfd1d4")
 #let sans="Calibri"
 #let face="Libertinus Serif"
-#let running=("Research manuscript","The question","Arithmetic preliminaries","Factor count","Factor count","Factor count","Factor count","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Formal verification","First proof · Factor count","First proof · Largest prime","Additional estimates","Additional estimates","Reproducibility","Lean proof guide","Conditional estimates","Conditional estimates","Bibliography")
+#let running=("Research manuscript","The question","Arithmetic preliminaries","Factor count","Factor count","Factor count","Factor count","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Largest prime factor","Formal verification","First proof · Factor count","First proof · Largest prime","Prior work","Additional estimates","Additional estimates","Reproducibility","Lean proof guide","Worked example","Computational checks","Conditional estimates","Conditional estimates","Bibliography")
 #set page(paper:"a4",margin:(x:56pt,top:69pt,bottom:57pt),
  header-ascent:19pt,footer-descent:12pt,
  header:context {
