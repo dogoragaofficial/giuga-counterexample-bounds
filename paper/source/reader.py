@@ -74,7 +74,7 @@ page=f'''<!doctype html>
 <body><div class="shell"><nav aria-label="Paper contents">{nav}</nav><main><div class="meta"><span>Number theory</span><span>Formal verification edition</span></div>
 <details><summary>Contents</summary><nav aria-label="Paper contents for narrow screens">{nav}</nav></details>
 {body}
-<footer><a href="#title">Back to the beginning ↑</a><span>16 December 2026</span></footer>
+<footer><a href="#title">Back to the beginning ↑</a><span>18 December 2026</span></footer>
 </main></div></body></html>'''
 ids=re.findall(r' id="([^"]+)"',page)
 assert len(ids)==len(set(ids))

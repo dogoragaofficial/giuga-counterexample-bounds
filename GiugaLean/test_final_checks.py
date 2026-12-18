@@ -30,9 +30,19 @@ class ReportTests(unittest.TestCase):
                 self.reject(REPORT.replace(f"'{name}'", "'Giuga.Altered'"))
 
     def test_native_names_exact(self):
-        for name in audit.COMPILED | audit.NATIVE_SCAN:
+        for name in audit.NATIVE_SCAN:
             with self.subTest(dependency=name):
                 self.reject(REPORT.replace(name, "Giuga.Altered._native.native_decide.ax_1_1"))
+
+    def test_conjunction_rejects_either_old_system_check(self):
+        prefix = f"'{audit.ALL}' depends on axioms: ["
+        for branch in ("Small", "High"):
+            dependency = f"Giuga.Systems.checked{branch}._native.native_decide.ax_1_1"
+            with self.subTest(dependency=dependency):
+                self.reject(REPORT.replace(prefix, prefix + dependency + ", "))
+                # Even a swap preserving the number of compiled checks must fail.
+                before, after = REPORT.split(prefix)
+                self.reject(before + prefix + after.replace(next(iter(audit.NATIVE_SCAN)), dependency))
 
     def test_no_extra_trust(self):
         start = REPORT.index(audit.BEGIN)

@@ -1,6 +1,6 @@
 # Prime factors of a possible counterexample to Giuga’s conjecture {#title}
 
-**Mathias Lin** · AI-assisted research manuscript · 16 December 2026
+**Mathias Lin** · AI-assisted research manuscript · 18 December 2026
 
 ## Abstract
 
@@ -12,7 +12,7 @@ We prove that a composite $n>1$ passing this test must have at least **8,146 dis
 
 We bound the number of primes missing from a reference set and use the exact reciprocal sum to rule out 8,138 factors. If all three small primes divide $n$ and the largest factor is below 740,189, simultaneous congruences and polynomial estimates force ten factors into an interval that admits at most six.
 
-Both Lean derivations share lemmas and data. The 8,146 bound uses only standard axioms. The archived proofs of the 740,189 bound use 24 and 20 compiled checks. The [strengthened proof](#upgrade) reduces this to **2**. The separate [quotient sieve](#discounts) uses one. Compiled calculations rely on Lean’s compiler and runtime.
+Lean’s kernel verifies **both main bounds** using only the three standard axioms. The [strengthened proof](#upgrade) replaces all 20 compiled checks used for the largest prime in the archived second proof. A separate conditional upper bound on $P$ in [Appendix C.2](#discounts) still uses one compiled check.
 
 > **Scope.** Both main bounds hold at every size. Whether a composite number can pass the test remains open.
 
@@ -285,7 +285,7 @@ $$2\sum_{p\in L_0}z_p\le K_*+D\log n,\qquad K_*=FW_*B_*. \qquad (17)$$
 
 The split point is $X=10^{65319}$. The small design uses $B_*=515608396$, and the high design uses $B_*=624888203$. We use the first when $n\le X$ and the second when $n\ge X$. Both alternatives are covered, including equality. In particular, we have not assumed an external lower bound on $n$.
 
-The [system checks](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SystemCheck.lean) verify the residues and Euclidean divisions. The [aggregation proof](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Average.lean) passes from individual systems to (17) using integer powers, so the proof does not depend on floating-point estimates.
+The [archived system checks](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SystemCheck.lean) verify the residues and Euclidean divisions. [Appendix B.4](#upgrade) gives the kernel proof. The [aggregation proof](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/Average.lean) passes from individual systems to (17) using integer powers, so the proof does not depend on floating-point estimates.
 
 # 9. Two polynomial inequalities {#poly}
 
@@ -385,15 +385,15 @@ The second proof uses just the one price in (7). Its corresponding limits are $4
 
 For the core case the first proof establishes that the product of the prime factors above $740000$ exceeds $10^{41}$. The six possible factors in §7 have product below that threshold. The second proof puts their sharper 117-bit bound directly into the weighted inequalities and obtains the contradiction $10\le|T|\le6$.
 
-| Conclusion | Archived first proof | Archived second proof |
-|:--|:--|:--|
-| $K\ge8146$ | Standard axioms | Standard axioms |
-| $P\ge740189$ | 24 compiled checks | 20 compiled checks |
-| Theorem 2 | Not part of this proof | Standard axioms |
+| Conclusion | First (archive) | Second (archive) | This edition |
+|:--|:--|:--|:--|
+| $K\ge8146$ | Standard axioms | Standard axioms | Standard axioms |
+| $P\ge740189$ | 24 compiled checks | 20 compiled checks | Standard axioms |
+| Theorem 2 | Not included | Standard axioms | Standard axioms |
 
-The three standard axioms are propositional extensionality, classical choice and soundness of quotients. The additional checks use Lean’s `native_decide` and rely on the compiler and runtime. The second route replaces two comparisons of prime lists and two scans for polynomial roots. The [new replay](#upgrade) verifies ten more checks in the kernel.
+The standard axioms are propositional extensionality, classical choice and soundness of quotients. The archived proofs use Lean’s `native_decide` for the compiled checks, which rely on the compiler and runtime. The second route removes four such dependencies. The [strengthened proof](#upgrade) removes the remaining 20 from Theorem 1.
 
-The [comparison program](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/CompareProofs.lean) checks the precise hypotheses and conclusions, including how variables are bound. An isolated import test rejects a dependency of the second proof on the first proof’s final theorems. Neither combined result depends on an unfinished proof placeholder. See [one worked row](#walkthrough) and the [full list of compiled checks](#certificates).
+The [comparison program](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/CompareProofs.lean) checks the precise hypotheses and conclusions, including how variables are bound. An isolated import test rejects a dependency of the second proof on the first proof’s final theorems. Neither combined result depends on an unfinished proof placeholder. See [one worked row](#walkthrough) and the [archived compiled checks](#certificates).
 
 # 11.1. Four thresholds and an integer recurrence {#firstcount}
 
@@ -534,7 +534,7 @@ python3 -B round-1/Giuga-740000/verify_740000.py
 
 The first command reproduces the omission limits, the two sieves, the six star bounds, the last graph comparisons and the polynomial root checks. It takes the graph numerators as inputs. The other commands reconstruct the earlier integer calculations, including the 78,844 Euclidean divisions and the graph estimates. Their outputs are archived for the [factor count](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/Giuga-8146/expected_refinements.txt) and [largest prime](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/round-1/Giuga-740000/expected.txt). The older scripts use a different partition of the small primes from the formal proof.
 
-## A complete formal replay
+## Replaying the archived proofs
 
 Use the pinned Lean and mathlib 4.35.0 environment, Git, elan and Python. In a Linux shell, starting at the same archive root, run
 
@@ -619,7 +619,7 @@ A reader can follow the argument from each vertex inequality to (22) by hand. To
 | [Absence of polynomial roots](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/4701e7c39ff330b94535b0a96b0bc94034a51969/GiugaLean/SecondRoots.lean#L131-L139) | 2 | 0 |
 | **Total compiled checks** | **24** | **20** |
 
-A zero means that the second proof verifies the property in Lean’s kernel. The other entries depend on [compiled evaluation](https://lean-lang.org/doc/reference/latest/Axioms/). A single check can cover thousands of rows.
+A zero means that the archived second proof verifies the property in Lean’s kernel. The other entries depend on [compiled evaluation](https://lean-lang.org/doc/reference/latest/Axioms/). A single check can cover thousands of rows.
 
 ## What is reused
 
@@ -633,30 +633,38 @@ In the [paper repository](https://github.com/dogoragaofficial/giuga-counterexamp
 
 # Appendix B.4. The strengthened Lean proof {#upgrade}
 
-In `StrengthenedBounds.lean`, the theorem `Giuga.Strengthened.counterexample_bounds` has the same statement as the archived second proof of Theorem 1. For the largest prime, 18 of the 20 compiled checks in that proof now run in Lean’s kernel.
+The theorem `Giuga.Strengthened.counterexample_bounds` in [`StrengthenedBounds.lean`](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/main/GiugaLean/StrengthenedBounds.lean) proves both bounds in Theorem 1 from (1) and compositeness. It has the same statement as the archived second proof and uses only the three standard axioms listed in [§11](#comparison).
 
-## What changed
+## Checking the weighted inequalities
 
-**Polynomial rules.** For each base in a rule table, the kernel checks that its greatest common divisor with the product of earlier bases is one. This proves pairwise coprimality for both tables. The kernel also checks the divisibility and logarithm bounds for every Taylor expansion.
+**Polynomial rules.** For each base the kernel checks coprimality with the product of earlier bases. This gives pairwise coprimality in each table. The kernel also verifies the divisibility and logarithm bounds for each Taylor expansion.
 
-**Predecessor layers.** Within each group of equal bases the exponents must decrease. A new base must be coprime to the product of all previous groups. This single pass replaces the comparison of every pair. The kernel verifies divisibility and total payments for each layer.
+**Predecessor layers.** Exponents decrease within each group of equal bases. A new base must be coprime to the product of all previous groups. The proof checks divisibility and the total payment for every layer.
 
-**Graph data.** The proof first identifies enumeration by array index with the original edge list. It splits the data into blocks of at most 256 records, checks every edge, sums edge prices and unused vertex weights, and proves both budget inequalities. For each vertex, a balanced index recovers the incident edges. The kernel checks the indices and payments against the original rows. It verifies polynomial credits by identifying enough paying rules in each table.
+**Graph data.** The proof matches array indices to the original edge list, checks each edge and verifies both budgets in blocks of at most 256 records. A balanced index recovers the edges at each vertex. The kernel checks their payments and the credits from polynomial rules, predecessor layers and mixed congruence systems.
 
-## What still depends on the compiler
+## The twenty mixed congruence systems
 
-The kernel also checks how much each vertex receives from the predecessor layers and the mixed congruence systems. The two remaining compiled decisions verify the systems themselves, one per design. They rely on Lean’s compiler and runtime. A separate integer calculation in `tools/check_credits.py` checks the same data.
+For each system in [§8](#crt), split the list of primes in two and compute the product $\gamma$ and sum $\delta$ recursively. A singleton $p$ gives $(p,1)$. Two blocks combine by the identity
+
+$$(\gamma_1,\delta_1),(\gamma_2,\delta_2)\longmapsto (\gamma_1\gamma_2,\delta_1\gamma_2+\gamma_1\delta_2).$$
+
+The test $\gcd(\gamma,\delta)=1$ proves pairwise coprimality. A prime dividing two entries would divide every term of $\delta$. Lean also checks both congruences for $c$ and the bit bound for $M$.
+
+A reverse Euclidean step sends $(y,r)$ to $(qy+r,y)$ with $0\le r<y$. Put $A=47438781$. Starting at $(1,0)$, apply the last quotient $2\le q\le A$ separately. The continued fraction certificate groups the earlier steps into matrices. Each matrix has rows $(a,b)$ and $(s,t)$ of nonnegative integers with $t\le b\le a\le A$, $t\le s\le a$ and $|at-bs|=1$. By induction on $s$, [`matrix_sound`](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/main/GiugaLean/KernelEuclidCore.lean) proves that such a block represents valid steps with $1\le q\le A$. The resulting pair must equal $(N,c)$ exactly. This proves the quotient bound needed in (9).
+
+In [`KernelSystemsProof.lean`](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/main/GiugaLean/KernelSystemsProof.lean), `Giuga.Systems.Kernel.checkedSmall` and `Giuga.Systems.Kernel.checkedHigh` cover ten systems each. The script `tools/check_credits.py` independently checks the arithmetic.
 
 ## Replaying this edition
 
-From `GiugaLean` in this edition, run the commands below. The script creates a fresh build directory. [Appendix B](#replay) describes the archived build.
+Run the following commands in `GiugaLean` to build in a fresh directory.
 
 ```text
 lake exe cache get
 lake env python3 -B final_replay.py --jobs 2
 ```
 
-`Giuga.Final.all_bounds` in `FinalResults.lean` collects the conclusions from the composite power-sum hypothesis. `FinalAudit.lean` and `SupplementAudit.lean` compare statements and print assumptions. The replay checks the reported dependencies, including the separate quotient calculation in [Appendix C.2](#discounts).
+`SupplementAudit.lean` and `FinalAudit.lean` compare statements and print assumptions. The combined theorem `Giuga.Final.all_bounds` also includes the conditional upper bound of [Appendix C.2](#discounts). Only that conclusion needs a compiled check.
 
 # Appendix C. A conditional interval count {#quadratic}
 

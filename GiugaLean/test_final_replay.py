@@ -76,7 +76,8 @@ class Transcript(unittest.TestCase):
         summary = replay.audit(self.log, FILES)
         self.assertIn("Same elaborated statements", summary)
         self.assertIn("All 10 auxiliary reports", summary)
-        self.assertIn("Matched 38 assumption reports", summary)
+        self.assertIn("Matched 40 assumption reports", summary)
+        self.assertIn("20 archived, 0 revised", summary)
         self.assertIn("9 project modules", summary)
         self.assertEqual(replay.audit(self.log + summary, FILES), summary)
         self.assertEqual(replay.audit(self.log.replace("Giuga/Defs", "Giuga\\Defs"), FILES), summary)
@@ -85,6 +86,19 @@ class Transcript(unittest.TestCase):
         self.reject(self.log.replace("4.35.0", "4.34.0"), self.log.replace("eb6cafb", "abcdeff"))
         with self.assertRaisesRegex(ValueError, "fingerprint"):
             replay.audit(self.log, dict(FILES, **{"Unused.lean": b"changed"}))
+
+    def test_kernel_systems_and_headline_dependencies(self):
+        for branch in ("Small", "High"):
+            name = f"Giuga.Systems.Kernel.checked{branch}"
+            dependency = f"Giuga.Systems.checked{branch}._native.native_decide.ax_1_1"
+            self.reject(self.log.replace(f"'{name}'", "'Giuga.Missing'"))
+            for theorem in (name, *replay.audit_supplement.NEW):
+                with self.subTest(branch=branch, theorem=theorem):
+                    report = next(m for m in replay.archived.REPORT.finditer(SUPPLEMENT)
+                                  if m[1] == theorem)
+                    extra = ", " + report[2] if report[2] else ""
+                    dirty = f"'{theorem}' depends on axioms: [{dependency}{extra}]"
+                    self.reject(self.log.replace(report[0], dirty))
 
     def test_omission_including_unused_module(self):
         # Even a plausible completion count cannot mask an omitted source.

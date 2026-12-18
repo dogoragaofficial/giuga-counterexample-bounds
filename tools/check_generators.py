@@ -12,6 +12,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "GiugaLean"
 JOBS = [
+    ("system_numbers", [], ["KernelSystemNumbers"]),
+    ("kernel_cf", ["--systems"], ["KernelCF", *("KernelCF"+tag+str(i)
+                                             for tag in ("Small", "High") for i in range(10))]),
     ("appendix_a", [".."], ["AppendixACF"]),
     ("ranges", [".."], ["AppendixAData"]),
     ("enlarged", [], ["AppendixAEnlargedData"]),

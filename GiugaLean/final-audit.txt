@@ -47,7 +47,5 @@ GIUGA_FINAL_BEGIN
 'Giuga.Final.all_bounds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
- Giuga.Systems.checkedSmall._native.native_decide.ax_1_1,
  Giuga.AppendixC.Sieve.scanned._native.native_decide.ax_1_1]
 GIUGA_FINAL_END

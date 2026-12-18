@@ -72,6 +72,16 @@ python3 -B audit_supplement.py --report supplement-audit.txt
 python3 -B final_checks.py final-audit.txt
 ```
 
+### Checking just the two main bounds
+
+For the current proof of both main bounds, inspect `Giuga.Strengthened.counterexample_bounds` and its classical version in [StrengthenedBounds.lean](GiugaLean/StrengthenedBounds.lean). From the configured `GiugaLean` directory, the following rebuild checks the theorem types against the archived versions and prints their transitive assumptions.
+
+```sh
+lake env python3 -B audit_supplement.py
+```
+
+Look for zero compiled checks in the revised proof. The older assumption lists are printed for comparison. [The proof guide](PROOF-GUIDE.md#checking-the-mixed-systems) describes how the kernel verifies the mixed systems. To regenerate only the continued-fraction files and compare them in memory without changing the checkout, run `python3 -B generate_kernel_cf.py --systems --check` from `GiugaLean`.
+
 ### Archived proofs only
 
 The [original run](GiugaLean/verification.txt#L126-L161) and the [second comparison](GiugaLean/comparison.txt) record earlier stages. Use `lake env python3 -B compare_proofs.py --jobs 2` for those two proofs alone. To rebuild just one development, use one of the following commands in `GiugaLean`.

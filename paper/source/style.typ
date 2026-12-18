@@ -28,7 +28,7 @@
    h(9pt)
    text(fill:teal)[·]
    h(9pt)
-   [16 December 2026]
+   [18 December 2026]
    h(1fr)
    text(fill:ink, weight:"bold")[#p]
    h(3pt)

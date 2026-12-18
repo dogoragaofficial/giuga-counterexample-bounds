@@ -19,6 +19,7 @@ NEW = ("Giuga.Strengthened.prime", "Giuga.Strengthened.counterexample_bounds",
        "Giuga.Strengthened.classical_bounds")
 PURE = {
     "Giuga.Second.count",
+    "Giuga.Systems.Kernel.checkedSmall", "Giuga.Systems.Kernel.checkedHigh",
     *("Giuga.Strengthened." + s for s in (
         "coprime0", "coprime1", "tests0", "tests1", "small_order", "high_order", "small_alloc",
         "high_alloc", "Fund.small_credits", "Fund.high_credits",
@@ -29,11 +30,6 @@ PURE = {
         "checked8146", "checked8266", "products8146", "products8266")),
     *("Giuga.AppendixC." + s for s in ("power_sum_1587", "quotient", "cube_of_exclusion")),
 }
-COMPILED = {
-    "Giuga." + s + "._native.native_decide.ax_1_1" for s in (
-        "Systems.checkedSmall",
-        "Systems.checkedHigh")
-}
 
 
 def check(log):
@@ -43,7 +39,9 @@ def check(log):
         raise ValueError("absent or ambiguous audit markers")
     data = reports(log.split(BEGIN)[1].split(END)[0], (OLD, *NEW, *sorted(PURE)))
     old = baseline((ROOT / "verification.txt").read_text(encoding="utf-8"))[1] - REMOVED
-    expected = {OLD: old, **{k: STANDARD | COMPILED for k in NEW}}
+    # Keep the archived assumptions exact. The three strengthened statements
+    # must each have just the standard axioms, including the prime bound alone.
+    expected = {OLD: old, **{k: STANDARD for k in NEW}}
     for k, target in expected.items():
         if data[k] != target:
             raise ValueError(f"{k} differs by {sorted(data[k] ^ target)}")
@@ -51,7 +49,8 @@ def check(log):
         if not data[k] <= STANDARD:
             raise ValueError(f"{k} has additional axioms {sorted(data[k] - STANDARD)}")
     print(f"Matched {len(data)} assumption reports.")
-    print(f"Compiled checks for the prime bound: {len(old - STANDARD)} archived, {len(COMPILED)} revised.")
+    print(f"Compiled checks for the prime bound: {len(old - STANDARD)} archived, "
+          f"{len(data[NEW[0]] - STANDARD)} revised.")
     print("The 1,587 interval theorem uses only standard axioms.")
     print("FinalAudit checks that the intermediate budget and sieve hypotheses are discharged.")
 
@@ -74,10 +73,14 @@ def fresh():
     text = "".join(lines)
     built = re.findall(r"^\[OK\] ([^ ]+)\.lean \(", text, re.M)
     needed = {"SupplementAudit", "StrengthenedBounds", "StrengthenedGraph", "KernelLedger",
+              "KernelSystemsProof", "KernelBlack", "KernelCF", "KernelSystemNumbers",
               "KernelBlocksSmall", "KernelBlocksHigh", "KernelOrder", "KernelPairs",
               "KernelAllocation", "KernelExtra", "KernelVertices", "KernelPoly", "KernelFund", "AppendixAPrefix", "AppendixA", "AppendixABase",
               "AppendixACF", "AppendixAData", "AppendixAProducts", "AppendixC",
               "AppendixCCount", "AppendixCStars", "AppendixCQuotient", "SecondBounds"}
+    # The kernel certificates can be split into arbitrarily many source
+    # modules. A newly generated part must also be reached by this rebuild.
+    needed.update(path.stem for path in ROOT.glob("Kernel*.lean"))
     if len(set(built)) != len(built) or not needed <= set(built) or not re.search(
             rf"(?m)^Checked {len(built)} source modules in [0-9.]+ seconds\.\s*\Z", text):
         raise ValueError("incomplete rebuild")

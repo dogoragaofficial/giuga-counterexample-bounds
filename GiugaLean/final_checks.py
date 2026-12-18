@@ -1,6 +1,5 @@
 """Audit the exact dependency sets printed by FinalAudit.lean."""
 from compare_proofs import reports, STANDARD
-from audit_supplement import COMPILED
 
 PURE = {'Giuga.' + k for k in (
     'AppendixA.Enlarged.cert8146', 'AppendixA.Enlarged.cert8266',
@@ -26,14 +25,14 @@ def check(text):
     for k in PURE:
         if not data[k] <= STANDARD:
             raise ValueError(f'{k} has additional axioms {sorted(data[k]-STANDARD)}')
+    expected = STANDARD | NATIVE_SCAN
     for k in SCAN | {ALL}:
-        expected = STANDARD | NATIVE_SCAN | (COMPILED if k == ALL else set())
         if data[k] != expected:
             raise ValueError(f'{k} differs by {sorted(data[k]^expected)}')
     print(f'Matched {len(data)} final assumption reports.')
     print('Appendix A and the missing-core results use only standard axioms.')
     print('The Appendix C.1 bound uses one compiled quotient check.')
-    print(f'The conjunction uses {len(COMPILED|NATIVE_SCAN)} named compiled checks.')
+    print('The only compiled check in the conjunction is the Appendix C.1 quotient scan.')
 
 
 if __name__ == '__main__':

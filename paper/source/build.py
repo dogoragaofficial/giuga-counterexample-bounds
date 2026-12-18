@@ -40,7 +40,7 @@ def pdf():
   #line(length:37pt,stroke:2pt+teal)
 ]
 '''
-            chunk=chunk.replace("#strong[Mathias Lin] · AI-assisted research manuscript · 16 December 2026","#text(font:sans, size:11pt,fill:slate)[#strong[Mathias Lin]  ·  AI-assisted research manuscript  ·  16 December 2026]")
+            chunk=chunk.replace("#strong[Mathias Lin] · AI-assisted research manuscript · 18 December 2026","#text(font:sans, size:11pt,fill:slate)[#strong[Mathias Lin]  ·  AI-assisted research manuscript  ·  18 December 2026]")
         if sections[i-1][1]=='arithmetic':
             chunk=chunk.replace('#figure(\n  align(center)[#table(\n    columns: 3,\n    align: (left,right,right,),\n    table.header([Design]', '#figure(\n  align(center)[#show table: set text(size:10.3pt);#table(\n    columns: 3,\n    align: (left,right,right,),\n    table.header([Design]')
         parts.append('#[\n'+before+chunk+'\n]')

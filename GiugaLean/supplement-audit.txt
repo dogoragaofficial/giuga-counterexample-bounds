@@ -23,21 +23,11 @@ GIUGA_SUPPLEMENT_BEGIN
  Giuga.Graph.Small.checked._native.native_decide.ax_1_1,
  Giuga.Graph.Small.checked._native.native_decide.ax_1_2,
  Giuga.Graph.Small.checked._native.native_decide.ax_1_3]
-'Giuga.Strengthened.prime' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
- Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
-'Giuga.Strengthened.counterexample_bounds' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
- Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
-'Giuga.Strengthened.classical_bounds' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Giuga.Systems.checkedHigh._native.native_decide.ax_1_1,
- Giuga.Systems.checkedSmall._native.native_decide.ax_1_1]
+'Giuga.Strengthened.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.counterexample_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Strengthened.classical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Systems.Kernel.checkedSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Giuga.Systems.Kernel.checkedHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Giuga.Strengthened.coprime0' depends on axioms: [propext, Quot.sound]
 'Giuga.Strengthened.coprime1' depends on axioms: [propext, Quot.sound]
 'Giuga.Strengthened.tests0' depends on axioms: [propext, Quot.sound]

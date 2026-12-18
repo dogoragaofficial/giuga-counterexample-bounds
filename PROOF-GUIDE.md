@@ -16,6 +16,18 @@ Start with [FinalResults.lean](GiugaLean/FinalResults.lean). The declaration `Gi
 - [Appendix C](GiugaLean/APPENDIX-C.md) treats the interval count and cubic inequality separately. Only the latter needs a compiled quotient search.
 - [The dependency report](GiugaLean/final-audit.txt) records what each theorem relies on. The [full replay](REPRODUCING.md#lean-verification) rebuilds the proofs and compares these dependencies.
 
+## Checking the mixed systems
+
+The [strengthened theorem](GiugaLean/StrengthenedBounds.lean) proves both unconditional bounds directly from the power-sum test. Its proof of $P\ge740189$ uses ten [rows](GiugaLean/Systems.lean) on each side of the split at $10^{65319}$. For each row, Lean constructs the original [`Average.Checked`](GiugaLean/Average.lean) certificate in three steps.
+
+1. [Products and reciprocal sums](GiugaLean/KernelBlackCore.lean). A block with entries $p$ has product $g$ and numerator $d=\sum_p g/p$. Two blocks combine to $(g_1g_2,d_1g_2+g_1d_2)$. Positivity of the product proves every entry is positive. If a prime divided two entries it would divide the product and every summand, contradicting $\gcd(g,d)=1$.
+2. [Modular arithmetic](GiugaLean/KernelSystemChecks.lean). Using those exact integers, the kernel checks both residues for $c$, the separation of the moduli, positivity of $\ell$, the size bound for $g^2\ell$ and $c\le g\ell$.
+3. [Continued fractions](GiugaLean/KernelEuclidCore.lean). Each reverse Euclidean step sends $(y,r)$ to $(qy+r,y)$. Small matrices encode blocks of these steps. The proof derives a bound on every quotient from the entries and determinant of each matrix. [Multiplying the blocks](GiugaLean/KernelEuclid.lean) must recover precisely $(g\ell,c)$ from the terminal quotient. This gives the distance inequality without trusting a generator.
+
+[KernelSystemsProof](GiugaLean/KernelSystemsProof.lean) assembles the rows into `Giuga.Systems.Kernel.checkedSmall` and `Giuga.Systems.Kernel.checkedHigh`. [StrengthenedGraph](GiugaLean/StrengthenedGraph.lean) uses them for the funding argument and the positivity required by its logarithm estimates. [SystemRegression](GiugaLean/SystemRegression.lean) works through $30/11=[2,1,2,1,2]$ and checks that altered certificates fail.
+
+For the two main results alone, inspect `Giuga.Strengthened.counterexample_bounds` in the [supplement report](GiugaLean/supplement-audit.txt). The archived proofs have separate assumption lists. The compiled scan in [Appendix C](GiugaLean/APPENDIX-C.md) enters only the additional conditional cubic estimate.
+
 ## 1. Reduce the power sum
 
 Let $n>1$ be a composite solution and let $S$ be its set of prime divisors. For each $p\in S$, the sum through $n$ has the same residue modulo $p$ as the sum through $n-1$. Split it into $n/p$ complete blocks modulo $p$. Each block sums to zero unless $p-1$ divides $n-1$, in which case it sums to $-1$. Thus a solution needs

@@ -1,8 +1,8 @@
 # Editing the English manuscript
 
-[Read the manuscript](../README.md) · [Open the PDF](../Giuga-Prime-Factor-Bounds.pdf) · [Proof and data archive](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969)
+[Read the manuscript](../README.md) · [Open the PDF](../Giuga-Prime-Factor-Bounds.pdf) · [Archived proof and data](https://github.com/dogoragaofficial/giuga-counterexample-bounds/tree/4701e7c39ff330b94535b0a96b0bc94034a51969)
 
-The paper is a computer-assisted research manuscript. It uses the linked proof archive for its numerical certificates. See [Appendix B](../README.md#replay) for the archived proof and [Appendix B.4](../README.md#upgrade) for the strengthened proof. The scripts here typeset the paper.
+The paper is a computer-assisted research manuscript. See [Appendix B](../README.md#replay) for the archived proofs. [Appendix B.4](../README.md#upgrade) explains the [current Lean proof](../../GiugaLean/StrengthenedBounds.lean) of both main bounds and the [formal checks](../../GiugaLean/KernelSystemsProof.lean) for the twenty congruence systems. The scripts here typeset the paper.
 
 ## Make a change
 

@@ -2,9 +2,9 @@
 
 **[Read the full paper on GitHub](paper/README.md)** · **[Open the 29-page PDF](paper/Giuga-Prime-Factor-Bounds.pdf)** · [Original four-page summary](round-1/Giuga-report.pdf)
 
-**Mathias Lin** · *Prime factors of a possible counterexample to Giuga’s conjecture* · 16 December 2026
+**Mathias Lin** · *Prime factors of a possible counterexample to Giuga’s conjecture* · 18 December 2026
 
-This 29-page English edition supersedes the earlier 19-, 24- and 27-page drafts. The [PDF](paper/Giuga-Prime-Factor-Bounds.pdf), [GitHub text](paper/README.md) and [offline HTML](paper/Giuga-Prime-Factor-Bounds.html) share [one source](paper/source/Giuga.md). For the HTML edition choose **Download raw file**. The four-page summary is an earlier research note.
+The [PDF](paper/Giuga-Prime-Factor-Bounds.pdf), [GitHub text](paper/README.md) and [offline HTML](paper/Giuga-Prime-Factor-Bounds.html) share [one source](paper/source/Giuga.md). For the HTML edition choose **Download raw file**. The four-page summary is an earlier research note.
 
 Mathias Lin directed the project. AI agents developed the arguments, wrote the code and manuscript, and performed the internal checks. Independent mathematical review and confirmation of originality are outstanding.
 
@@ -25,7 +25,7 @@ Every prime passes this test. **The conjecture remains open.** This repository g
 | Number of distinct prime factors $K$ | [Hughes, ed. 7](https://mathdiscoveries.org/results/giuga) · at least 8,138 | **At least 8,146** | [Argument](round-1/Giuga-8146/Proof.md) · [Internal audit](round-1/Giuga-8146-audit/Audit.md) |
 | Largest prime factor $P$ | [Grau and Sánchez Galán, Theorem 4](https://arxiv.org/pdf/2612.08266v1#page=3) · greater than 721,282 | **At least 740,189** | [Product bound](round-1/Giuga-740000/PROOF.md) · [Final step](round-1/Giuga-740000-audit/review740.md) |
 
-Both bounds apply to every composite solution, with no upper limit on $n$ and no requirement that $146965$ divide $n$.
+Both bounds apply to every composite solution, with no upper limit on $n$ and no requirement that $146965$ divide $n$. **Lean verifies both main bounds using only its three standard axioms.** See [the theorem from the original power sum](GiugaLean/StrengthenedBounds.lean) and [its assumption report](GiugaLean/supplement-audit.txt).
 
 ## What Lean proves in this edition
 
@@ -36,10 +36,10 @@ Both bounds apply to every composite solution, with no upper limit on $n$ and no
 | Conclusion | Compiled calculations used by Lean |
 | :--- | :--- |
 | $K\ge8146$, the missing-core results, all [Appendix A results](GiugaLean/APPENDIX-A.md) and the [1,587-factor count](GiugaLean/APPENDIX-C.md) | None. Only standard axioms. |
-| $P\ge740189$ in the [strengthened proof](GiugaLean/StrengthenedBounds.lean) | 2 |
+| $P\ge740189$ in the [strengthened proof](GiugaLean/StrengthenedBounds.lean) | None. The kernel verifies [all 20 mixed systems](GiugaLean/KernelSystemsProof.lean). |
 | $10^9P^3<n$ under the [Appendix C assumptions](paper/README.md#discounts) | One exhaustive test of the quotient range |
 
-Each compiled calculation uses Lean’s compiler and runtime in addition to the proof kernel. The [numerical replay](NUMERICAL-REPLAY.md) provides separate arithmetic checks. The [full build](REPRODUCING.md#lean-verification) checks the source, theorem statements and exact lists of assumptions. The two archived derivations share lemmas and data.
+The [two new proofs](PROOF-GUIDE.md#checking-the-mixed-systems) replace the last compiled decisions for the largest-prime lower bound. [SupplementAudit](GiugaLean/SupplementAudit.lean) checks that the new statements agree with the archived ones. Only the conditional cubic inequality in the combined theorem still relies on Lean’s compiler and runtime. The [numerical replay](NUMERICAL-REPLAY.md) provides a separate arithmetic check. The [full build](REPRODUCING.md#lean-verification) checks the source, statements and exact lists of assumptions.
 
 ## How the two archived proofs compare
 

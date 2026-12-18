@@ -3,16 +3,20 @@ import KernelVertices
 import KernelLedger
 import KernelOrder
 import KernelAllocation
+import KernelSystemsProof
 import SecondGraph
 
 /-!
 The kernel checks every vertex, the edge labels and both total budgets.
 The two funding arguments also use the kernel proofs of ordering and
-allocation. Individual payments are verified by KernelFund. Only the two
-mixed congruence systems checks still use compiled evaluation here.
+allocation. KernelFund verifies individual payments. KernelSystemsProof
+verifies both lists of mixed congruence systems, including the positivity
+proofs used to bound the logarithms of the black entries.
 -/
 namespace Giuga.Strengthened
 open Giuga.Product Giuga.Graph Giuga.Systems Giuga.Average Giuga.Funding
+
+set_option exponentiation.threshold 65536
 
 variable {rows : List Vertex} {lookup : Nat → Edge} {size : Nat}
 
@@ -83,15 +87,19 @@ theorem highChecked : Graph.Checked high High.w :=
     Second.highPool high_edges highVertices high_budget
 
 theorem smallFunding : ∃ rows as lg, Tables small Small.w rows as lg :=
-  ⟨smallRows, smallLayers, log, checkedSmall,
+  ⟨smallRows, smallLayers, log, Systems.Kernel.checkedSmall,
     by decide +kernel, by decide +kernel, Strengthened.small_order, small_powers,
-    small_white, small_black, Strengthened.small_alloc
+    small_white,
+    fun u hu p hp => LogFloor.rawLower_bound ((Systems.Kernel.checkedSmall u hu).pos p hp),
+    Strengthened.small_alloc
       (Second.smallPool.symm ▸ Giuga.Pool.distinct), Fund.small_credits⟩
 
 theorem highFunding : ∃ rows as lg, Tables high High.w rows as lg :=
-  ⟨highRows, highLayers, log, checkedHigh,
+  ⟨highRows, highLayers, log, Systems.Kernel.checkedHigh,
     by decide +kernel, by decide +kernel, Strengthened.high_order, high_powers,
-    high_white, high_black, Strengthened.high_alloc
+    high_white,
+    fun u hu p hp => LogFloor.rawLower_bound ((Systems.Kernel.checkedHigh u hu).pos p hp),
+    Strengthened.high_alloc
       (Second.highPool.symm ▸ Giuga.Pool.distinct), Fund.high_credits⟩
 
 end Giuga.Strengthened

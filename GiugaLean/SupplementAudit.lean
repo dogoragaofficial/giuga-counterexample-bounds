@@ -26,6 +26,8 @@ run_cmd do
   for (left, right) in [(`Giuga.Second.prime, `Giuga.Strengthened.prime),
       (`Giuga.Second.counterexample_bounds, `Giuga.Strengthened.counterexample_bounds),
       (`Giuga.Second.classical_bounds, `Giuga.Strengthened.classical_bounds),
+      (`Giuga.Systems.checkedSmall, `Giuga.Systems.Kernel.checkedSmall),
+      (`Giuga.Systems.checkedHigh, `Giuga.Systems.Kernel.checkedHigh),
       (``intervalSpec, `Giuga.AppendixC.power_sum_1587)] do
     let some (.thmInfo a) := env.find? left | throwError "missing {left}"
     let some (.thmInfo b) := env.find? right | throwError "missing {right}"
@@ -41,6 +43,8 @@ end Giuga.SupplementAudit
 #print axioms Giuga.Strengthened.prime
 #print axioms Giuga.Strengthened.counterexample_bounds
 #print axioms Giuga.Strengthened.classical_bounds
+#print axioms Giuga.Systems.Kernel.checkedSmall
+#print axioms Giuga.Systems.Kernel.checkedHigh
 #print axioms Giuga.Strengthened.coprime0
 #print axioms Giuga.Strengthened.coprime1
 #print axioms Giuga.Strengthened.tests0

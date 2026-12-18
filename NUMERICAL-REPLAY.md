@@ -1,6 +1,6 @@
-# Arithmetic replay, 16 December 2026
+# Arithmetic replay
 
-These checks repeated the integer calculations using 64-bit Windows, Python 3.11.16, gmpy2 2.3.2 and the .NET Framework 4.x compiler. The [Lean build](GiugaLean/final_replay.py) checks theorem statements and dependencies separately. An arithmetic match alone cannot establish priority or remove a dependence on compiled Lean code.
+The 16 December 2026 replay used 64-bit Windows, Python 3.11.16, gmpy2 2.3.2 and the .NET Framework 4.x compiler. The [Lean build](GiugaLean/final_replay.py) checks theorem statements and dependencies separately. An arithmetic match alone cannot establish priority or remove a dependence on compiled Lean code.
 
 ## Original calculations and source comparisons
 
@@ -32,7 +32,7 @@ Both designs use the same 34,117 eligible primes, 49,230 polynomial rules and 23
 
 | Lean declarations | Integer calculation |
 |---|---|
-| `Systems.checkedSmall` and `Systems.checkedHigh` | Congruences from the Chinese remainder theorem, sizes, pairwise coprimality and bounds on Euclidean quotients |
+| `Systems.Kernel.checkedSmall` and `Systems.Kernel.checkedHigh` | Congruences from the Chinese remainder theorem, sizes, pairwise coprimality and bounds on Euclidean quotients |
 | `Strengthened.Fund.small_credits` and `Strengthened.Fund.high_credits` | Cost of each layer from divisibility of predecessors by the specified prime power, and the shares paid from that layer |
 | `Strengthened.tests0` and `Strengthened.tests1` (kernel proofs of the archived `Heights` tests) | Taylor divisibilities at the packed bases, using the actual polynomial coefficients, and lower logarithm bounds |
 | `Strengthened.Poly.small₀`, `small₁`, `high₀` and `high₁` | Polynomial credits computed by accumulating all rules at their destinations |
@@ -41,6 +41,12 @@ Both designs use the same 34,117 eligible primes, 49,230 polynomial rules and 23
 Every edge satisfied its divisibility condition and appeared in both endpoint lists. Both reconstructed numerators satisfied the inequality for the 117-bit product bound. Runs with gmpy2 and with Python’s built-in integers produced identical ten-line transcripts.
 
 A separate local test also rejected 14 deliberately altered inputs, including changes to congruences, predecessor shares, polynomial credits and an incident edge. Forty direct Euclidean comparisons and nine integer-power checks exercised the optimized arithmetic. The commands below reproduce the full numerical replay on the unmodified inputs.
+
+### Kernel certificates added on 18 December 2026
+
+The [new proofs](GiugaLean/KernelSystemsProof.lean) check the same twenty rows as the [archived evaluator](GiugaLean/SystemsProof.lean). The original numerical inputs and bounds are unchanged. The two designs together have 3,459,774 Euclidean divisions. The [generator](GiugaLean/generate_kernel_cf.py) sets aside the final quotient in each row and packs the preceding quotients into 246,119 matrices. The [Lean proof](GiugaLean/KernelEuclid.lean) checks each matrix and requires an exact reconstruction of the original numerator and denominator. The [integer replay](tools/check_credits.py) instead follows the divisions from the original pair and does not read the generated matrices.
+
+The [regeneration check](tools/check_generators.py) reconstructs the product and reciprocal numerator for each row and compares the generated Lean files byte for byte. [SystemRegression](GiugaLean/SystemRegression.lean) checks a small example and rejects malformed inputs. See [the full proof guide](PROOF-GUIDE.md#checking-the-mixed-systems) for the conversion to the original row conditions.
 
 ## Appendix certificates
 
